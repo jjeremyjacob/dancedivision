@@ -18,6 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
     <script src="navigation.js" defer></script>
+    <script src="video-inspiration.js" defer></script>
 
     <style>
         :root {
@@ -121,9 +122,46 @@
         /* SECTIONS */
 
         .design-section {
-            padding: 28px var(--page-pad) 48px;
+            padding: clamp(38px, 5.5vw, 78px) var(--page-pad) clamp(48px, 6vw, 88px);
             border-bottom: 1px solid var(--line);
             scroll-margin-top: 115px;
+        }
+
+        #look { background: #f4f3ee; }
+        #quotes { background: #d9d2c6; }
+        #campaign {
+            background: #302320;
+            color: #f0eadc;
+            --line: rgba(240,234,220,.22);
+            --muted: rgba(240,234,220,.62);
+        }
+        #campaign .section-heading h2 { color: #f0eadc; }
+        #motion { background: #b8b0a5; }
+
+        .inspiration-archive {
+            padding: clamp(44px, 7vw, 88px) var(--page-pad) clamp(54px, 8vw, 100px);
+            --inspiration-accent: #b85b69;
+            background: #351d24;
+            color: #f0eadc;
+            scroll-margin-top: 90px;
+        }
+
+        .inspiration-archive .section-heading { border-bottom: 1px solid rgba(240,234,220,.24); padding-bottom: 20px; }
+        .inspiration-archive .section-heading h2 { color: #f0eadc; }
+        .inspiration-archive .section-note { color: rgba(240,234,220,.62); }
+        .inspiration-archive .inspiration-references { margin-top: 26px; border-color: rgba(240,234,220,.24); background: transparent; }
+        .inspiration-archive .inspiration-references-toggle { color: #f0eadc; }
+        .inspiration-archive .inspiration-references-count,
+        .inspiration-archive .reference-type { color: rgba(240,234,220,.6); }
+        .inspiration-archive .inspiration-reference { color: #f0eadc; border-color: rgba(240,234,220,.18); }
+        .inspiration-archive .reference-number,
+        .inspiration-archive .reference-arrow { color: var(--inspiration-accent); }
+
+        @media (max-width: 600px) {
+            .inspiration-archive .inspiration-reference { grid-template-columns: 30px 1fr 20px; gap: 10px; }
+            .inspiration-archive .reference-type { grid-column: 2; grid-row: 1; }
+            .inspiration-archive .reference-description { grid-column: 2; grid-row: 2; }
+            .inspiration-archive .reference-arrow { grid-column: 3; grid-row: 1 / span 2; }
         }
 
         .section-heading {
@@ -521,8 +559,8 @@
             }
 
             .design-section {
-                padding-top: 23px;
-                padding-bottom: 30px;
+                padding-top: 34px;
+                padding-bottom: 42px;
             }
 
             .section-heading {
@@ -902,6 +940,16 @@
                 </div>
             </div>
 
+        </div>
+    </section>
+
+    <section class="inspiration-archive" id="video-inspiration">
+        <div class="section-heading">
+            <h2>Video <em>inspiration.</em></h2>
+            <span class="section-note">REFERENCE / MOVING IMAGE</span>
+        </div>
+        <div class="inspiration-references" id="designInspirationReferences">
+            <div class="inspiration-reference-list" id="designInspirationList"></div>
         </div>
     </section>
 

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171513">
+    <meta name="description" content="Browse the characters of Dance Division.">
+    <title>Characters — DANCE DIVISION</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <script src="navigation.js" defer></script>
+    <script src="characters.js" defer></script>
+    <style>
+        body.characters-page { --accent: #ff1744; background: #d9d2c6; }
+        .characters-hero { padding: clamp(55px,8vw,110px) clamp(20px,5vw,76px); color:#f0eadc; background:radial-gradient(ellipse at 72% 42%,rgba(111,33,38,.28),transparent 46%),#171513; }
+        .characters-hero-inner { width:min(100%,1440px); margin:0 auto; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(230px,.62fr); align-items:center; gap:clamp(34px,7vw,100px); }
+        .characters-kicker,.characters-count,.roster-label,.character-roster-meta { font:10px/1.5 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+        .characters-kicker { margin:0 0 26px; color:var(--accent); }
+        .characters-hero h1 { margin:0; color:#f0eadc; font:clamp(68px,11vw,148px)/.82 var(--serif); letter-spacing:-.075em; font-weight:400; }
+        .characters-hero h1 em { color:var(--accent); }
+        .characters-hero-copy { max-width:470px; margin:30px 0 0; padding-left:16px; border-left:1px solid var(--accent); color:rgba(240,234,220,.82); font:15px/1.75 var(--sans); }
+        .characters-count { display:block; margin-top:28px; color:rgba(240,234,220,.58); }
+        .characters-poster { position:relative; width:min(100%,310px); justify-self:center; margin:0; padding:8px; background:#e9e1d3; transform:rotate(2deg); box-shadow:0 18px 50px rgba(0,0,0,.36); }
+        .characters-poster::before { content:"★"; position:absolute; top:-13px; right:-13px; z-index:1; display:grid; width:40px; aspect-ratio:1; place-items:center; color:#171513; background:var(--accent); font-size:21px; }
+        .characters-poster img { width:100%; aspect-ratio:9/16; object-fit:cover; }
+        .characters-poster figcaption { padding:9px 3px 2px; color:#171513; font:8px/1.4 var(--mono); letter-spacing:.08em; }
+        .characters-workspace { padding:clamp(44px,7vw,88px) clamp(20px,5vw,76px) clamp(64px,8vw,105px); background:#d9d2c6; color:#171513; }
+        .characters-workspace-inner { width:min(100%,1440px); margin:0 auto; display:grid; grid-template-columns:minmax(220px,.7fr) minmax(0,2.3fr); gap:clamp(28px,5vw,72px); align-items:start; }
+        .character-roster-panel { position:sticky; top:88px; }
+        .character-roster-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-bottom:14px; border-bottom:1px solid rgba(23,21,19,.25); }
+        .character-roster-heading h2 { margin:0; font:clamp(25px,3vw,38px)/1 var(--serif); font-weight:400; }
+        .roster-label { color:#6d625c; }
+        .character-roster { display:grid; gap:7px; margin-top:14px; }
+        .character-roster-item { display:grid; grid-template-columns:44px minmax(0,1fr) 18px; gap:12px; align-items:center; width:100%; padding:8px; border:1px solid rgba(23,21,19,.12); background:#e9e1d3; color:#171513; text-align:left; cursor:pointer; transition:background .2s,color .2s,border-color .2s,transform .2s; }
+        .character-roster-item:hover,.character-roster-item:focus-visible { transform:translateX(3px); border-color:rgba(23,21,19,.4); }
+        .character-roster-item[aria-pressed="true"] { background:#171513; color:#f0eadc; border-color:#171513; }
+        .character-roster-item img { width:44px; height:auto; aspect-ratio:9/16; object-fit:cover; background:#c9c1b5; }
+        .character-roster-copy { min-width:0; display:grid; gap:5px; }
+        .character-roster-copy strong { font:500 11px/1.25 var(--sans); }
+        .character-roster-meta { overflow:hidden; color:#766b64; font-size:7px; letter-spacing:.06em; text-overflow:ellipsis; white-space:nowrap; }
+        .character-roster-item[aria-pressed="true"] .character-roster-meta { color:rgba(240,234,220,.6); }
+        .character-roster-arrow { color:var(--accent); font:16px/1 var(--mono); }
+        .characters-workspace .character-browser { grid-template-columns:minmax(240px,340px) minmax(0,1fr); gap:clamp(24px,4vw,54px); margin:0; }
+        .characters-workspace .character-stage { max-width:340px; border:8px solid #e9e1d3; box-shadow:0 18px 42px rgba(43,31,19,.16); transform:rotate(-.7deg); }
+        .characters-workspace .character-image-wrap { background:#c9c1b5; }
+        .characters-workspace .character-information { padding-top:6px; }
+        .characters-workspace .character-role { color:#6d625c; }
+        .characters-workspace .character-nav { color:#6d625c; }
+        .characters-workspace .character-nav button { color:#171513; }
+        .characters-workspace .character-name { margin-top:24px; color:#171513; font:clamp(38px,5vw,70px)/.94 var(--serif); font-weight:400; letter-spacing:-.055em; }
+        .characters-workspace .character-copy { margin-top:22px; }
+        .characters-workspace .character-bio { color:#37332f; font-size:14px; line-height:1.8; }
+        .characters-workspace .character-casting { border-color:rgba(23,21,19,.2); color:#6d625c; }
+        .characters-workspace .character-casting strong { color:#171513; }
+        .characters-workspace .character-actor-bio { margin:8px 0 0; max-width:460px; color:#37332f; font:12px/1.7 var(--sans); }
+        .characters-workspace .character-footer { border-color:rgba(23,21,19,.16); }
+        .characters-workspace .character-footer span:first-child { color:#6d625c; font:9px/1.5 var(--mono); letter-spacing:.08em; }
+        @media(max-width:900px) {
+            .characters-workspace-inner { grid-template-columns:1fr; }
+            .character-roster-panel { position:static; }
+            .character-roster { grid-template-columns:repeat(4,minmax(0,1fr)); }
+            .character-roster-item { grid-template-columns:36px minmax(0,1fr); gap:8px; }
+            .character-roster-item img { width:36px; height:auto; aspect-ratio:9/16; }
+            .character-roster-arrow { display:none; }
+            .characters-workspace .character-browser { grid-template-columns:minmax(220px,320px) minmax(0,1fr); }
+        }
+        @media(max-width:620px) {
+            .characters-hero-inner { grid-template-columns:1fr; gap:32px; }
+            .characters-hero h1 { font-size:clamp(62px,16vw,100px); }
+            .characters-poster { width:min(64%,250px); justify-self:end; margin-right:10px; }
+            .character-roster { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+            .character-roster-item { padding:6px; grid-template-columns:32px minmax(0,1fr); }
+            .character-roster-item img { width:32px; height:auto; aspect-ratio:9/16; }
+            .character-roster-copy strong { font-size:9px; }
+            .character-roster-meta { font-size:6px; }
+            .characters-workspace .character-browser { display:block; margin-top:36px; }
+            .characters-workspace .character-stage { width:min(100%,400px); margin:0 auto; }
+            .characters-workspace .character-information { margin-top:26px; }
+            .characters-workspace .character-name { font-size:clamp(42px,12vw,68px); }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            .characters-poster,.character-roster-item,.characters-workspace .character-stage { transform:none; }
+            .character-roster-item { transition:none; }
+        }
+    </style>
+</head>
+<body class="characters-page">
+    <div class="grain" aria-hidden="true"></div>
+    <main>
+        <section class="characters-hero" aria-labelledby="charactersTitle">
+            <div class="characters-hero-inner">
+                <div>
+                    <p class="characters-kicker">DANCE DIVISION / CAST / CHARACTER DEVELOPMENT</p>
+                    <h1 id="charactersTitle">People<br><em>in motion.</em></h1>
+                    <p class="characters-hero-copy">Seven lives meet inside one ambitious project. Browse the cast, then step into each character’s point of view.</p>
+                    <span class="characters-count">CHARACTER INDEX / 07 PROFILES</span>
+                </div>
+                <figure class="characters-poster">
+                    <img src="images/character-01-headshot.jpg" alt="Lucy D’Angelo character portrait" loading="lazy">
+                    <figcaption>LUCY D’ANGELO / CHARACTER STUDY</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section id="characters" class="characters-workspace" aria-label="Character profiles">
+            <div class="characters-workspace-inner">
+                <aside class="character-roster-panel">
+                    <div class="character-roster-heading">
+                        <h2>The cast</h2>
+                        <span class="roster-label">SELECT</span>
+                    </div>
+                    <nav id="characterRoster" class="character-roster" aria-label="Browse characters"></nav>
+                </aside>
+                <article id="characterBrowser" class="character-browser" aria-live="polite">
+                    <div class="character-stage">
+                        <div class="character-image-wrap">
+                            <img id="characterImage" class="character-image" src="" alt="" draggable="false">
+                        </div>
+                    </div>
+                    <div class="character-information">
+                        <div class="character-information-top">
+                            <div class="character-role-wrap"><span id="characterRole" class="character-role"></span></div>
+                            <div class="character-nav" aria-label="Character sequence">
+                                <button id="characterPrev" type="button" aria-label="Previous character">←</button>
+                                <span><span id="characterCurrent">01</span> / <span id="characterTotal">07</span></span>
+                                <button id="characterNext" type="button" aria-label="Next character">→</button>
+                            </div>
+                        </div>
+                        <h2 id="characterName" class="character-name">CHARACTER</h2>
+                        <div class="character-copy"><p id="characterBio" class="character-bio"></p></div>
+                        <div class="character-casting"><span class="character-copy-label">CAST</span><strong id="characterCasting"></strong><p id="characterActorBio" class="character-actor-bio"></p></div>
+                        <div class="character-footer"><span id="characterFooterName">CHARACTER</span><span>DANCE DIVISION</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><span>DANCE DIVISION</span><span>PROJECT DEVELOPMENT / 2026</span></footer>
+</body>
+</html>

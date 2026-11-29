@@ -157,17 +157,21 @@ main {
 
 .choreography-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 42px 14px;
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    justify-content: center;
+    gap: clamp(24px, 4vw, 56px);
     align-items: start;
-    width: 85%;
-    margin-left: 15%;
-    margin-top: 50px;
+    width: 100%;
+    max-width: 1180px;
+    margin: 42px auto 0;
     box-sizing: border-box;
 }
 
-.choreography-item {
+body main .choreography-section .choreography-item {
     min-width: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
 }
 
 .choreography-frame {
@@ -188,11 +192,10 @@ main {
     background: var(--paper);
 }
 
-.video-click-toggle {
+.motion-click-toggle {
     position: absolute;
     inset: 0;
     z-index: 2;
-    display: block;
     width: 100%;
     height: 100%;
     padding: 0;
@@ -201,9 +204,78 @@ main {
     cursor: pointer;
 }
 
-.video-click-toggle:focus-visible {
+.motion-click-toggle:focus-visible {
     outline: 1px solid var(--ink);
     outline-offset: -4px;
+}
+
+.simple-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0 0;
+    background: var(--paper);
+}
+
+.simple-controls button {
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: .03em;
+    cursor: pointer;
+}
+
+.simple-controls button:hover { opacity: .55; }
+
+.video-progress {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(21,21,21,.22);
+    cursor: pointer;
+}
+
+.video-progress::-webkit-slider-runnable-track {
+    height: 2px;
+    background: rgba(21,21,21,.22);
+}
+
+.video-progress::-webkit-slider-thumb {
+    width: 7px;
+    height: 7px;
+    margin-top: -2.5px;
+    border: 0;
+    border-radius: 50%;
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--ink);
+}
+
+.video-progress::-moz-range-track {
+    height: 2px;
+    border: 0;
+    background: rgba(21,21,21,.22);
+}
+
+.video-progress::-moz-range-thumb {
+    width: 7px;
+    height: 7px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
 }
 
 .video-caption {
@@ -226,128 +298,6 @@ main {
     color: var(--muted);
 }
 
-/* CUSTOM VIDEO CONTROLS */
-
-.simple-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 0 0;
-    background: var(--paper);
-}
-
-.simple-controls button {
-    flex: 0 0 auto;
-    padding: 0;
-    border: 0;
-    outline: none;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 9px;
-    line-height: 1;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-}
-
-.simple-controls button:hover {
-    opacity: 0.55;
-}
-
-.simple-controls .fullscreen-toggle {
-    white-space: nowrap;
-}
-
-/* FULLSCREEN */
-
-.choreography-frame:fullscreen {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100vw;
-    height: 100vh;
-    aspect-ratio: auto;
-    overflow: hidden;
-    background: #000;
-}
-
-.choreography-frame:fullscreen iframe {
-    position: relative;
-    inset: auto;
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-    aspect-ratio: 9 / 16;
-    object-fit: contain;
-}
-
-.choreography-frame:-webkit-full-screen {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100vw;
-    height: 100vh;
-    aspect-ratio: auto;
-    overflow: hidden;
-    background: #000;
-}
-
-.choreography-frame:-webkit-full-screen iframe {
-    position: relative;
-    inset: auto;
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-    aspect-ratio: 9 / 16;
-}
-
-/* VIDEO PROGRESS */
-
-.video-progress {
-    flex: 1 1 auto;
-    min-width: 0;
-    height: 2px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    outline: none;
-    appearance: none;
-    -webkit-appearance: none;
-    background: rgba(21, 21, 21, 0.22);
-    cursor: pointer;
-}
-
-.video-progress::-webkit-slider-runnable-track {
-    height: 2px;
-    background: rgba(21, 21, 21, 0.22);
-}
-
-.video-progress::-webkit-slider-thumb {
-    width: 7px;
-    height: 7px;
-    margin-top: -2.5px;
-    border: 0;
-    border-radius: 50%;
-    appearance: none;
-    -webkit-appearance: none;
-    background: var(--ink);
-}
-
-.video-progress::-moz-range-track {
-    height: 2px;
-    border: 0;
-    background: rgba(21, 21, 21, 0.22);
-}
-
-.video-progress::-moz-range-thumb {
-    width: 7px;
-    height: 7px;
-    border: 0;
-    border-radius: 50%;
-    background: var(--ink);
-}
-
 /* FOOTER */
 
 .site-footer {
@@ -363,6 +313,85 @@ main {
     color: var(--muted);
 }
 
+/* Editorial movement page treatment */
+body.choreography-page { --accent: #ff1744; background: #d9d2c6; }
+body.choreography-page main .choreo-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(58px, 8vw, 112px) var(--page-pad);
+    border: 0;
+    background: radial-gradient(ellipse at 68% 46%, rgba(112,51,63,.22), transparent 42%), #171513;
+    color: #f0eadc;
+}
+.choreo-hero-layout {
+    width: min(100%, 1420px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(230px, .62fr);
+    align-items: center;
+    gap: clamp(34px, 7vw, 105px);
+}
+.choreo-hero .eyebrow { color: var(--accent); letter-spacing: .13em; }
+body.choreography-page main .choreo-hero h1 {
+    color: #f0eadc;
+    font-size: clamp(64px, 10.8vw, 148px);
+    line-height: .82;
+    letter-spacing: -.08em;
+}
+body.choreography-page main .choreo-hero h1 em { color: var(--accent); font-family: var(--serif); font-style: italic; }
+.choreo-hero .intro-bottom { margin-top: clamp(28px, 4vw, 50px); }
+.choreo-hero .intro-description { max-width: 470px; color: rgba(240,234,220,.82); border-left: 1px solid var(--accent); padding-left: 16px; }
+.choreo-hero .intro-index { color: rgba(240,234,220,.64); }
+.choreo-poster {
+    position: relative;
+    width: min(100%, 310px);
+    justify-self: center;
+    margin: 0;
+    padding: 8px;
+    background: #e9e1d3;
+    transform: rotate(2deg);
+    box-shadow: 0 18px 50px rgba(0,0,0,.36);
+}
+.choreo-poster::before {
+    content: "★";
+    position: absolute;
+    top: -13px;
+    right: -13px;
+    z-index: 1;
+    display: grid;
+    width: 40px;
+    aspect-ratio: 1;
+    place-items: center;
+    background: var(--accent);
+    color: #171513;
+    font-size: 21px;
+}
+.choreo-poster img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.78) contrast(1.06); }
+.choreo-poster figcaption { padding: 9px 3px 2px; color: #171513; font: 8px/1.3 var(--mono); letter-spacing: .09em; }
+.choreography-section { padding: clamp(46px, 7vw, 90px) var(--page-pad) clamp(64px, 9vw, 112px); background: #d9d2c6; }
+.choreography-section .section-heading { max-width: 1420px; margin: 0 auto; padding-bottom: 20px; border-bottom: 1px solid rgba(21,21,21,.24); }
+.choreography-section .section-heading h2 { font-size: clamp(34px, 5.5vw, 68px); }
+.choreography-grid { max-width: 1050px; grid-template-columns: repeat(2, minmax(0, 410px)); gap: clamp(22px, 4vw, 54px); margin-top: clamp(32px, 5vw, 62px); }
+body main .choreography-section .choreography-item { padding: 12px; background: #e9e1d3; box-shadow: 0 18px 42px rgba(43,31,19,.16); }
+.choreography-frame { background: #171513; box-shadow: 0 8px 22px rgba(23,21,19,.18); }
+.simple-controls { padding: 14px 5px 4px; background: transparent; }
+.video-progress, .video-progress::-webkit-slider-runnable-track { background: rgba(21,21,21,.25); }
+.video-progress::-webkit-slider-thumb, .video-progress::-moz-range-thumb { background: #743c47; }
+.video-caption { padding: 12px 5px 4px; border-top: 1px solid rgba(21,21,21,.14); }
+.video-title { font-size: 14px; }
+.video-index { color: #6b625d; }
+
+@media (max-width: 760px) {
+    .choreo-hero-layout { grid-template-columns: 1fr; gap: 30px; }
+    .choreo-hero .intro-bottom { align-items: flex-start; flex-direction: column; gap: 14px; }
+    .choreo-poster { width: min(64%, 270px); justify-self: end; margin-right: 10px; }
+    .choreography-grid { grid-template-columns: minmax(0, 420px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .choreo-poster { transform: none; }
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 900px) {
@@ -371,9 +400,9 @@ main {
     }
 
     .choreography-grid {
-        width: calc(100% - clamp(28px, 8vw, 72px));
-        margin-left: clamp(28px, 8vw, 72px);
-        margin-top: 36px;
+        max-width: 760px;
+        gap: 24px;
+        margin-top: 34px;
     }
 }
 
@@ -419,11 +448,10 @@ main {
     }
 
     .choreography-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 30px 10px;
-        width: calc(100% - clamp(18px, 6vw, 32px));
-        margin-left: clamp(18px, 6vw, 32px);
-        margin-top: 26px;
+        grid-template-columns: minmax(0, 420px);
+        justify-content: center;
+        gap: 32px;
+        margin-top: 24px;
     }
 
     .video-title {
@@ -437,37 +465,40 @@ main {
     }
 }
 
-@media (max-width: 360px) {
-    .choreography-grid {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 600px) {
+    .choreo-hero { padding: 54px var(--page-pad) 48px; }
+    .choreography-section { padding: 42px var(--page-pad) 60px; }
 }
+
 </style>
 </head>
 
-<body>
+<body class="choreography-page">
 
 <main>
 
-    <section class="page-intro">
-        <p class="eyebrow">DANCE DIVISION / MOVEMENT DEVELOPMENT / 2026</p>
-
-        <h1>Choreo<em>graphy.</em></h1>
-
-        <div class="intro-bottom">
-            <p class="intro-description">
-                Movement studies and choreography for Dance Division.
-            </p>
-
-            <span class="intro-index">CHOREOGRAPHY ARCHIVE / 01—06</span>
+    <section class="page-intro choreo-hero">
+        <div class="choreo-hero-layout">
+            <div class="choreo-hero-copy">
+                <p class="eyebrow">DANCE DIVISION / MOVEMENT DEVELOPMENT</p>
+                <h1>Movement<br><em>in motion.</em></h1>
+                <div class="intro-bottom">
+                    <p class="intro-description">Choreography is the story told through the body: rhythm, instinct, and the space between people.</p>
+                    <span class="intro-index">TWO MOVEMENT STUDIES</span>
+                </div>
+            </div>
+            <figure class="choreo-poster">
+                <img src="images/DANCER.jpg" alt="Dancer in a movement study" loading="lazy">
+                <figcaption>BODY / RHYTHM / SPACE</figcaption>
+            </figure>
         </div>
     </section>
 
     <section class="choreography-section" id="choreography">
 
         <div class="section-heading">
-            <h2><span class="section-number">01 —</span>CHOREOGRAPHY</h2>
-            <span class="section-note">MOVING IMAGE / 9:16</span>
+            <h2>Movement studies.</h2>
+            <span class="section-note">TWO CAMERA STUDIES / 9:16</span>
         </div>
 
         <div class="choreography-grid">
@@ -482,14 +513,13 @@ main {
                         referrerpolicy="strict-origin-when-cross-origin"
                         allowfullscreen>
                     </iframe>
-                    <button class="video-click-toggle" type="button" aria-label="Play video"></button>
+                    <button class="motion-click-toggle" type="button" aria-label="Play video"></button>
                 </div>
 
                 <div class="simple-controls">
-                    <button class="play-toggle" type="button">PLAY</button>
+                    <button class="play-toggle" type="button" aria-label="Play video">PLAY</button>
                     <input class="video-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Video progress">
-                    <button class="volume-toggle" type="button">SOUND</button>
-                    <button class="fullscreen-toggle" type="button" aria-label="View video fullscreen">FULL</button>
+                    <button class="volume-toggle" type="button" aria-label="Mute video">SOUND</button>
                 </div>
 
                 <div class="video-caption">
@@ -508,14 +538,13 @@ main {
                         referrerpolicy="strict-origin-when-cross-origin"
                         allowfullscreen>
                     </iframe>
-                    <button class="video-click-toggle" type="button" aria-label="Play video"></button>
+                    <button class="motion-click-toggle" type="button" aria-label="Play video"></button>
                 </div>
 
                 <div class="simple-controls">
-                    <button class="play-toggle" type="button">PLAY</button>
+                    <button class="play-toggle" type="button" aria-label="Play video">PLAY</button>
                     <input class="video-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Video progress">
-                    <button class="volume-toggle" type="button">SOUND</button>
-                    <button class="fullscreen-toggle" type="button" aria-label="View video fullscreen">FULL</button>
+                    <button class="volume-toggle" type="button" aria-label="Mute video">SOUND</button>
                 </div>
 
                 <div class="video-caption">
@@ -537,37 +566,27 @@ main {
 <script src="https://player.vimeo.com/api/player.js"></script>
 
 <script>
-/* VIMEO PLAYER CONTROLS */
-
 (() => {
     document.querySelectorAll(".choreography-item").forEach(item => {
-
-        const iframe = item.querySelector("iframe");
+        const iframe = item.querySelector(".choreography-frame iframe");
         const playButton = item.querySelector(".play-toggle");
         const progress = item.querySelector(".video-progress");
         const volumeButton = item.querySelector(".volume-toggle");
-        const fullscreenButton = item.querySelector(".fullscreen-toggle");
-        const frame = item.querySelector(".choreography-frame");
-        const clickToggle = item.querySelector(".video-click-toggle");
+        const clickToggle = item.querySelector(".motion-click-toggle");
 
-        if (!iframe || !playButton || !progress ||
-            !volumeButton || !fullscreenButton || !frame ||
-            !clickToggle || !window.Vimeo) return;
+        if (!iframe || !playButton || !progress || !volumeButton || !clickToggle || !window.Vimeo) return;
 
         const player = new Vimeo.Player(iframe);
         let seeking = false;
 
-        async function togglePlayback() {
+        const togglePlayback = async () => {
             try {
-                if (await player.getPaused()) {
-                    await player.play();
-                } else {
-                    await player.pause();
-                }
+                if (await player.getPaused()) await player.play();
+                else await player.pause();
             } catch (error) {
                 console.error("Unable to control Vimeo playback:", error);
             }
-        }
+        };
 
         clickToggle.addEventListener("click", togglePlayback);
         playButton.addEventListener("click", togglePlayback);
@@ -591,33 +610,20 @@ main {
         });
 
         player.on("timeupdate", data => {
-            if (!seeking && data.duration) {
-                progress.value = data.percent * 100;
-            }
+            if (!seeking && data.duration) progress.value = data.percent * 100;
         });
 
-        progress.addEventListener("pointerdown", () => {
-            seeking = true;
-        });
-
+        progress.addEventListener("pointerdown", () => { seeking = true; });
         progress.addEventListener("input", async () => {
             try {
                 const duration = await player.getDuration();
-
-                if (duration) {
-                    await player.setCurrentTime(
-                        duration * Number(progress.value) / 100
-                    );
-                }
+                if (duration) await player.setCurrentTime(duration * Number(progress.value) / 100);
             } catch (error) {
                 console.error("Unable to seek Vimeo video:", error);
             }
         });
 
-        const stopSeeking = () => {
-            seeking = false;
-        };
-
+        const stopSeeking = () => { seeking = false; };
         progress.addEventListener("pointerup", stopSeeking);
         progress.addEventListener("change", stopSeeking);
         progress.addEventListener("blur", stopSeeking);
@@ -625,59 +631,13 @@ main {
         volumeButton.addEventListener("click", async () => {
             try {
                 const muted = await player.getMuted();
-
                 await player.setMuted(!muted);
-
                 volumeButton.textContent = muted ? "SOUND" : "MUTED";
-                volumeButton.setAttribute(
-                    "aria-label",
-                    muted ? "Mute video" : "Unmute video"
-                );
+                volumeButton.setAttribute("aria-label", muted ? "Mute video" : "Unmute video");
             } catch (error) {
                 console.error("Unable to change Vimeo audio:", error);
             }
         });
-
-        async function toggleFullscreen() {
-            try {
-                if (document.fullscreenElement || document.webkitFullscreenElement) {
-                    if (document.exitFullscreen) {
-                        await document.exitFullscreen();
-                    } else if (document.webkitExitFullscreen) {
-                        document.webkitExitFullscreen();
-                    }
-                    return;
-                }
-
-                if (frame.requestFullscreen) {
-                    await frame.requestFullscreen();
-                } else if (frame.webkitRequestFullscreen) {
-                    frame.webkitRequestFullscreen();
-                } else if (iframe.requestFullscreen) {
-                    await iframe.requestFullscreen();
-                }
-            } catch (error) {
-                console.error("Unable to enter fullscreen:", error);
-            }
-        }
-
-        fullscreenButton.addEventListener("click", toggleFullscreen);
-
-        function updateFullscreenLabel() {
-            const isFullscreen =
-                document.fullscreenElement === frame ||
-                document.webkitFullscreenElement === frame;
-
-            fullscreenButton.textContent = isFullscreen ? "EXIT FULL" : "FULL";
-            fullscreenButton.setAttribute(
-                "aria-label",
-                isFullscreen ? "Exit fullscreen" : "View video fullscreen"
-            );
-        }
-
-        document.addEventListener("fullscreenchange", updateFullscreenLabel);
-        document.addEventListener("webkitfullscreenchange", updateFullscreenLabel);
-
     });
 })();
 </script>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Music, demos and sound studies for Dance Division.">
+  <title>Music — Dance Division</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Manrope:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .music-page { min-height: calc(100vh - 80px); padding: clamp(60px, 10vw, 145px) clamp(22px, 9vw, 140px); background: radial-gradient(ellipse at 78% 20%, rgba(255,143,172,.16), transparent 42%), #211614; color: #f0eadc; position: relative; overflow: hidden; }
+    .music-page::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.12; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E"); }
+    .music-content { position:relative; max-width:1080px; margin:0 auto; }
+    .music-kicker,.music-note,.music-track-meta,.music-index { font:10px/1.5 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
+    .music-kicker { color:var(--accent,#ff8fac); }
+    .music-heading { margin:24px 0 18px; font:clamp(58px,10vw,132px)/.92 'Playfair Display',serif; font-weight:400; letter-spacing:-.055em; }
+    .music-heading em { color:var(--accent,#ff8fac); font-weight:400; }
+    .music-lede { max-width:440px; margin:0 0 64px; font:16px/1.8 Manrope,sans-serif; }
+    .music-console { background:rgba(12,10,10,.3); color:#f0eadc; padding:clamp(24px,5vw,58px); border:1px solid rgba(240,234,220,.2); box-shadow:0 30px 80px rgba(0,0,0,.16); }
+    .music-console-top { display:flex; justify-content:space-between; gap:20px; align-items:center; padding-bottom:26px; border-bottom:1px solid #ffffff2b; }
+    .music-now { display:flex; flex-direction:column; gap:10px; }
+    .music-now-title { font:clamp(20px,3vw,32px)/1.2 Manrope,sans-serif; }
+    .music-status { color:#c8bfb0; }
+    .music-controls { display:flex; align-items:center; gap:18px; margin:28px 0 14px; }
+    .music-play { width:58px; height:58px; border:1px solid #f0eadc; border-radius:50%; background:transparent; color:inherit; font-size:17px; cursor:pointer; transition:background .2s,color .2s; }
+    .music-play:hover { background:var(--accent,#ff8fac); border-color:var(--accent,#ff8fac); color:#211614; }
+    .music-progress { width:100%; accent-color:var(--accent,#ff8fac); cursor:pointer; }
+    .music-time-row { display:flex; justify-content:space-between; color:#c8bfb0; font:10px 'DM Mono',monospace; }
+    .music-list { margin-top:34px; border-top:1px solid #ffffff2b; }
+    .music-track { width:100%; display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:18px; align-items:center; padding:18px 0; border:0; border-bottom:1px solid #ffffff2b; color:inherit; background:transparent; text-align:left; cursor:pointer; }
+    .music-track-title { font:14px/1.4 Manrope,sans-serif; }
+    .music-track-meta { color:#b8afa2; }
+    .music-track.active .music-track-title,.music-track.active .music-index { color:var(--accent,#ff8fac); }
+    .music-foot { margin-top:30px; color:rgba(240,234,220,.65); }
+    @media(max-width:600px) { .music-page { padding-top:76px; } .music-lede { margin-bottom:42px; } .music-console-top { align-items:flex-start; flex-direction:column; } .music-track { grid-template-columns:32px minmax(0,1fr); gap:12px; } .music-track-meta { grid-column:2; } }
+  </style>
+  <script src="navigation.js" defer></script>
+  <script src="music.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="music-page">
+    <div class="music-content">
+      <div class="music-kicker">Original score / demos / working material</div>
+      <h1 class="music-heading">Music before<br><em>the picture.</em></h1>
+      <p class="music-lede">Music and language shape the physical architecture of the project. These early pieces sketch the sonic world as it takes form.</p>
+      <section class="music-console" aria-label="Music player">
+        <div class="music-console-top">
+          <div class="music-now"><span class="music-note">Now playing · <span id="musicTrackNumber">01</span></span><strong class="music-now-title" id="musicTrackTitle">DNS DVSN</strong></div>
+          <span class="music-note">Working versions</span>
+        </div>
+        <div class="music-controls">
+          <button class="music-play" id="musicPlay" type="button" aria-label="Play music" aria-pressed="false">▶</button>
+          <input class="music-progress" id="musicProgress" type="range" min="0" max="1000" value="0" aria-label="Seek through track">
+        </div>
+        <div class="music-time-row"><span id="musicTime">00:00</span><span id="musicDuration">00:00</span></div>
+        <audio id="musicAudio" src="audio/dns dvsn.mp3" preload="metadata"></audio>
+        <div class="music-list" aria-label="Track list">
+          <button class="music-track active" type="button" data-title="DNS DVSN" data-src="audio/dns dvsn.mp3" aria-current="true"><span class="music-index">01</span><span class="music-track-title">DNS DVSN</span><span class="music-track-meta">Audio</span></button>
+          <button class="music-track" type="button" data-title="F U N" data-src="audio/fun.mp3"><span class="music-index">02</span><span class="music-track-title">F U N</span><span class="music-track-meta">Audio</span></button>
+          <button class="music-track" type="button" data-title="STAR STAR STAR (BEATS VERSION)" data-src="audio/starstarstar2.mp3"><span class="music-index">03</span><span class="music-track-title">STAR STAR STAR (BEATS VERSION)</span><span class="music-track-meta">Audio</span></button>
+          <button class="music-track" type="button" data-title="STAR STAR STAR (ACOUSTIC)" data-src="audio/star star star.mp3"><span class="music-index">04</span><span class="music-track-title">STAR STAR STAR (ACOUSTIC)</span><span class="music-track-meta">Audio</span></button>
+        </div>
+      </section>
+      <div class="music-note music-foot">Listening note / movement, voice and rhythm in progress</div>
+    </div>
+  </main>
+</body>
+</html>
