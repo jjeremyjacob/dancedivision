@@ -1,7 +1,19 @@
 {
   "site": "DANCE DIVISION",
-  "updatedAt": "2026-10-23T12:26:03.185Z",
+  "updatedAt": "2026-11-29T23:53:18.000Z",
   "posts": [
+    {
+      "id": "entry-mi3k7n2p-dd2026",
+      "slug": "living-through-making",
+      "title": "Living Through Making",
+      "date": "2026-11-29",
+      "category": "Field Notes",
+      "excerpt": "",
+      "body": "It is incredible that anything ever gets made, or say, miraculous. I watch movies and think: impossible. How did they get all of those people together, organize filming at that location, capture such an intimate movement, or reveal themselves so nakedly? To imagine the circumstances of bringing such moments into being on screen in reverse is a fool's errand. Most of what happens is a version of a mistake, its opposite, that I want to call a miracle. But we do everything we can to prepare in spite of this because that's all that we can do. That and stack ourselves full of dreams and possibilities so that in the moment of creation we stand some chance of pulling together some file from the archive to meet the once-in-a-lifetime moment that every moment is. Perhaps this is the most magical part of the magic of photography, perhaps its most obvious, if not apparent aspect: its ability to capture a representation of a moment and carry it into the future. This makes retracing foolish because it is always, in hind sight, with a feeling of inevitability with which the future never has. Of course there is a way of filmmaking that seeks to reduce the risks, or say possibilities, of filmmaking as much as possible (thinking of studio sets on which, seemingly, everything can be controlled). But even in the most extreme of circumstances, life usually finds a way in.\n\nSo what to do with the overwhelming fear that should accompany any endeavor so out of one’s control? Trade it for creative excitement. And this is where I find myself. Sitting in the pleasure of the unknown and the thrill of possibility. This is out of character and only made possible by many years of concerted effort and psychoanalysis. In the past I would be doing everything possible to mitigate the lack of control and perhaps that method would actually serve the product of the project, but this is not merely about making a thing, this is about living through making, and living well in collaboration with other people.",
+      "status": "published",
+      "updatedAt": "2026-11-29T23:53:18.000Z",
+      "order": 0
+    },
     {
       "id": "entry-mvgnjslz-a9uuw",
       "slug": "hanging-out",
@@ -12,7 +24,7 @@
       "body": "I have always longed to be carefree and I am in love with and hate everyone who is. If you too aren't one of the care free, you probably recognize this feeling. If you are of the carefree variety, this may come as a surprise, perhaps a delightful surprise. I grew up afraid of the world and my way of coping was to be extremely careful. More than anything, I was always careful about how much to reveal about myself while always feeling that I was revealing too much, that (too) much was out of my control. I think this caring developed into a mode of creativity which is centered in caring about things generally but also aesthetically. Caring what this here next to that there might become, caring why I do this or that and not this other thing and what it might start to mean to me and others. The artist cares, even if for the most mundane of things (like the way a paint moves across a surface), and even if at times their care turns into a fire that burns down entire villages. \n\nSo how did I end up on the topic of caring when I came here to talk about Hanging Out? My interest in Hanging Out is that it seems to be a place specifically for carefree activity. And importantly, not carefree as one might be when alone which is a horse of a different color, but carefree togetherness in which the self is confronted, reflected, and refracted by the presence of others and through this there can be a free play (play!) of selves. There is never a goal in true Hanging Out, except a kind of opting out from goals. In college this is a time of not-doing, taken as a place of procrastinating from the work that has been assigned. And yet I am convinced that Hanging Out is perhaps the most important aspect of a liberal arts education, which is to say, of learning how to be the best form of oneself (in the Aristotelian or Emersonian sense) in a society. \n\nMore on this another time...",
       "status": "published",
       "updatedAt": "2026-10-23T12:25:59.198Z",
-      "order": 0
+      "order": 1
     }
   ]
 }
