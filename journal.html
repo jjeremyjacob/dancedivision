@@ -826,14 +826,14 @@
         return Math.max(1, Math.round(words / 210));
     };
 
-    const paragraphText = (value) =>
-        String(value ?? "")
-            .split(/\n\s*\n/)
-            .filter((paragraph) => paragraph.trim())
-            .map((paragraph) =>
-                "<p>" + esc(paragraph).replace(/\n/g, "<br>") + "</p>"
-            )
-            .join("");
+const paragraphText = (value) =>
+    String(value ?? "")
+        .split(/\n\s*\n/)
+        .filter((paragraph) => paragraph.trim())
+        .map((paragraph) =>
+            "<p>" + paragraph.replace(/\n/g, "<br>") + "</p>"
+        )
+        .join("");
 
     function renderPosts() {
 
