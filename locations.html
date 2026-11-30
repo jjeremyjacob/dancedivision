@@ -1,14 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta property="og:image" content="https://jjeremyjacob.github.io/dancedivision/images/dancedivisionsocial.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f4f3ee">
-<meta name="description" content="DANCE DIVISION — location scouting archive.">
+<meta name="theme-color" content="#110d0e">
+<meta name="description" content="DANCE DIVISION — location scouting book, video documentation, and geography index.">
 
-<title>DANCE DIVISION — Locations</title>
+<title>Locations — DANCE DIVISION</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,73 +17,507 @@
 <script src="navigation.js" defer></script>
 
 <style>
-:root {
-    --paper: #f4f3ee;
-    --ink: #171714;
-    --muted: #77766f;
-    --line: #d8d7d0;
-    --accent: #b84c35;
-}
+body.locations-page {
+    --paper: #110d0e;
+    --ink: #f0eadc;
+    --muted: rgba(240, 234, 220, 0.6);
+    --line: rgba(240, 234, 220, 0.16);
+    --line-strong: rgba(240, 234, 220, 0.3);
+    --accent: #ff8fac;
+    --crimson: #ff1744;
+    --mono: "DM Mono", monospace;
+    --sans: "Manrope", sans-serif;
+    --serif: "Playfair Display", serif;
+    --page-pad: clamp(18px, 4vw, 52px);
+    --media-indent: 14%;
+    --media-width: 86%;
+    --spotlight-x: 72%;
+    --spotlight-y: 34%;
 
-* { box-sizing: border-box; }
-
-body {
-    background: var(--paper);
-    color: var(--ink);
-}
-
-.locations-main {
-    width: 100%;
-    padding: 0 4.2vw 80px;
-}
-
-.locations-hero {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(220px,330px);
-    gap: 40px;
-    align-items: end;
-    padding: 56px 0 38px;
-    border-bottom: 1px solid var(--ink);
-}
-
-.eyebrow,
-.micro,
-.location-meta,
-.location-number,
-.locations-footer,
-.field-label {
-    font: 10px/1.6 "DM Mono", monospace;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-
-.eyebrow {
-    color: var(--muted);
-    margin-bottom: 16px;
-}
-
-.hero-title {
     margin: 0;
-    font: 400 clamp(58px,10vw,140px)/.82 "Playfair Display",Georgia,serif;
-    letter-spacing: -.075em;
+    background: #110d0e;
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
 }
 
-.hero-title em { font-weight: 400; }
-
-.hero-copy {
-    font: 12px/1.9 "Manrope",sans-serif;
-    color: #4e4d47;
-    max-width: 340px;
+* {
+    box-sizing: border-box;
 }
 
-.hero-copy p { margin: 0 0 12px; }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+}
 
-.location-toolbar {
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    color: inherit;
+    font: inherit;
+}
+
+body.locations-page main {
+    width: 100%;
+    padding: 0;
+    background: #110d0e;
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+
+body.locations-page main .locations-hero {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    padding: clamp(46px, 6.5vw, 96px) var(--page-pad) clamp(44px, 6vw, 82px);
+    border-bottom: 1px solid var(--line-strong);
+    background:
+        radial-gradient(ellipse 62% 72% at var(--spotlight-x) var(--spotlight-y), rgba(165, 28, 56, 0.34), transparent 64%),
+        radial-gradient(ellipse 46% 52% at 14% 88%, rgba(255, 143, 172, 0.11), transparent 60%),
+        linear-gradient(160deg, #161012 0%, #100c0d 55%, #181014 100%);
+}
+
+body.locations-page main .locations-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(56px, 10vw, 140px);
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--crimson));
+}
+
+.hero-layout {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1480px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 340px);
+    align-items: center;
+    gap: clamp(32px, 6vw, 88px);
+}
+
+body.locations-page main .eyebrow {
+    margin: 0 0 22px;
+    font-family: var(--mono);
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+body.locations-page main .locations-hero h1 {
+    margin: 0;
+    color: #f0eadc;
+    font-family: var(--serif);
+    font-size: clamp(56px, 9.4vw, 144px);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: -0.075em;
+    text-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+
+body.locations-page main .locations-hero h1 em {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.intro-bottom {
+    margin-top: 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+body.locations-page main .hero-copy {
+    max-width: 470px;
+    margin: 0;
+    padding-left: 16px;
+    border-left: 1px solid var(--accent);
+    color: rgba(240, 234, 220, 0.84);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+body.locations-page main .hero-copy p {
+    margin: 0;
+}
+
+body.locations-page main .intro-index {
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+}
+
+.hero-jump-rail {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hero-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid rgba(240, 234, 220, 0.2);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(240, 234, 220, 0.85);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.hero-jump-pill span {
+    color: var(--accent);
+}
+
+.hero-jump-pill:hover,
+.hero-jump-pill:focus-visible {
+    border-color: var(--accent);
+    background: rgba(255, 143, 172, 0.12);
+    color: #ffffff;
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* HERO FEATURED PLATE */
+
+.hero-showcase {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 330px);
+}
+
+.hero-plate-stack {
+    position: relative;
+}
+
+.hero-plate-stack::before {
+    content: "";
+    position: absolute;
+    inset: 10px -10px -10px 10px;
+    border: 1px solid rgba(255, 143, 172, 0.24);
+    background: rgba(255, 255, 255, 0.02);
+    transform: rotate(3deg);
+    pointer-events: none;
+}
+
+.hero-plate-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 9px;
+    border: 1px solid rgba(240, 234, 220, 0.22);
+    background: #1d1618;
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65);
+    transform: rotate(-1.5deg);
+    transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 260ms ease, box-shadow 360ms ease;
+    cursor: pointer;
+    text-align: left;
+}
+
+.hero-plate-card::before {
+    content: "★";
+    position: absolute;
+    top: -13px;
+    right: -13px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    aspect-ratio: 1;
+    background: var(--accent);
+    color: #151011;
+    font-size: 19px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.hero-plate-card:hover,
+.hero-plate-card:focus-visible {
+    transform: rotate(0deg) translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 143, 172, 0.3);
+    outline: none;
+}
+
+.hero-plate-media {
+    position: relative;
+    overflow: hidden;
+    background: #0c090a;
+}
+
+.hero-plate-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    object-fit: cover;
+    transition: opacity 320ms ease, transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hero-plate-card:hover .hero-plate-media img {
+    transform: scale(1.03);
+}
+
+.hero-plate-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 4px 3px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(240, 234, 220, 0.76);
+}
+
+.hero-plate-meta span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hero-plate-meta strong {
+    flex: 0 0 auto;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.hero-showcase-controls {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.hero-showcase-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hero-dot {
+    width: 18px;
+    height: 3px;
+    padding: 0;
+    border: 0;
+    background: rgba(240, 234, 220, 0.24);
+    cursor: pointer;
+    transition: width 220ms ease, background-color 220ms ease;
+}
+
+.hero-dot.is-active {
+    width: 30px;
+    background: var(--accent);
+}
+
+.hero-cycle-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.hero-cycle-btn {
+    padding: 5px 9px;
+    border: 1px solid rgba(240, 234, 220, 0.2);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(240, 234, 220, 0.8);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.hero-cycle-btn:hover {
+    border-color: var(--accent);
+    color: #151011;
+    background: var(--accent);
+}
+
+/* ============================================================
+   STICKY SUBBAR
+============================================================ */
+
+.locations-subbar {
+    position: sticky;
+    top: var(--site-header-height, 64px);
+    z-index: 900;
+    background: rgba(17, 13, 14, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: top 220ms ease;
+}
+
+body.locations-page.headers-hidden .locations-subbar {
+    top: 0;
+}
+
+.locations-subbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px var(--page-pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.locations-subbar-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.locations-subbar-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
+}
+
+.locations-subbar-link {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(240, 234, 220, 0.56);
+    transition: color 180ms ease;
+}
+
+.locations-subbar-link:hover,
+.locations-subbar-link.is-active {
+    color: var(--accent);
+}
+
+.locations-subbar-status {
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(240, 234, 220, 0.55);
+    white-space: nowrap;
+}
+
+.locations-progress-track {
+    width: 100%;
+    height: 2px;
+    background: rgba(240, 234, 220, 0.08);
+}
+
+.locations-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--crimson));
+    transition: width 80ms linear;
+}
+
+/* ============================================================
+   SECTIONS
+============================================================ */
+
+body.locations-page main .locations-section {
+    position: relative;
+    padding: clamp(44px, 6vw, 88px) var(--page-pad) clamp(54px, 7vw, 98px);
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 115px;
+}
+
+body.locations-page main #scouting {
+    background:
+        radial-gradient(ellipse 55% 40% at 88% 14%, rgba(168, 32, 58, 0.16), transparent 62%),
+        #161213;
+}
+
+body.locations-page main #motion-archive {
+    margin: 0;
+    border-top: 0;
+    background:
+        radial-gradient(ellipse 56% 44% at 50% 10%, rgba(255, 143, 172, 0.11), transparent 60%),
+        #1b151a;
+}
+
+body.locations-page main #location-list-section {
+    margin: 0;
+    border-top: 0;
+    background:
+        radial-gradient(ellipse 56% 52% at 24% 82%, rgba(168, 32, 58, 0.24), transparent 60%),
+        linear-gradient(180deg, #211217 0%, #140c0f 100%);
+}
+
+body.locations-page main .section-heading {
+    margin: 0 0 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+body.locations-page main .section-heading h2 {
+    margin: 0;
+    color: #f0eadc;
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.055em;
+}
+
+body.locations-page main .section-heading .section-number {
+    margin-right: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    vertical-align: middle;
+    color: var(--accent);
+}
+
+body.locations-page main .section-note {
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    text-align: right;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* ============================================================
+   SCOUTING TOOLBAR & GRID
+============================================================ */
+
+body.locations-page main .location-toolbar {
+    width: var(--media-width);
+    margin-left: var(--media-indent);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    padding: 22px 0 20px;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 0 0 18px;
+    border-top: 0;
     border-bottom: 1px solid var(--line);
 }
 
@@ -96,202 +529,312 @@ body {
     gap: 8px;
 }
 
-.location-button,
-.filter-button {
-    border: 1px solid var(--ink);
+.look-density {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+body.locations-page main .filter-button,
+body.locations-page main .location-button,
+body.locations-page main .density-btn {
+    padding: 7px 12px;
+    border: 1px solid var(--line-strong);
     border-radius: 0;
-    background: transparent;
-    color: var(--ink);
-    padding: 10px 13px;
-    font: 10px "DM Mono",monospace;
-    letter-spacing: .045em;
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(240, 234, 220, 0.78);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
-.location-button:hover,
-.filter-button:hover,
-.filter-button.is-active {
-    background: var(--ink);
-    color: var(--paper);
+body.locations-page main .filter-button:hover,
+body.locations-page main .location-button:hover:not(:disabled),
+body.locations-page main .density-btn:hover {
+    border-color: var(--accent);
+    color: #ffffff;
 }
 
-.location-button.primary {
-    background: var(--ink);
-    color: var(--paper);
-}
-
-.location-button.primary:hover {
+body.locations-page main .filter-button.is-active,
+body.locations-page main .density-btn.is-active {
     background: var(--accent);
     border-color: var(--accent);
+    color: #151011;
+    font-weight: 500;
 }
 
-.location-search {
-    width: min(230px,55vw);
-    padding: 10px 0;
+body.locations-page main .location-search {
+    width: min(210px, 55vw);
+    padding: 7px 0;
     border: 0;
-    border-bottom: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line-strong);
     border-radius: 0;
     background: transparent;
-    color: var(--ink);
-    font: 11px "DM Mono",monospace;
-    outline-offset: 4px;
+    color: #f0eadc;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    outline: none;
+    transition: border-color 180ms ease;
 }
 
-.location-count {
-    color: var(--muted);
-    font: 10px "DM Mono",monospace;
-    letter-spacing: .04em;
+body.locations-page main .location-search::placeholder {
+    color: rgba(240, 234, 220, 0.42);
 }
 
-.location-grid {
+body.locations-page main .location-search:focus {
+    border-bottom-color: var(--accent);
+}
+
+body.locations-page main .location-grid {
+    width: var(--media-width);
+    margin-left: var(--media-indent);
+    margin-top: 30px;
+    padding-top: 0;
     display: grid;
-    grid-template-columns: repeat(8,minmax(0,1fr));
-    gap: 22px 10px;
-    padding-top: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px 20px;
 }
 
-.location-card {
+body.locations-page main .location-grid.is-compact {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px 14px;
+}
+
+body.locations-page main .location-grid.is-sheet10 {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 10px 8px;
+}
+
+body.locations-page main .location-card {
     min-width: 0;
     cursor: pointer;
+    transition: transform 340ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 340ms ease;
 }
 
-.location-image-wrap {
+body.locations-page main .location-card:nth-child(odd) {
+    transform: rotate(-0.55deg);
+}
+
+body.locations-page main .location-card:nth-child(even) {
+    transform: rotate(0.5deg);
+}
+
+body.locations-page main .location-image-wrap {
     position: relative;
-    aspect-ratio: 9/16;
+    aspect-ratio: 9 / 16;
+    padding: 6px;
+    border: 1px solid rgba(240, 234, 220, 0.14);
+    background: #1f191a;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
     overflow: hidden;
-    background: #e4e2da;
+    transition: border-color 240ms ease, box-shadow 340ms ease;
 }
 
-.location-image-wrap img {
+body.locations-page main .location-grid.is-sheet10 .location-image-wrap {
+    padding: 3px;
+}
+
+body.locations-page main .location-image-wrap img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(100%);
-    transition: filter .25s ease,transform .4s ease;
+    filter: saturate(0.84) contrast(1.05);
+    transition: filter 320ms ease, transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.location-card:hover .location-image-wrap img,
-.location-card:focus-visible .location-image-wrap img {
-    filter: grayscale(0%);
-    transform: scale(1.015);
-}
-
-.location-index {
+body.locations-page main .location-index {
     position: absolute;
-    top: 8px;
-    left: 8px;
-    color: white;
-    font: 9px "DM Mono",monospace;
-    text-shadow: 0 1px 5px #000;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 3px 6px;
+    background: rgba(17, 13, 14, 0.84);
+    border: 1px solid rgba(240, 234, 220, 0.22);
+    color: rgba(240, 234, 220, 0.88);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-shadow: none;
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
 
-.location-open {
+body.locations-page main .location-grid.is-sheet10 .location-index {
+    top: 6px;
+    left: 6px;
+    padding: 2px 4px;
+    font-size: 7px;
+}
+
+body.locations-page main .location-open {
     position: absolute;
-    right: 8px;
-    bottom: 8px;
-    color: white;
-    font: 17px "DM Mono",monospace;
-    text-shadow: 0 1px 5px #000;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    padding: 3px 7px;
+    background: var(--accent);
+    color: #151011;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1;
+    text-shadow: none;
     opacity: 0;
-    transition: opacity .2s;
+    transition: opacity 200ms ease;
 }
 
-.location-card:hover .location-open { opacity: 1; }
+@media (hover: hover) {
+    body.locations-page main .location-card:hover,
+    body.locations-page main .location-card:focus-visible {
+        transform: translateY(-6px) rotate(0deg);
+        box-shadow: none;
+        outline: none;
+    }
 
-.location-card-title {
-    margin: 9px 0 3px;
-    font: 600 11px/1.4 "Manrope",sans-serif;
+    body.locations-page main .location-card:hover .location-image-wrap,
+    body.locations-page main .location-card:focus-visible .location-image-wrap {
+        border-color: var(--accent);
+        box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 143, 172, 0.28);
+    }
+
+    body.locations-page main .location-card:hover .location-image-wrap img,
+    body.locations-page main .location-card:focus-visible .location-image-wrap img {
+        filter: saturate(1.06) contrast(1.06);
+        transform: scale(1.035);
+    }
+
+    body.locations-page main .location-card:hover .location-index,
+    body.locations-page main .location-card:focus-visible .location-index {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #151011;
+    }
+
+    body.locations-page main .location-card:hover .location-open,
+    body.locations-page main .location-card:focus-visible .location-open {
+        opacity: 1;
+    }
+}
+
+body.locations-page main .location-card-title {
+    margin: 10px 0 3px;
+    color: #f0eadc;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
     overflow-wrap: anywhere;
 }
 
-.location-card-subtitle {
+body.locations-page main .location-card-subtitle {
     display: flex;
     justify-content: space-between;
-    gap: 5px;
-    color: var(--muted);
-    font: 9px/1.5 "DM Mono",monospace;
+    gap: 6px;
+    color: rgba(240, 234, 220, 0.54);
+    font-family: var(--mono);
+    font-size: 8.5px;
+    line-height: 1.5;
     text-transform: uppercase;
 }
 
-.location-card-note {
-    margin: 6px 0 0;
-    font: 10px/1.6 "Manrope",sans-serif;
-    color: #55544d;
+body.locations-page main .location-grid.is-sheet10 .location-card-title,
+body.locations-page main .location-grid.is-sheet10 .location-card-subtitle,
+body.locations-page main .location-grid.is-sheet10 .location-open {
+    display: none;
 }
 
 .empty-state {
-    padding: 60px 0;
+    width: var(--media-width);
+    margin-left: var(--media-indent);
+    padding: 64px 0;
     text-align: center;
     color: var(--muted);
-    font: 10px/1.8 "DM Mono",monospace;
-    letter-spacing: .06em;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-.locations-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding-top: 26px;
-    margin-top: 30px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
+/* ============================================================
+   VIDEO DOCUMENTATION
+============================================================ */
+
+.motion-subsection {
+    width: var(--media-width);
+    margin-left: var(--media-indent);
+    margin-top: 34px;
 }
-
-/* MOTION ARCHIVE */
-
-.motion-section {
-    padding-top: 76px;
-    margin-top: 64px;
-    border-top: 1px solid var(--ink);
-}
-
-.motion-subsection { margin-top: 48px; }
 
 .motion-label {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 20px;
-    padding-bottom: 13px;
+    padding-bottom: 12px;
     margin-bottom: 18px;
     border-bottom: 1px solid var(--line);
-    font: 10px "DM Mono",monospace;
-    letter-spacing: .08em;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    color: #f0eadc;
 }
 
-.motion-label span:last-child { color: var(--muted); }
+.motion-label span:last-child {
+    color: var(--accent);
+}
 
 .motion-grid {
     display: grid;
-    gap: 22px 12px;
+    gap: 26px 20px;
 }
 
 .motion-grid.vertical {
-    grid-template-columns: repeat(6,minmax(0,1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .motion-grid.horizontal {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.motion-card {
+body.locations-page main .motion-card {
     min-width: 0;
-    background: transparent;
+    padding: 8px;
+    border: 1px solid rgba(240, 234, 220, 0.14);
+    background: #120e12;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
+    transition: border-color 240ms ease, box-shadow 240ms ease, transform 300ms ease;
+}
+
+body.locations-page main .motion-card:hover {
+    border-color: rgba(255, 143, 172, 0.45);
+    transform: translateY(-3px);
+}
+
+body.locations-page main .motion-card.is-playing {
+    border-color: var(--accent);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 143, 172, 0.3);
 }
 
 .motion-frame {
     position: relative;
     width: 100%;
     overflow: hidden;
-    background: var(--paper);
-    border: 1px solid var(--line);
+    background: #0a0809;
 }
 
-.motion-grid.vertical .motion-frame { aspect-ratio: 9/16; }
-.motion-grid.horizontal .motion-frame { aspect-ratio: 16/9; }
+.motion-grid.vertical .motion-frame {
+    aspect-ratio: 9 / 16;
+}
+
+.motion-grid.horizontal .motion-frame {
+    aspect-ratio: 16 / 9;
+}
 
 .motion-frame iframe {
     position: absolute;
@@ -300,10 +843,8 @@ body {
     width: 100%;
     height: 100%;
     border: 0;
-    background: var(--paper);
+    background: #0a0809;
 }
-
-/* CLICK-TO-PLAY OVERLAY */
 
 .motion-click-toggle {
     position: absolute;
@@ -319,35 +860,61 @@ body {
 }
 
 .motion-click-toggle:focus-visible {
-    outline: 1px solid var(--ink);
+    outline: 1px solid var(--accent);
     outline-offset: -4px;
 }
 
-/* MINIMAL CUSTOM VIMEO CONTROLS */
+.motion-state-pill {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    padding: 4px 8px;
+    background: rgba(17, 13, 14, 0.84);
+    border: 1px solid rgba(240, 234, 220, 0.24);
+    color: #f0eadc;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+body.locations-page main .motion-card.is-playing .motion-state-pill {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #151011;
+}
 
 .simple-controls {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 0 0;
-    background: var(--paper);
+    gap: 10px;
+    padding: 10px 2px 2px;
+    background: transparent;
 }
 
 .simple-controls button {
     flex: 0 0 auto;
-    padding: 0;
-    border: 0;
+    padding: 4px 7px;
+    border: 1px solid rgba(240, 234, 220, 0.2);
     outline: none;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--mono, "DM Mono", monospace);
-    font-size: 9px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #f0eadc;
+    font-family: var(--mono);
+    font-size: 8px;
     line-height: 1;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.08em;
     cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
-.simple-controls button:hover { opacity: .55; }
+.simple-controls button:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #151011;
+}
 
 .video-progress {
     flex: 1 1 auto;
@@ -360,73 +927,139 @@ body {
     outline: none;
     appearance: none;
     -webkit-appearance: none;
-    background: rgba(21,21,21,.22);
+    background: rgba(240, 234, 220, 0.22);
     cursor: pointer;
 }
 
 .video-progress::-webkit-slider-runnable-track {
     height: 2px;
-    background: rgba(21,21,21,.22);
+    background: rgba(240, 234, 220, 0.22);
 }
 
 .video-progress::-webkit-slider-thumb {
-    width: 7px;
-    height: 7px;
-    margin-top: -2.5px;
+    width: 8px;
+    height: 8px;
+    margin-top: -3px;
     border: 0;
     border-radius: 50%;
     appearance: none;
     -webkit-appearance: none;
-    background: var(--ink);
+    background: var(--accent);
 }
 
 .video-progress::-moz-range-track {
     height: 2px;
     border: 0;
-    background: rgba(21,21,21,.22);
+    background: rgba(240, 234, 220, 0.22);
 }
 
 .video-progress::-moz-range-thumb {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border: 0;
     border-radius: 50%;
-    background: var(--ink);
+    background: var(--accent);
 }
 
-.motion-caption {
-    padding-top: 10px;
+.motion-meta {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
+    padding: 10px 2px 4px;
+    border-top: 1px solid rgba(240, 234, 220, 0.1);
+    margin-top: 8px;
 }
 
-.motion-title {
-    font-family: var(--serif, "Playfair Display", serif);
-    font-size: 12px;
-    font-weight: 400;
+.motion-meta-title {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: #f0eadc;
 }
 
-.motion-index {
-    font-family: var(--mono, "DM Mono", monospace);
+.motion-meta-index {
+    font-family: var(--mono);
     font-size: 9px;
-    color: var(--muted);
+    color: var(--accent);
 }
 
-.motion-empty {
-    display: flex;
+/* ============================================================
+   LOCATION DIRECTORY
+============================================================ */
+
+.location-directory {
+    width: var(--media-width);
+    margin-left: var(--media-indent);
+    margin-top: 26px;
+    padding: 0 18px;
+    border-top: 1px solid rgba(240, 234, 220, 0.24);
+    border-bottom: 1px solid rgba(240, 234, 220, 0.24);
+    background: rgba(12, 8, 10, 0.35);
+}
+
+.directory-item {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 26px;
+    gap: 18px;
     align-items: center;
-    justify-content: center;
-    min-height: 180px;
-    border: 1px solid var(--line);
-    color: var(--muted);
-    font: 9px "DM Mono",monospace;
-    letter-spacing: .08em;
-    text-align: center;
+    padding: 20px 6px;
+    border-bottom: 1px solid rgba(240, 234, 220, 0.14);
+    color: #f0eadc;
+    text-decoration: none;
+    transition: padding-left 220ms ease, background-color 220ms ease;
 }
 
-/* LOCATION DIALOG */
+.directory-item:last-child {
+    border-bottom: 0;
+}
+
+.directory-item:hover {
+    padding-left: 14px;
+    background: rgba(255, 143, 172, 0.06);
+}
+
+.directory-number {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+.directory-name {
+    display: block;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.directory-detail {
+    display: block;
+    margin-top: 4px;
+    color: rgba(240, 234, 220, 0.58);
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.directory-arrow {
+    justify-self: end;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 200ms ease;
+}
+
+.directory-item:hover .directory-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* ============================================================
+   DARK LOCATION DIALOG
+============================================================ */
 
 .overlay {
     position: fixed;
@@ -435,38 +1068,60 @@ body {
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    background: rgba(23,23,20,.82);
+    padding: 24px;
+    background: rgba(10, 8, 9, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
-.overlay.is-open { display: flex; }
+.overlay.is-open {
+    display: flex;
+}
 
 .dialog {
     position: relative;
-    width: min(100%,1000px);
+    width: min(100%, 1040px);
     max-height: 92vh;
     overflow: auto;
     display: grid;
-    grid-template-columns: minmax(0,1.05fr) minmax(300px,.95fr);
-    background: var(--paper);
-    color: var(--ink);
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    background: #181214;
+    color: #f0eadc;
+    border: 1px solid rgba(240, 234, 220, 0.22);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.85);
 }
 
 .dialog-top {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
+    padding: 13px 18px;
+    border-bottom: 1px solid rgba(240, 234, 220, 0.16);
+}
+
+.dialog-top .micro {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
 }
 
 .close-button {
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font: 26px/1 "DM Mono",monospace;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(240, 234, 220, 0.2);
+    background: rgba(255, 255, 255, 0.03);
+    color: #f0eadc;
+    font: 20px / 1 var(--mono);
     cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease;
+}
+
+.close-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .dialog-image {
@@ -476,9 +1131,9 @@ body {
     justify-content: center;
     width: 100%;
     min-height: 420px;
-    height: min(68vh,680px);
+    height: min(68vh, 680px);
     align-self: center;
-    background: var(--paper);
+    background: #0d0a0b;
     overflow: hidden;
 }
 
@@ -490,267 +1145,229 @@ body {
     max-height: 100%;
     object-fit: contain;
     filter: none;
-    background: var(--paper);
+    background: #0d0a0b;
 }
 
-.dialog-content { padding: 30px 32px; overflow: auto; }
+.dialog-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px 34px;
+    overflow: auto;
+    border-left: 1px solid rgba(240, 234, 220, 0.14);
+}
 
 .dialog-title {
-    margin: 0 0 16px;
-    font: 400 clamp(32px,5vw,52px)/1 "Playfair Display",Georgia,serif;
-    letter-spacing: -.04em;
+    margin: 0 0 18px;
+    color: #f0eadc;
+    font: 400 clamp(30px, 4.5vw, 48px) / 1.02 var(--serif);
+    letter-spacing: -0.04em;
 }
 
 .dialog-copy {
-    font: 12px/1.8 "Manrope",sans-serif;
+    font: 13px / 1.8 var(--sans);
+    color: rgba(240, 234, 220, 0.84);
     white-space: pre-wrap;
 }
 
 .dialog-meta {
-    margin-top: 18px;
+    margin-top: 20px;
     padding-top: 16px;
-    border-top: 1px solid var(--line);
-    font: 10px/1.8 "DM Mono",monospace;
+    border-top: 1px solid rgba(240, 234, 220, 0.16);
+    font: 10px / 1.8 var(--mono);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--accent);
 }
 
 .dialog-nav {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    margin-top: 24px;
+    margin-top: 26px;
 }
 
-.dialog-nav button:disabled { opacity: .25; cursor: default; }
-
-/* EDITOR */
-
-.editor-main { width: 100%; padding: 0 4.2vw 80px; }
-
-.editor-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
+.dialog-nav .location-button {
+    padding: 9px 14px;
+    border: 1px solid rgba(240, 234, 220, 0.24);
+    background: rgba(255, 255, 255, 0.03);
+    color: #f0eadc;
+    font: 9px / 1 var(--mono);
+    letter-spacing: 0.09em;
+    cursor: pointer;
 }
 
-.editor-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-.editor-grid {
-    display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    gap: 24px 12px;
-    padding-top: 20px;
+.dialog-nav .location-button:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #151011;
 }
 
-.editor-grid .location-image-wrap img { filter: none; }
-.editor-grid .location-card:hover .location-image-wrap img { transform: scale(1.015); }
-
-.editor-form { padding: 0 24px 24px; }
-
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+.dialog-nav button:disabled {
+    opacity: 0.25;
+    cursor: default;
 }
 
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 0 0 14px;
+/* SCROLL REVEAL */
+
+body.locations-page.has-reveal .reveal-card {
+    opacity: 0;
+    transform: translateY(16px);
 }
 
-.field.full { grid-column: 1/-1; }
-
-.field-label { color: var(--muted); }
-
-.field input,
-.field textarea,
-.field select {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink);
-    font: 12px/1.5 "Manrope",sans-serif;
+body.locations-page.has-reveal .reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-.field textarea { min-height: 100px; resize: vertical; }
-
-.dialog-note {
-    font: 10px/1.7 "DM Mono",monospace;
-    color: var(--muted);
+body.locations-page.has-reveal .location-card.reveal-card.is-visible:nth-child(odd) {
+    transform: rotate(-0.55deg);
 }
 
-.dialog-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 20px;
+body.locations-page.has-reveal .location-card.reveal-card.is-visible:nth-child(even) {
+    transform: rotate(0.5deg);
 }
 
-.import-input { display: none; }
-
-.status-notice {
-    padding: 12px 0;
-    color: var(--muted);
-    font: 10px/1.6 "DM Mono",monospace;
+body.locations-page.has-reveal .location-card.reveal-card.is-visible:hover,
+body.locations-page.has-reveal .location-card.reveal-card.is-visible:focus-visible {
+    transform: translateY(-6px) rotate(0deg);
 }
 
-/* LOCATION INDEX */
+/* ============================================================
+   RESPONSIVE
+============================================================ */
 
-.location-index-section {
-    padding-top: 76px;
-    margin-top: 64px;
-    border-top: 1px solid var(--ink);
-}
+@media (max-width: 1000px) {
+    body.locations-page {
+        --media-indent: 0%;
+        --media-width: 100%;
+    }
 
-.map-heading-row {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(220px,330px);
-    gap: 40px;
-    align-items: end;
-    margin-bottom: 42px;
-}
+    .hero-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(210px, 280px);
+        gap: 32px;
+    }
 
-.map-kicker {
-    margin-bottom: 16px;
-    color: var(--muted);
-    font: 10px/1.6 "DM Mono",monospace;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
+    body.locations-page main .location-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 14px;
+    }
 
-.map-title {
-    margin: 0;
-    font: 400 clamp(54px,8vw,112px)/.88 "Playfair Display",Georgia,serif;
-    letter-spacing: -.065em;
-}
+    body.locations-page main .location-grid.is-compact {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px 12px;
+    }
 
-.map-title em { font-weight: 400; }
+    body.locations-page main .location-grid.is-sheet10 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px 8px;
+    }
 
-.map-intro {
-    max-width: 340px;
-    margin: 0 0 5px;
-    color: #4e4d47;
-    font: 12px/1.9 "Manrope",sans-serif;
-}
-
-.location-directory {
-    border-top: 1px solid var(--ink);
-}
-
-.directory-item {
-    display: grid;
-    grid-template-columns: 64px minmax(0,1fr) 30px;
-    gap: 18px;
-    align-items: center;
-    padding: 22px 4px;
-    border-bottom: 1px solid var(--line);
-    color: var(--ink);
-    text-decoration: none;
-    transition: padding .25s ease, background .25s ease;
-}
-
-.directory-item:hover {
-    padding-left: 12px;
-    padding-right: 12px;
-    background: rgba(23,23,20,.035);
-}
-
-.directory-number {
-    color: var(--muted);
-    font: 10px "DM Mono",monospace;
-    letter-spacing: .06em;
-}
-
-.directory-name {
-    display: block;
-    font: 500 17px/1.4 "Manrope",sans-serif;
-}
-
-.directory-detail {
-    display: block;
-    margin-top: 5px;
-    color: var(--muted);
-    font: 9px/1.6 "DM Mono",monospace;
-    letter-spacing: .035em;
-    text-transform: uppercase;
-}
-
-.directory-arrow {
-    justify-self: end;
-    color: var(--muted);
-    font: 20px/1 "DM Mono",monospace;
-    transition: color .2s ease, transform .2s ease;
-}
-
-.directory-item:hover .directory-arrow {
-    color: var(--accent);
-    transform: translate(3px,-3px);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1100px) {
-    .location-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
-    .motion-grid.vertical { grid-template-columns: repeat(4,minmax(0,1fr)); }
-}
-
-@media(max-width:900px) {
-    .location-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-    .locations-hero { grid-template-columns: 1fr minmax(190px,280px); }
-    .dialog { grid-template-columns: 1fr 1fr; }
-    .dialog-content { padding: 26px 22px; }
-
-    .editor-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-
-    .map-heading-row {
-        grid-template-columns: 1fr minmax(190px,280px);
-        gap: 24px;
+    .motion-grid.vertical {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media(max-width:650px) {
-    .locations-main,
-    .editor-main { padding: 0 16px 48px; }
+@media (max-width: 650px) {
+    body.locations-page {
+        --page-pad: 15px;
+        --media-indent: 0%;
+        --media-width: 100%;
+    }
 
-    .locations-hero {
+    .hero-layout {
         grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 38px 0 26px;
+        gap: 34px;
     }
 
-    .hero-title { font-size: clamp(64px,18vw,100px); }
-    .hero-copy { max-width: 460px; }
+    .hero-showcase {
+        width: min(76%, 270px);
+        justify-self: end;
+        margin-right: 10px;
+    }
 
-    .location-toolbar {
+    body.locations-page main .locations-hero {
+        padding-top: 36px;
+        padding-bottom: 40px;
+    }
+
+    body.locations-page main .locations-hero h1 {
+        font-size: clamp(50px, 14.5vw, 86px);
+    }
+
+    .intro-bottom {
+        margin-top: 24px;
         align-items: flex-start;
         flex-direction: column;
+        gap: 12px;
+    }
+
+    .locations-subbar-status {
+        display: none;
+    }
+
+    body.locations-page main .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    body.locations-page main .section-heading h2 {
+        font-size: clamp(32px, 9vw, 46px);
+    }
+
+    body.locations-page main .section-note {
+        text-align: left;
+    }
+
+    .look-density {
+        display: none;
     }
 
     .toolbar-left,
-    .toolbar-right { width: 100%; }
-
-    .toolbar-right { justify-content: space-between; }
-    .location-search { flex: 1; width: auto; }
-
-    .location-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-        gap: 22px 9px;
+    .toolbar-right {
+        width: 100%;
     }
 
-    .location-card-title { font-size: 12px; }
-    .location-card-note { font-size: 10px; }
-    .location-open { opacity: 1; }
+    .toolbar-right {
+        justify-content: space-between;
+    }
 
-    .locations-footer { flex-direction: column; gap: 5px; }
+    body.locations-page main .location-search {
+        flex: 1;
+        width: auto;
+    }
+
+    body.locations-page main .location-grid,
+    body.locations-page main .location-grid.is-compact,
+    body.locations-page main .location-grid.is-sheet10 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 10px;
+    }
+
+    body.locations-page main .location-grid.is-sheet10 .location-card-title,
+    body.locations-page main .location-grid.is-sheet10 .location-card-subtitle {
+        display: block;
+    }
+
+    body.locations-page main .location-open {
+        opacity: 1;
+    }
+
+    .motion-grid.vertical {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .motion-grid.horizontal {
+        grid-template-columns: 1fr;
+    }
+
+    .directory-item {
+        grid-template-columns: 38px minmax(0, 1fr) 22px;
+        gap: 10px;
+        padding: 16px 2px;
+    }
 
     .dialog {
         display: block;
@@ -759,104 +1376,137 @@ body {
 
     .dialog-image {
         width: 100%;
-        height: 48vh;
+        height: 46vh;
         min-height: 220px;
     }
 
-    .dialog-image img {
-        width: 100%;
-        height: 100%;
-        max-height: 100%;
-        object-fit: contain;
+    .dialog-content {
+        padding: 22px 18px;
+        border-left: 0;
+        border-top: 1px solid rgba(240, 234, 220, 0.14);
     }
+}
 
-    .dialog-content { padding: 22px 18px; }
-    .form-grid { grid-template-columns: 1fr; }
-    .field.full { grid-column: auto; }
-    .editor-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-
-    .location-index-section,
-    .motion-section {
-        padding-top: 48px;
-        margin-top: 44px;
+@media (prefers-reduced-motion: reduce) {
+    body.locations-page main .location-card,
+    body.locations-page main .location-image-wrap img,
+    .hero-plate-card,
+    .hero-plate-media img,
+    body.locations-page main .motion-card {
+        transition: none;
+        transform: none !important;
     }
-
-    .map-heading-row {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        margin-bottom: 20px;
-    }
-
-    .map-title { font-size: clamp(48px,13vw,76px); }
-
-    .directory-item {
-        grid-template-columns: 42px minmax(0,1fr) 24px;
-        gap: 10px;
-        padding: 18px 0;
-    }
-
-    .motion-grid.vertical {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-
-    .motion-grid.horizontal { grid-template-columns: 1fr; }
-    .motion-subsection { margin-top: 36px; }
 }
 </style>
 </head>
 
-<body>
+<body class="locations-page">
 
-<main class="locations-main">
+<main>
 
-    <section class="locations-hero">
-        <div>
-            <div class="eyebrow">DANCE DIVISION / PRODUCTION / SCOUTING ARCHIVE</div>
-            <h1 class="hero-title">The <em>Location</em><br>Book.</h1>
-        </div>
+    <section class="locations-hero" id="locationsHero">
+        <div class="hero-layout">
+            <div class="hero-copy-col">
+                <p class="eyebrow">DANCE DIVISION / PRODUCTION / SCOUTING</p>
+                <h1>The <em>Location</em><br>Book.</h1>
 
-        <div class="hero-copy">
-            <p>A visual archive of places for the series: rooms, buildings, streets, landscapes, and spaces with the right character.</p>
-        </div>
-    </section>
+                <div class="intro-bottom">
+                    <div class="hero-copy">
+                        <p>Rooms, rehearsal halls, streets, woods, and civic spaces scouted across the Hudson Valley for Dance Division.</p>
+                    </div>
+                    <span class="intro-index">LOCATION BOOK / 01—03</span>
+                </div>
 
-    <section class="location-toolbar" aria-label="Location controls">
-        <div class="toolbar-left">
-            <button class="filter-button is-active" data-filter="all" type="button">ALL LOCATIONS</button>
-            <button class="filter-button" data-filter="interior" type="button">INTERIOR</button>
-            <button class="filter-button" data-filter="exterior" type="button">EXTERIOR</button>
-            <button class="filter-button" data-filter="other" type="button">OTHER</button>
-        </div>
-
-        <div class="toolbar-right">
-            <input class="location-search" id="locationSearch" type="search" placeholder="SEARCH LOCATIONS" aria-label="Search locations">
-            <span class="location-count" id="locationCount">0 LOCATIONS</span>
-        </div>
-    </section>
-
-    <section class="location-grid" id="locationGrid" aria-label="Location photographs"></section>
-    <div class="empty-state" id="emptyState">THE LOCATION ARCHIVE IS EMPTY.</div>
-
-    <!-- MOTION ARCHIVE -->
-
-    <section class="motion-section" id="motion-archive">
-
-        <div class="map-heading-row">
-            <div>
-                <div class="map-kicker">DANCE DIVISION / LOCATION VIDEO</div>
-                <h2 class="map-title">Video<em>Documentation</em></h2>
+                <nav class="hero-jump-rail" aria-label="Jump to locations section">
+                    <a class="hero-jump-pill" href="#scouting"><span>01</span> Scouting Plates · <b id="heroJumpCount" style="font-weight:400;">—</b></a>
+                    <a class="hero-jump-pill" href="#motion-archive"><span>02</span> Video Docs · 02</a>
+                    <a class="hero-jump-pill" href="#location-list-section"><span>03</span> Geography · 07</a>
+                </nav>
             </div>
-            <p class="map-intro"></p>
+
+            <div class="hero-showcase" aria-label="Featured location plate">
+                <div class="hero-plate-stack">
+                    <button class="hero-plate-card" id="heroPlateCard" type="button" aria-label="Open featured location plate">
+                        <div class="hero-plate-media">
+                            <img id="heroPlateImg" src="images/location-1.webp" alt="Residence Hall / Dorms">
+                        </div>
+                        <div class="hero-plate-meta">
+                            <span id="heroPlateLabel">001 / RESIDENCE HALL</span>
+                            <strong>OPEN ↗</strong>
+                        </div>
+                    </button>
+                </div>
+                <div class="hero-showcase-controls">
+                    <div class="hero-showcase-dots" id="heroDots" role="tablist" aria-label="Featured location selector"></div>
+                    <div class="hero-cycle-btns">
+                        <button class="hero-cycle-btn" id="heroPrev" type="button" aria-label="Previous featured location">←</button>
+                        <button class="hero-cycle-btn" id="heroNext" type="button" aria-label="Next featured location">→</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <nav class="locations-subbar" aria-label="Location sections">
+        <div class="locations-subbar-inner">
+            <div class="locations-subbar-links">
+                <a class="locations-subbar-link is-active" href="#scouting" data-section="scouting">01 / Scouting</a>
+                <a class="locations-subbar-link" href="#motion-archive" data-section="motion-archive">02 / Video</a>
+                <a class="locations-subbar-link" href="#location-list-section" data-section="location-list-section">03 / Geography</a>
+            </div>
+            <span class="locations-subbar-status" id="subbarStatus">01 — SCOUTING PLATES</span>
+        </div>
+        <div class="locations-progress-track" aria-hidden="true">
+            <div class="locations-progress-fill" id="locationsProgressFill"></div>
+        </div>
+    </nav>
+
+    <!-- 01 / SCOUTING PLATES -->
+
+    <section class="locations-section" id="scouting">
+        <div class="section-heading">
+            <h2><span class="section-number">01 —</span>SCOUTING PLATES</h2>
+            <span class="section-note" id="locationCount">0 LOCATIONS</span>
+        </div>
+
+        <div class="location-toolbar" aria-label="Location controls">
+            <div class="toolbar-left">
+                <button class="filter-button is-active" data-filter="all" type="button" aria-pressed="true">ALL</button>
+                <button class="filter-button" data-filter="interior" type="button" aria-pressed="false">INTERIOR</button>
+                <button class="filter-button" data-filter="exterior" type="button" aria-pressed="false">EXTERIOR</button>
+                <button class="filter-button" data-filter="other" type="button" aria-pressed="false">OTHER</button>
+            </div>
+
+            <div class="toolbar-right">
+                <input class="location-search" id="locationSearch" type="search" placeholder="SEARCH (⌘K)" aria-label="Search locations">
+                <div class="look-density" role="group" aria-label="Grid column density">
+                    <button class="density-btn is-active" type="button" data-density="editorial" aria-pressed="true">4-UP PLATES</button>
+                    <button class="density-btn" type="button" data-density="compact" aria-pressed="false">6-UP SHEET</button>
+                    <button class="density-btn" type="button" data-density="sheet10" aria-pressed="false">10-UP SHEET</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="location-grid" id="locationGrid" aria-label="Location photographs"></section>
+        <div class="empty-state" id="emptyState">LOADING LOCATIONS…</div>
+    </section>
+
+    <!-- 02 / VIDEO DOCUMENTATION -->
+
+    <section class="locations-section motion-section" id="motion-archive">
+        <div class="section-heading">
+            <h2><span class="section-number">02 —</span>VIDEO DOCUMENTATION</h2>
+            <span class="section-note">SCOUTING REELS / 9:16 + 16:9</span>
         </div>
 
         <div class="motion-subsection">
             <div class="motion-label">
-                <span>01 / Vertical</span>
+                <span>01 / VERTICAL</span>
                 <span>9:16</span>
             </div>
 
             <div class="motion-grid vertical" id="verticalVideoGrid">
-                <article class="motion-card">
+                <article class="motion-card reveal-card">
                     <div class="motion-frame">
                         <iframe
                             src="https://player.vimeo.com/video/1246279895?h=3caf6f5d1c&controls=0&title=0&byline=0&portrait=0&badge=0&autopause=0&transparent=0"
@@ -866,6 +1516,7 @@ body {
                             referrerpolicy="strict-origin-when-cross-origin"
                             title="Dance Division — Vertical Video Documentation">
                         </iframe>
+                        <span class="motion-state-pill" aria-hidden="true">PLAY</span>
                         <button class="motion-click-toggle" type="button" aria-label="Play video"></button>
                     </div>
 
@@ -875,9 +1526,9 @@ body {
                         <button class="volume-toggle" type="button" aria-label="Unmute video">SOUND</button>
                     </div>
 
-                    <div class="motion-caption">
-                        <span class="motion-title">November 11th Kaatsbaan Scouting / 10-22mm Lens</span>
-                        <span class="motion-index">01 / 01</span>
+                    <div class="motion-meta">
+                        <span class="motion-meta-title">November 11th Kaatsbaan Scouting / 10–22mm Lens</span>
+                        <span class="motion-meta-index">01 / 01</span>
                     </div>
                 </article>
             </div>
@@ -885,12 +1536,12 @@ body {
 
         <div class="motion-subsection">
             <div class="motion-label">
-                <span>02 / Horizontal</span>
+                <span>02 / HORIZONTAL</span>
                 <span>16:9</span>
             </div>
 
             <div class="motion-grid horizontal" id="horizontalVideoGrid">
-                <article class="motion-card">
+                <article class="motion-card reveal-card">
                     <div class="motion-frame">
                         <iframe
                             src="https://player.vimeo.com/video/1246277849?h=b3d4591c55&controls=0&title=0&byline=0&portrait=0&badge=0&autopause=0&transparent=0"
@@ -900,6 +1551,7 @@ body {
                             referrerpolicy="strict-origin-when-cross-origin"
                             title="Dance Division — Horizontal Video Documentation">
                         </iframe>
+                        <span class="motion-state-pill" aria-hidden="true">PLAY</span>
                         <button class="motion-click-toggle" type="button" aria-label="Play video"></button>
                     </div>
 
@@ -909,27 +1561,21 @@ body {
                         <button class="volume-toggle" type="button" aria-label="Unmute video">SOUND</button>
                     </div>
 
-                    <div class="motion-caption">
-                        <span class="motion-title">November 11th Kaatsbaan Scouting</span>
-                        <span class="motion-index">01 / 01</span>
+                    <div class="motion-meta">
+                        <span class="motion-meta-title">November 11th Kaatsbaan Scouting</span>
+                        <span class="motion-meta-index">01 / 01</span>
                     </div>
                 </article>
             </div>
         </div>
-
     </section>
 
-    <!-- LOCATION INDEX -->
+    <!-- 03 / LOCATION INDEX -->
 
-    <section class="location-index-section" id="location-list-section" aria-labelledby="mapTitle">
-
-        <div class="map-heading-row">
-            <div>
-                <div class="map-kicker">DANCE DIVISION / PRODUCTION / GEOGRAPHY</div>
-                <h2 class="map-title" id="mapTitle">Location <em>Index.</em></h2>
-            </div>
-
-            <p class="map-intro">A directory of places connected to the series. Open any entry in Google Maps for the location and directions.</p>
+    <section class="locations-section location-index-section" id="location-list-section" aria-labelledby="mapTitle">
+        <div class="section-heading">
+            <h2 id="mapTitle"><span class="section-number">03 —</span>LOCATION INDEX</h2>
+            <span class="section-note">GEOGRAPHY / GOOGLE MAPS</span>
         </div>
 
         <div class="location-directory" aria-label="Location directory">
@@ -979,12 +1625,12 @@ body {
         </div>
     </section>
 
-    <footer class="locations-footer">
-        <span>DANCE DIVISION / LOCATIONS</span>
-        <span>VISUAL DEVELOPMENT / SCOUTING</span>
-    </footer>
-
 </main>
+
+<footer class="site-footer">
+    <span>DANCE DIVISION</span>
+    <span>VISUAL DEVELOPMENT / SCOUTING</span>
+</footer>
 
 <div class="overlay" id="locationOverlay" aria-hidden="true">
     <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
@@ -998,9 +1644,11 @@ body {
         </div>
 
         <div class="dialog-content">
-            <h2 class="dialog-title" id="dialogTitle"></h2>
-            <div class="dialog-copy" id="dialogNotes"></div>
-            <div class="dialog-meta" id="dialogMeta"></div>
+            <div>
+                <h2 class="dialog-title" id="dialogTitle"></h2>
+                <div class="dialog-copy" id="dialogNotes"></div>
+                <div class="dialog-meta" id="dialogMeta"></div>
+            </div>
 
             <div class="dialog-nav">
                 <button class="location-button" id="previousLocation" type="button">← PREVIOUS</button>
@@ -1012,66 +1660,220 @@ body {
 
 <script>
 (() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const $ = id => document.getElementById(id);
+
+    /* --------------------------------------------------------
+       01 — HERO SPOTLIGHT & FEATURED PLATE DECK
+    -------------------------------------------------------- */
+
+    const heroSection = $("locationsHero");
+    if (heroSection && !prefersReducedMotion) {
+        heroSection.addEventListener("pointermove", event => {
+            const rect = heroSection.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+            document.body.style.setProperty("--spotlight-x", `${x.toFixed(1)}%`);
+            document.body.style.setProperty("--spotlight-y", `${y.toFixed(1)}%`);
+        });
+    }
+
+    let featuredLocations = [
+        { id: "location-1", image: "images/location-1.webp", title: "Residence Hall / Dorms", label: "001 / RESIDENCE HALL" },
+        { id: "location-2", image: "images/location-2.webp", title: "Gatehouse Apartment", label: "002 / GATEHOUSE APT" },
+        { id: "location-5", image: "images/location-5.webp", title: "Basement Dance Studio", label: "005 / BASEMENT STUDIO" },
+        { id: "location-8", image: "images/location-8.webp", title: "Kaatsbaan Studio", label: "008 / STUDIO SPACE" }
+    ];
+
+    const heroPlateCard = $("heroPlateCard");
+    const heroPlateImg = $("heroPlateImg");
+    const heroPlateLabel = $("heroPlateLabel");
+    const heroDots = $("heroDots");
+    const heroPrev = $("heroPrev");
+    const heroNext = $("heroNext");
+    let heroIndex = 0;
+    let heroTimer = null;
+
+    function setHeroPlate(index) {
+        if (!featuredLocations.length) return;
+        heroIndex = (index + featuredLocations.length) % featuredLocations.length;
+        const item = featuredLocations[heroIndex];
+        if (heroPlateImg) {
+            heroPlateImg.src = item.image;
+            heroPlateImg.alt = item.title;
+        }
+        if (heroPlateLabel) {
+            heroPlateLabel.textContent = item.label;
+        }
+        if (heroDots) {
+            heroDots.querySelectorAll(".hero-dot").forEach((dot, i) => {
+                dot.classList.toggle("is-active", i === heroIndex);
+                dot.setAttribute("aria-selected", String(i === heroIndex));
+            });
+        }
+    }
+
+    function buildHeroDots() {
+        if (!heroDots) return;
+        heroDots.innerHTML = "";
+        featuredLocations.forEach((item, i) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = `hero-dot${i === 0 ? " is-active" : ""}`;
+            dot.setAttribute("role", "tab");
+            dot.setAttribute("aria-selected", String(i === 0));
+            dot.setAttribute("aria-label", `Show ${item.title}`);
+            dot.addEventListener("click", () => {
+                setHeroPlate(i);
+                restartHeroAutoplay();
+            });
+            heroDots.appendChild(dot);
+        });
+    }
+
+    function restartHeroAutoplay() {
+        if (heroTimer) clearInterval(heroTimer);
+        if (prefersReducedMotion) return;
+        heroTimer = setInterval(() => setHeroPlate(heroIndex + 1), 4800);
+    }
+
+    buildHeroDots();
+    restartHeroAutoplay();
+
+    heroPrev?.addEventListener("click", () => {
+        setHeroPlate(heroIndex - 1);
+        restartHeroAutoplay();
+    });
+
+    heroNext?.addEventListener("click", () => {
+        setHeroPlate(heroIndex + 1);
+        restartHeroAutoplay();
+    });
+
+    /* --------------------------------------------------------
+       02 — STICKY SUBBAR ACTIVE SECTION & SCROLL PROGRESS
+    -------------------------------------------------------- */
+
+    const progressFill = $("locationsProgressFill");
+    const subbarLinks = Array.from(document.querySelectorAll(".locations-subbar-link"));
+    const subbarStatus = $("subbarStatus");
+    const trackedSections = [
+        { id: "scouting", label: "01 — SCOUTING PLATES" },
+        { id: "motion-archive", label: "02 — VIDEO DOCUMENTATION" },
+        { id: "location-list-section", label: "03 — LOCATION INDEX" }
+    ];
+
+    function updateScrollProgress() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+        if (progressFill) progressFill.style.width = `${pct.toFixed(1)}%`;
+
+        let current = trackedSections[0];
+        const anchorOffset = window.scrollY + 180;
+        trackedSections.forEach(entry => {
+            const el = $(entry.id);
+            if (el && el.offsetTop <= anchorOffset) {
+                current = entry;
+            }
+        });
+
+        subbarLinks.forEach(link => {
+            link.classList.toggle("is-active", link.dataset.section === current.id);
+        });
+        if (subbarStatus) subbarStatus.textContent = current.label;
+    }
+
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    /* --------------------------------------------------------
+       03 — LOCATION GRID, FILTERS, DENSITY & DIALOG
+    -------------------------------------------------------- */
 
     let locations = [];
     let visible = [];
-    let activeFilter = 'all';
+    let activeFilter = "all";
     let currentId = null;
 
-    const grid = $('locationGrid');
-    const overlay = $('locationOverlay');
+    const grid = $("locationGrid");
+    const overlay = $("locationOverlay");
 
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
     }[c]));
 
-    const isVideo = path => /\.(mov|mp4|m4v|webm|ogv)(?:[?#].*)?$/i.test(String(path || ''));
+    const isVideo = path => /\.(mov|mp4|m4v|webm|ogv)(?:[?#].*)?$/i.test(String(path || ""));
 
-    const mediaMarkup = l => `<img src="${esc(l.image)}" alt="${esc(l.title)}" loading="lazy">`;
+    let revealObserver = null;
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        document.body.classList.add("has-reveal");
+        revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+
+        document.querySelectorAll(".reveal-card").forEach(card => revealObserver.observe(card));
+    }
+
+    function observeCards() {
+        const cards = Array.from(grid.querySelectorAll(".location-card"));
+        if (!revealObserver) {
+            cards.forEach(card => card.classList.add("is-visible"));
+            return;
+        }
+        cards.forEach((card, idx) => {
+            card.style.transitionDelay = `${Math.min(idx % 6, 5) * 35}ms`;
+            revealObserver.observe(card);
+        });
+    }
 
     function render() {
-        const q = $('locationSearch').value.trim().toLowerCase();
+        const q = $("locationSearch").value.trim().toLowerCase();
 
         visible = locations.filter(l =>
-            (activeFilter === 'all' || (l.type || 'other') === activeFilter) &&
-            [l.title,l.address,l.type,l.status,l.notes,l.image].join(' ').toLowerCase().includes(q)
+            (activeFilter === "all" || (l.type || "other") === activeFilter) &&
+            [l.title, l.address, l.type, l.status, l.notes, l.image].join(" ").toLowerCase().includes(q)
         );
 
         grid.innerHTML = visible.map(l => {
             const n = locations.findIndex(x => x.id === l.id) + 1;
 
             return `
-                <article class="location-card" tabindex="0" role="button" data-id="${esc(l.id)}" aria-label="Open ${esc(l.title)}">
+                <article class="location-card reveal-card" tabindex="0" role="button" data-id="${esc(l.id)}" aria-label="Open ${esc(l.title)}">
                     <div class="location-image-wrap">
-                        ${mediaMarkup(l)}
-                        <span class="location-index">${String(n).padStart(3,'0')}</span>
+                        <img src="${esc(l.image)}" alt="${esc(l.title)}" loading="lazy">
+                        <span class="location-index">${String(n).padStart(3, "0")}</span>
                         <span class="location-open" aria-hidden="true">↗</span>
                     </div>
-                    <h3 class="location-card-title">${esc(l.title || 'Untitled location')}</h3>
+                    <h3 class="location-card-title">${esc(l.title || "Untitled location")}</h3>
                     <div class="location-card-subtitle">
-                        <span>${esc(l.address || 'LOCATION TBD')}</span>
-                        <span>${esc((l.type || 'other').toUpperCase())}</span>
-                        <span>${esc(l.status || 'UNASSESSED')}</span>
+                        <span>${esc(l.address || "LOCATION TBD")}</span>
+                        <span>${esc((l.type || "other").toUpperCase())}</span>
                     </div>
                 </article>
             `;
-        }).join('');
+        }).join("");
 
-        $('locationCount').textContent = `${visible.length} / ${locations.length} LOCATIONS`;
-        $('emptyState').hidden = visible.length > 0;
+        $("locationCount").textContent = `${visible.length} / ${locations.length} LOCATIONS`;
+        $("emptyState").textContent = locations.length ? "NO LOCATIONS MATCH THIS FILTER." : "THE LOCATION BOOK IS EMPTY.";
+        $("emptyState").hidden = visible.length > 0;
 
-        grid.querySelectorAll('.location-card').forEach(card => {
+        observeCards();
+
+        grid.querySelectorAll(".location-card").forEach(card => {
             const open = () => openLocation(card.dataset.id);
-
-            card.addEventListener('click', open);
-
-            card.addEventListener('keydown', e => {
-                if (e.key === 'Enter' || e.key === ' ') {
+            card.addEventListener("click", open);
+            card.addEventListener("keydown", e => {
+                if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     open();
                 }
@@ -1086,102 +1888,139 @@ body {
         if (!l) return;
 
         currentId = l.id;
-
         const pos = visible.findIndex(x => String(x.id) === String(id));
 
-        $('dialogNumber').textContent = 'LOCATION ' +
-            String(locations.findIndex(x => String(x.id) === String(id)) + 1).padStart(3,'0');
+        $("dialogNumber").textContent = "LOCATION " +
+            String(locations.findIndex(x => String(x.id) === String(id)) + 1).padStart(3, "0");
 
-        $('dialogTitle').textContent = l.title || 'Untitled location';
-        $('dialogImage').src = l.image || '';
-        $('dialogImage').alt = l.title || 'Location photograph';
-        $('dialogNotes').textContent = l.notes || '';
-        $('dialogMeta').textContent = [l.address,l.type,l.status].filter(Boolean).join(' / ').toUpperCase();
+        $("dialogTitle").textContent = l.title || "Untitled location";
+        $("dialogImage").src = l.image || "";
+        $("dialogImage").alt = l.title || "Location photograph";
+        $("dialogNotes").textContent = l.notes || "No scouting notes recorded yet.";
+        $("dialogMeta").textContent = [l.address, l.type, l.status].filter(Boolean).join(" / ").toUpperCase();
 
-        $('previousLocation').disabled = pos <= 0;
-        $('nextLocation').disabled = pos < 0 || pos >= visible.length - 1;
+        $("previousLocation").disabled = pos <= 0;
+        $("nextLocation").disabled = pos < 0 || pos >= visible.length - 1;
 
-        overlay.classList.add('is-open');
-        overlay.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        overlay.classList.add("is-open");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
     }
+
+    heroPlateCard?.addEventListener("click", () => {
+        const current = featuredLocations[heroIndex];
+        if (!current) return;
+        if (locations.some(l => String(l.id) === String(current.id))) {
+            openLocation(current.id);
+        }
+    });
 
     function step(delta) {
         const pos = visible.findIndex(x => String(x.id) === String(currentId));
         const next = visible[pos + delta];
-
         if (next) openLocation(next.id);
     }
 
     function close() {
-        overlay.classList.remove('is-open');
-        overlay.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        $('dialogImage').src = '';
+        overlay.classList.remove("is-open");
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        $("dialogImage").src = "";
         currentId = null;
     }
 
-    $('closeDialog').addEventListener('click', close);
-    $('previousLocation').addEventListener('click', () => step(-1));
-    $('nextLocation').addEventListener('click', () => step(1));
+    $("closeDialog").addEventListener("click", close);
+    $("previousLocation").addEventListener("click", () => step(-1));
+    $("nextLocation").addEventListener("click", () => step(1));
 
-    overlay.addEventListener('click', e => {
+    overlay.addEventListener("click", e => {
         if (e.target === overlay) close();
     });
 
-    $('locationSearch').addEventListener('input', render);
+    $("locationSearch").addEventListener("input", render);
 
-    document.querySelectorAll('[data-filter]').forEach(b => {
-        b.addEventListener('click', () => {
+    document.querySelectorAll("[data-filter]").forEach(b => {
+        b.addEventListener("click", () => {
             activeFilter = b.dataset.filter;
-
-            document.querySelectorAll('[data-filter]').forEach(x => {
-                x.classList.toggle('is-active', x === b);
+            document.querySelectorAll("[data-filter]").forEach(x => {
+                const active = x === b;
+                x.classList.toggle("is-active", active);
+                x.setAttribute("aria-pressed", String(active));
             });
-
             render();
         });
     });
 
-    document.addEventListener('keydown', e => {
-        if (overlay.classList.contains('is-open')) {
-            if (e.key === 'ArrowLeft') {
+    document.querySelectorAll(".density-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const density = btn.dataset.density;
+            document.querySelectorAll(".density-btn").forEach(b => {
+                const active = b === btn;
+                b.classList.toggle("is-active", active);
+                b.setAttribute("aria-pressed", String(active));
+            });
+            grid.classList.toggle("is-compact", density === "compact");
+            grid.classList.toggle("is-sheet10", density === "sheet10");
+        });
+    });
+
+    document.addEventListener("keydown", e => {
+        if (overlay.classList.contains("is-open")) {
+            if (e.key === "ArrowLeft") {
                 e.preventDefault();
                 step(-1);
             }
-
-            if (e.key === 'ArrowRight') {
+            if (e.key === "ArrowRight") {
                 e.preventDefault();
                 step(1);
             }
         }
 
-        if (e.key === 'Escape') close();
+        if (e.key === "Escape") close();
 
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-            $('locationSearch').focus();
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            $("locationSearch").focus();
         }
     });
 
-    fetch('./locations.json', { cache: 'no-store' })
+    fetch("./locations.json", { cache: "no-store" })
         .then(r => {
-            if (!r.ok) throw Error('Unable to load locations.json');
+            if (!r.ok) throw Error("Unable to load locations.json");
             return r.json();
         })
         .then(data => {
             if (!data || !Array.isArray(data.locations)) {
-                throw Error('Invalid locations.json');
+                throw Error("Invalid locations.json");
             }
 
             locations = data.locations.filter(l => !isVideo(l.image));
+
+            const jumpCount = $("heroJumpCount");
+            if (jumpCount) jumpCount.textContent = String(locations.length).padStart(2, "0");
+
+            const samplePicks = [locations[0], locations[2], locations[4], locations[7]].filter(Boolean);
+            if (samplePicks.length) {
+                featuredLocations = samplePicks.map(loc => {
+                    const num = String(locations.indexOf(loc) + 1).padStart(3, "0");
+                    return {
+                        id: loc.id,
+                        image: loc.image,
+                        title: loc.title || "Location",
+                        label: `${num} / ${(loc.title || "LOCATION").toUpperCase()}`
+                    };
+                });
+                buildHeroDots();
+                setHeroPlate(0);
+            }
+
             render();
         })
         .catch(() => {
             locations = [];
             render();
-            $('emptyState').textContent = 'THE LOCATION ARCHIVE COULD NOT BE LOADED.';
+            $("emptyState").textContent = "LOCATIONS COULD NOT BE LOADED.";
         });
-
 })();
 </script>
 
@@ -1197,6 +2036,7 @@ body {
             const progress = item.querySelector(".video-progress");
             const volumeButton = item.querySelector(".volume-toggle");
             const clickToggle = item.querySelector(".motion-click-toggle");
+            const statePill = item.querySelector(".motion-state-pill");
 
             if (!iframe || !playButton || !progress || !volumeButton || !clickToggle) return;
             if (item.dataset.vimeoInitialized === "true") return;
@@ -1222,6 +2062,8 @@ body {
             playButton.addEventListener("click", togglePlayback);
 
             player.on("play", () => {
+                item.classList.add("is-playing");
+                if (statePill) statePill.textContent = "PAUSE";
                 playButton.textContent = "PAUSE";
                 playButton.setAttribute("aria-label", "Pause video");
                 clickToggle.setAttribute("aria-label", "Pause video");
@@ -1229,6 +2071,8 @@ body {
             });
 
             player.on("pause", () => {
+                item.classList.remove("is-playing");
+                if (statePill) statePill.textContent = "PLAY";
                 playButton.textContent = "PLAY";
                 playButton.setAttribute("aria-label", "Play video");
                 clickToggle.setAttribute("aria-label", "Play video");
@@ -1236,6 +2080,8 @@ body {
             });
 
             player.on("ended", () => {
+                item.classList.remove("is-playing");
+                if (statePill) statePill.textContent = "REPLAY";
                 playButton.textContent = "REPLAY";
                 playButton.setAttribute("aria-label", "Replay video");
                 clickToggle.setAttribute("aria-label", "Replay video");
@@ -1255,7 +2101,6 @@ body {
             progress.addEventListener("input", async () => {
                 try {
                     const duration = await player.getDuration();
-
                     if (duration) {
                         await player.setCurrentTime(duration * Number(progress.value) / 100);
                     }
@@ -1276,7 +2121,6 @@ body {
                 try {
                     const muted = await player.getMuted();
                     await player.setMuted(!muted);
-
                     volumeButton.textContent = muted ? "SOUND" : "MUTED";
                     volumeButton.setAttribute("aria-label", muted ? "Mute video" : "Unmute video");
                 } catch (error) {
