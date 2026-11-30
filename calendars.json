@@ -426,72 +426,237 @@
     },
     {
       "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
-      "date": "2027-01-11",
-      "title": "CHOREOGRAPHY REHEARSAL",
-      "time": "4:00PM",
+      "date": "2027-01-12",
+      "title": "CHOREOGRAPHY & CAMERA REHEARSAL",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },{
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-12",
+      "title": "ART DIRECTION / SET DRESSING",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },
+        {
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-12",
+      "title": "COSTUMING",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },
+    {
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-13",
+      "title": "CHOREOGRAPHY & CAMERA REHEARSAL",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },{
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-13",
+      "title": "ART DIRECTION / SET DRESSING",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },
+        {
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-13",
+      "title": "COSTUMING",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },
+    {
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-14",
+      "title": "CHOREOGRAPHY & CAMERA REHEARSAL",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },
+    {
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-14",
+      "title": "ART DIRECTION / SET DRESSING",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },
+        {
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-14",
+      "title": "COSTUMING",
+      "time": "TBD",
       "location": "",
       "description": ""
     },
     {
       "id": "b6ceaa4c-b6af-4ccb-8958-a002772f149e",
       "date": "2027-01-11",
-      "title": "CAMERA TESTS / MEDIA/FILE SYSTEM",
+      "title": "EDITING BAY / CAMERA / EQUIPMENT SETUP AND ORGANIZING",
       "time": "",
       "location": "",
       "description": ""
     },
     {
       "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
-      "date": "2027-01-12",
-      "title": "FIRST SHOOTING DAY / ADDITIONAL ARRIVALS",
-      "time": "",
+      "date": "2027-01-15",
+      "title": "FIRST SHOOTING DAY / LUCY'S HOUSE AUDITIONS",
+      "time": "MORNING",
       "location": "",
-      "description": ""
+                  "episodes": "4,5,7,9,10,12,5,8,11",
+      "description": " Lucy's House"
     },
-    {
-      "id": "01ba2368-064f-48e4-bda5-bdd345c2aa87",
+     {
+      "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
+      "date": "2027-01-15",
+      "title": "FIRST SHOOTING DAY / BODHI",
+      "time": "MIDDAY",
+      "location": "OUTSIDE / HALLWAY",
+                  "episodes": "18,20,21",
+
+      "description": "Outside Bodhi Arrives"
+    },
+     {
+      "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
+      "date": "2027-01-15",
+      "title": "FIRST SHOOTING DAY / BODHI & FRANKIE SUSPIRIA",
+      "time": "EVENING",
+      "location": "BODHI'S HOUSE",
+                  "episodes": "34,36,40",
+
+      "description": "Bodhi and Frankie Sandwich"
+    },
+        {
+      "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
       "date": "2027-01-16",
-      "title": "DAY OFF",
+      "title": "DAY TWO / GROUP PERFORMANCES 1",
       "time": "",
       "location": "",
-      "description": ""
+                  "episodes": "1,13,14,15,46,47",
+      "description": "LARGE GROUP DANCES "
     },
-    {
-      "id": "864a22e0-73cd-4f98-9e45-e7645316d2c7",
-      "date": "2027-01-21",
-      "title": "THEATER TECH/LIGHTS",
-      "time": "",
+
+                {
+      "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
+      "date": "2027-01-17",
+      "title": "DAY THREE / GROUP PERFORMANCES / THEATER LIGHTING",
+      "time": "MORNING & MIDDAY",
       "location": "",
-      "description": ""
+            "episodes": "1,13,14,15,46,47",
+
+      "description": "LARGE GROUP DANCES1"
+    },
+       {
+      "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
+      "date": "2027-01-17",
+      "title": "DAY THREE / THE MALL PT 1",
+      "time": "EVENING",
+      "location": "",
+            "episodes": "23",
+
+      "description": "KINGSTON / DANCING 23"
+    },
+
+ 
+    {
+      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
+      "date": "2027-01-18",
+      "title": "DAY FOUR / STUDIO & HALLWAY",
+      "time": "MORNING",
+      "location": "",
+            "episodes": "24,26,27,27,5,2,16,18,22,32",
+      "description": " CORE GROUP DANCES" 
     },
     {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
-      "date": "2027-01-21",
-      "title": "LARGE GROUP / EXTRAS",
-      "time": "",
+      "date": "2027-01-18",
+       "title": "DAY FOUR / STUDIO & HALLWAY",
+      "time": "MIDDAY",
       "location": "",
-      "description": ""
+            "episodes": "24,26,27,27,5,2,16,18,22,32",
+      "description": " CORE GROUP DANCES" 
+    },
+
+
+
+
+          {
+      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
+      "date": "2027-01-19",
+      "title": "DAY FIVE / CORE GROUP DANCES",
+      "time": "MORNING",
+      "location": "",
+            "episodes": "17,28,29,30",
+
+      "description": " CORE GROUP DANCES" 
+    },
+              {
+      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
+      "date": "2027-01-19",
+      "title": "DAY FIVE / CORE GROUP DANCES",
+      "time": "MIDDAY",
+      "location": "",
+            "episodes": "17,28,29,30",
+
+      "description": " CORE GROUP DANCES" 
+    },
+              {
+      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
+      "date": "2027-01-19",
+      "title": "DAY FIVE / LUCY & JONAH",
+      "time": "EVENING",
+      "location": "",
+            "episodes": "31,35,37,39,41,42",
+      "description": "LUCY & JONAH 31,35,37,39,41,42" 
+    },
+
+
+    {
+      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
+      "date": "2027-01-20",
+      "title": "DAY SIX / CORE GROUP DANCES",
+      "time": "MORNING",
+      "location": "",
+            "episodes": "17,28,29,30",
+
+      "description": " CORE GROUP DANCES" 
     },
     {
-      "id": "492e87f7-4720-48f6-8e42-2b826f724c29",
-      "date": "2027-01-22",
-      "title": "LAST DAY OF MAIN FILMING / CATERING",
-      "time": "",
+      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
+      "date": "2027-01-20",
+      "title": "DAY SIX / CORE GROUP DANCES",
+      "time": "MIDDAY",
       "location": "",
-      "description": ""
+            "episodes": "17,28,29,30",
+
+      "description": "CORE GROUP DANCES" 
     },
-    {
-      "id": "8dfd7ba2-d2d9-4067-881c-0285ae57b3b1",
-      "date": "2027-01-22",
-      "title": "LARGE GROUP / EXTRAS",
-      "time": "",
-      "location": "",
-      "description": ""
+      {
+      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
+      "date": "2027-01-20",
+      "title": "DAY SIX / MALL RATS",
+      "time": "EVENING",
+      "location": "KINGSTON / GAS STATION",
+            "episodes": "23",
+      "description": "MALL RATS 23" 
     },
     {
       "id": "118d7960-8272-4eaa-a380-372c48ccf127",
-      "date": "2027-01-23",
-      "title": "ADDITIONAL SHOOTING",
+      "date": "2027-01-21",
+      "title": "ADDITIONAL SHOOTING & STILLS for MARKETING",
+      "time": "",
+      "location": "",
+      "description": ""
+    },
+    {
+      "id": "e5f2bf77-1f45-4972-8e79-a9a246d193b0",
+      "date": "2027-01-22",
+      "title": "ADDITIONAL SHOOTING & STILLS for MARKETING",
       "time": "",
       "location": "",
       "description": ""

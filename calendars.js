@@ -1,5 +1,7 @@
+
 (() => {
   "use strict";
+
   const status = document.getElementById("calendarDataStatus");
   const plotGrid = document.getElementById("plotGrid");
   const januaryGrid = document.getElementById("calendarGrid");
@@ -13,16 +15,46 @@
   const plotOverlay = document.getElementById("plotDetailOverlay");
   const januaryOverlay = document.getElementById("calendarDetailOverlay");
 
-  const formatDate = value => new Date(value + "T12:00:00").toLocaleDateString("en-US", {
-    weekday: "long", month: "long", day: "numeric", year: "numeric"
-  });
-  const formatShortDate = value => new Date(value + "T12:00:00").toLocaleDateString("en-US", {
-    weekday: "short", month: "short", day: "numeric"
-  });
+  const formatDate = value =>
+    new Date(value + "T12:00:00").toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    });
+
+  const formatShortDate = value =>
+    new Date(value + "T12:00:00").toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric"
+    });
+
   const pad = value => String(value).padStart(2, "0");
 
+  const escapeHTML = value =>
+    String(value).replace(/[<>&"]/g, character => ({
+      "<": "&lt;",
+      ">": "&gt;",
+      "&": "&amp;",
+      '"': "&quot;"
+    }[character]));
+
+  // Handles episodes supplied as either a string or an array.
+  function formatEpisodes(value) {
+    if (!value) return "";
+
+    if (Array.isArray(value)) {
+      return value.filter(Boolean).join(" · ");
+    }
+
+    return String(value).trim();
+  }
+
   function openOverlay(overlay) {
-    overlay.classList.add(overlay === plotOverlay ? "plot-open" : "is-open");
+    overlay.classList.add(
+      overlay === plotOverlay ? "plot-open" : "is-open"
+    );
     overlay.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }
@@ -30,40 +62,70 @@
   function closeOverlay(overlay) {
     overlay.classList.remove("plot-open", "is-open");
     overlay.setAttribute("aria-hidden", "true");
-    if (![plotOverlay, januaryOverlay].some(item => item.classList.contains("plot-open") || item.classList.contains("is-open"))) {
+
+    if (
+      ![plotOverlay, januaryOverlay].some(item =>
+        item.classList.contains("plot-open") ||
+        item.classList.contains("is-open")
+      )
+    ) {
       document.body.style.overflow = "";
     }
   }
 
   function openPlotDetail(item) {
-    document.getElementById("plotDetailDate").textContent = formatDate(item.date);
-    document.getElementById("plotDetailTitle").textContent = item.title || "Untitled plot item";
+    document.getElementById("plotDetailDate").textContent =
+      formatDate(item.date);
+
+    document.getElementById("plotDetailTitle").textContent =
+      item.title || "Untitled plot item";
+
     document.getElementById("plotDetailMeta").textContent = [
       item.episode && `EPISODE / SEQUENCE: ${item.episode}`,
       item.characters && `CHARACTERS: ${item.characters}`,
       item.time && `STORY ORDER: ${item.time}`,
       item.location && `LOCATION: ${item.location}`
     ].filter(Boolean).join("\n");
-    document.getElementById("plotDetailDescription").textContent = item.description || "No additional plot notes.";
+
+    document.getElementById("plotDetailDescription").textContent =
+      item.description || "No additional plot notes.";
+
     openOverlay(plotOverlay);
   }
 
   function openJanuaryDetail(item) {
-    document.getElementById("calendarDetailDate").textContent = formatDate(item.date);
-    document.getElementById("calendarDetailTitle").textContent = item.title || "Untitled item";
-    document.getElementById("calendarDetailTime").textContent = item.time || "";
-    document.getElementById("calendarDetailDescription").textContent = item.description || "No additional information.";
-    document.getElementById("calendarDetailLocation").textContent = item.location ? "LOCATION / " + item.location : "";
+    document.getElementById("calendarDetailDate").textContent =
+      formatDate(item.date);
+
+    document.getElementById("calendarDetailTitle").textContent =
+      item.title || "Untitled item";
+
+    const episodes = formatEpisodes(item.episodes);
+
+    document.getElementById("calendarDetailTime").textContent = [
+      item.time,
+      episodes ? `EPISODES / ${episodes}` : ""
+    ].filter(Boolean).join("\n");
+
+    document.getElementById("calendarDetailDescription").textContent =
+      item.description || "No additional information.";
+
+    document.getElementById("calendarDetailLocation").textContent =
+      item.location ? "LOCATION / " + item.location : "";
+
     openOverlay(januaryOverlay);
   }
 
   function renderPlot(events) {
     plotGrid.replaceChildren();
+
     if (plotHeroCount) {
-      plotHeroCount.textContent = `${String(events.length).padStart(2, "0")} STORY BEATS`;
+      plotHeroCount.textContent =
+        `${String(events.length).padStart(2, "0")} STORY BEATS`;
     }
 
     const offset = new Date(2027, 1, 1).getDay();
+
     for (let i = 0; i < offset; i++) {
       const blank = document.createElement("div");
       blank.className = "plot-day plot-empty";
@@ -74,19 +136,24 @@
     for (let day = 1; day <= 28; day++) {
       const date = `2027-02-${pad(day)}`;
       const dayEvents = events.filter(item => item.date === date);
+
       const cell = document.createElement("div");
-      cell.className = "plot-day" + (dayEvents.length ? " has-events" : "");
+      cell.className =
+        "plot-day" + (dayEvents.length ? " has-events" : "");
 
       const top = document.createElement("div");
       top.className = "plot-day-top";
+
       const number = document.createElement("span");
       number.className = "plot-day-number";
       number.textContent = pad(day);
+
       top.appendChild(number);
       cell.appendChild(top);
 
       const list = document.createElement("div");
       list.className = "plot-events";
+
       dayEvents.forEach(item => {
         const button = document.createElement("button");
         button.type = "button";
@@ -97,7 +164,11 @@
         title.textContent = item.title || "Untitled plot item";
         button.appendChild(title);
 
-        const metaText = [item.episode, item.characters].filter(Boolean).join(" · ");
+        const metaText = [
+          item.episode,
+          item.characters
+        ].filter(Boolean).join(" · ");
+
         if (metaText) {
           const meta = document.createElement("span");
           meta.className = "plot-event-meta";
@@ -115,7 +186,11 @@
 
     if (plotList) {
       plotList.replaceChildren();
-      const sorted = [...events].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+      const sorted = [...events].sort((a, b) =>
+        (a.date || "").localeCompare(b.date || "")
+      );
+
       if (!sorted.length) {
         const empty = document.createElement("div");
         empty.className = "agenda-empty";
@@ -123,18 +198,25 @@
         plotList.appendChild(empty);
         return;
       }
+
       sorted.forEach((item, idx) => {
         const row = document.createElement("button");
         row.type = "button";
         row.className = "agenda-row agenda-row-plot";
+
         row.innerHTML = `
-          <span class="agenda-date">${formatShortDate(item.date).toUpperCase()}</span>
+          <span class="agenda-date">${escapeHTML(formatShortDate(item.date).toUpperCase())}</span>
           <span class="agenda-main">
-            <strong>${item.title ? item.title.replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])) : "Untitled plot item"}</strong>
-            <small>${[item.episode, item.location, item.characters].filter(Boolean).join(" · ").replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])) || "STORY BEAT"}</small>
+            <strong>${escapeHTML(item.title || "Untitled plot item")}</strong>
+            <small>${escapeHTML(
+              [item.episode, item.location, item.characters]
+                .filter(Boolean)
+                .join(" · ") || "STORY BEAT"
+            )}</small>
           </span>
           <span class="agenda-index">${String(idx + 1).padStart(2, "0")} ↗</span>
         `;
+
         row.addEventListener("click", () => openPlotDetail(item));
         plotList.appendChild(row);
       });
@@ -143,11 +225,14 @@
 
   function renderJanuary(items) {
     januaryGrid.replaceChildren();
+
     if (prodHeroCount) {
-      prodHeroCount.textContent = `${String(items.length).padStart(2, "0")} SCHEDULE ITEMS`;
+      prodHeroCount.textContent =
+        `${String(items.length).padStart(2, "0")} SCHEDULE ITEMS`;
     }
 
     const offset = new Date(2027, 0, 1).getDay();
+
     for (let i = 0; i < offset; i++) {
       const blank = document.createElement("div");
       blank.className = "calendar-day is-empty";
@@ -158,19 +243,24 @@
     for (let day = 1; day <= 31; day++) {
       const date = `2027-01-${pad(day)}`;
       const dayItems = items.filter(item => item.date === date);
+
       const cell = document.createElement("div");
-      cell.className = "calendar-day" + (dayItems.length ? " has-events" : "");
+      cell.className =
+        "calendar-day" + (dayItems.length ? " has-events" : "");
 
       const top = document.createElement("div");
       top.className = "calendar-day-top";
+
       const number = document.createElement("span");
       number.className = "calendar-day-number";
       number.textContent = pad(day);
+
       top.appendChild(number);
       cell.appendChild(top);
 
       const list = document.createElement("div");
       list.className = "calendar-events";
+
       dayItems.forEach(item => {
         const button = document.createElement("button");
         button.type = "button";
@@ -181,6 +271,16 @@
         title.textContent = item.title || "Untitled item";
         button.appendChild(title);
 
+        // Episode information appears directly in the calendar.
+        const episodes = formatEpisodes(item.episodes);
+
+        if (episodes) {
+          const episodeLabel = document.createElement("span");
+          episodeLabel.className = "calendar-event-episodes";
+          episodeLabel.textContent = episodes;
+          button.appendChild(episodeLabel);
+        }
+
         if (item.time) {
           const time = document.createElement("span");
           time.className = "calendar-event-time";
@@ -188,7 +288,10 @@
           button.appendChild(time);
         }
 
-        button.addEventListener("click", () => openJanuaryDetail(item));
+        button.addEventListener("click", () =>
+          openJanuaryDetail(item)
+        );
+
         list.appendChild(button);
       });
 
@@ -198,7 +301,11 @@
 
     if (januaryList) {
       januaryList.replaceChildren();
-      const sorted = [...items].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+      const sorted = [...items].sort((a, b) =>
+        (a.date || "").localeCompare(b.date || "")
+      );
+
       if (!sorted.length) {
         const empty = document.createElement("div");
         empty.className = "agenda-empty";
@@ -206,42 +313,96 @@
         januaryList.appendChild(empty);
         return;
       }
+
       sorted.forEach((item, idx) => {
         const row = document.createElement("button");
         row.type = "button";
         row.className = "agenda-row agenda-row-prod";
+
+        const episodes = formatEpisodes(item.episodes);
+
+        const secondaryInfo = [
+          item.time,
+          item.location,
+          episodes ? `EPISODES / ${episodes}` : ""
+        ].filter(Boolean).join(" · ");
+
         row.innerHTML = `
-          <span class="agenda-date">${formatShortDate(item.date).toUpperCase()}</span>
+          <span class="agenda-date">${escapeHTML(formatShortDate(item.date).toUpperCase())}</span>
           <span class="agenda-main">
-            <strong>${item.title ? item.title.replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])) : "Untitled item"}</strong>
-            <small>${[item.time, item.location].filter(Boolean).join(" · ").replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])) || "PRODUCTION"}</small>
+            <strong>${escapeHTML(item.title || "Untitled item")}</strong>
+            <small>${escapeHTML(secondaryInfo || "PRODUCTION")}</small>
           </span>
           <span class="agenda-index">${String(idx + 1).padStart(2, "0")} ↗</span>
         `;
-        row.addEventListener("click", () => openJanuaryDetail(item));
+
+        row.addEventListener("click", () =>
+          openJanuaryDetail(item)
+        );
+
         januaryList.appendChild(row);
       });
     }
   }
 
-  document.querySelectorAll("[data-plot-close]").forEach(button => button.addEventListener("click", () => closeOverlay(plotOverlay)));
-  plotOverlay.addEventListener("click", event => { if (event.target === plotOverlay) closeOverlay(plotOverlay); });
-  document.querySelectorAll("[data-calendar-close]").forEach(button => button.addEventListener("click", () => closeOverlay(januaryOverlay)));
-  januaryOverlay.addEventListener("click", event => { if (event.target === januaryOverlay) closeOverlay(januaryOverlay); });
-  document.addEventListener("keydown", event => { if (event.key === "Escape") { closeOverlay(plotOverlay); closeOverlay(januaryOverlay); } });
+  // Overlay interactions.
+  document.querySelectorAll("[data-plot-close]").forEach(button =>
+    button.addEventListener("click", () => closeOverlay(plotOverlay))
+  );
 
+  plotOverlay.addEventListener("click", event => {
+    if (event.target === plotOverlay) closeOverlay(plotOverlay);
+  });
+
+  document.querySelectorAll("[data-calendar-close]").forEach(button =>
+    button.addEventListener("click", () => closeOverlay(januaryOverlay))
+  );
+
+  januaryOverlay.addEventListener("click", event => {
+    if (event.target === januaryOverlay) closeOverlay(januaryOverlay);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeOverlay(plotOverlay);
+      closeOverlay(januaryOverlay);
+    }
+  });
+
+  // Load calendar data.
   fetch("./calendars.json", { cache: "no-store" })
-    .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
+    .then(response => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
     .then(data => {
-      if (!data || !Array.isArray(data.plot) || !Array.isArray(data.january)) throw new Error("Expected plot and january arrays in calendars.json.");
+      if (
+        !data ||
+        !Array.isArray(data.plot) ||
+        !Array.isArray(data.january)
+      ) {
+        throw new Error(
+          "Expected plot and january arrays in calendars.json."
+        );
+      }
+
       renderPlot(data.plot);
       renderJanuary(data.january);
-      if (status) status.textContent = "TWO TIMELINES LOADED FROM CALENDARS.JSON · READ-ONLY";
+
+      if (status) {
+        status.textContent =
+          "TWO TIMELINES LOADED FROM CALENDARS.JSON · READ-ONLY";
+      }
     })
     .catch(error => {
       console.error("Could not load calendars.json", error);
+
       renderPlot([]);
       renderJanuary([]);
-      if (status) status.textContent = "Could not load calendars.json. Preview through a local server or GitHub Pages.";
+
+      if (status) {
+        status.textContent =
+          "Could not load calendars.json. Preview through a local server or GitHub Pages.";
+      }
     });
 })();
