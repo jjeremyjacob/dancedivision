@@ -575,11 +575,20 @@
     {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
       "date": "2027-01-18",
-       "title": "DAY FOUR / STUDIO & HALLWAY",
+       "title": "DAY FOUR / LIBRARY",
       "time": "MIDDAY",
       "location": "",
-            "episodes": "24,26,27,27,5,2,16,18,22,32",
-      "description": " CORE GROUP DANCES" 
+            "episodes": "25",
+      "description": "FRANKIE & BODHI in LIBRARY" 
+    },
+        {
+      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
+      "date": "2027-01-18",
+       "title": "DAY FOUR / LUCY'S ROOM AT NIGHT",
+      "time": "EVENING",
+      "location": "",
+            "episodes": "3,43,44,45",
+      "description": "LUCY'S ROOM AT NIGHT" 
     },
 
 
