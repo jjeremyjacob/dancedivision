@@ -576,8 +576,21 @@ body main .choreography-section .choreography-item { padding: 12px; background: 
 
         if (!iframe || !playButton || !progress || !volumeButton || !clickToggle || !window.Vimeo) return;
 
-        const player = new Vimeo.Player(iframe);
-        let seeking = false;
+       const player = new Vimeo.Player(iframe);
+let seeking = false;
+
+// Explicitly disable captions and subtitles
+player.ready().then(async () => {
+    try {
+        await player.disableTextTrack();
+
+        // Verify that no text track remains active
+        const tracks = await player.getTextTracks();
+        console.log("Vimeo text tracks:", tracks);
+    } catch (error) {
+        console.warn("Could not disable Vimeo captions:", error);
+    }
+});
 
         const togglePlayback = async () => {
             try {
