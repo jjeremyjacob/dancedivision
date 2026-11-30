@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,6 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-
     <script src="navigation.js" defer></script>
 
     <style>
@@ -31,8 +31,8 @@
             --serif: "Playfair Display", serif;
 
             margin: 0;
-            background: #171513;
-            color: #f0eadc;
+            background: var(--paper);
+            color: var(--ink);
             font-family: var(--sans);
             -webkit-font-smoothing: antialiased;
         }
@@ -48,11 +48,11 @@
 
         body.journal-page main {
             width: 100%;
-            background: #171513;
+            background: var(--paper);
         }
 
         /* ========================================================
-           00 — OPENING HERO (HOMEPAGE SECTION 1 ARCHITECTURE)
+           00 — OPENING HERO
         ======================================================== */
 
         body.journal-page main .journal-hero {
@@ -60,11 +60,11 @@
             width: 100%;
             padding: clamp(54px, 7.5vw, 112px) 5vw clamp(54px, 7vw, 96px);
             border-bottom: 1px solid rgba(240, 234, 220, 0.22);
-            color: #f0eadc;
+            color: var(--ink);
             background:
                 radial-gradient(ellipse at 66% 48%, rgba(111, 33, 38, 0.32), transparent 52%),
                 radial-gradient(ellipse at 14% 85%, rgba(255, 143, 172, 0.08), transparent 44%),
-                #171513;
+                var(--paper);
         }
 
         body.journal-page main .journal-hero::before {
@@ -112,7 +112,7 @@
 
         body.journal-page main .journal-hero h1 {
             margin: 0;
-            color: #f0eadc;
+            color: var(--ink);
             font-family: var(--serif);
             font-size: clamp(64px, 9.6vw, 148px);
             font-weight: 400;
@@ -139,7 +139,7 @@
             line-height: 1.75;
         }
 
-        /* HOMEPAGE SECTION 1 FEATURED PHOTO */
+        /* OPENING PHOTO */
 
         .journal-opening-photo {
             position: relative;
@@ -189,7 +189,7 @@
             text-transform: uppercase;
         }
 
-        /* HOMEPAGE SECTION 1 SIDE METADATA RAIL */
+        /* OPENING METADATA */
 
         .journal-opening-side {
             margin-top: 12px;
@@ -218,7 +218,7 @@
         .journal-opening-meta strong {
             text-align: right;
             font-weight: 500;
-            color: #f0eadc;
+            color: var(--ink);
         }
 
         .journal-index-links {
@@ -258,7 +258,7 @@
         }
 
         /* ========================================================
-           01 — ENTRIES SECTION
+           01 — JOURNAL ENTRIES
         ======================================================== */
 
         .journal-entries-band {
@@ -271,7 +271,7 @@
         .journal-main {
             width: min(100%, 1440px);
             margin: 0 auto;
-            color: #f0eadc;
+            color: var(--ink);
         }
 
         .journal-toolbar {
@@ -319,21 +319,23 @@
             font-weight: 500;
         }
 
+        /* POST LIST */
+
         .journal-post-list {
             padding: 8px 0 20px;
         }
 
         body.journal-page main .journal-post {
             display: grid;
-            grid-template-columns: 185px minmax(0, 760px) 1fr;
-            gap: 28px 34px;
+            grid-template-columns: minmax(155px, 0.62fr) minmax(0, 2.2fr) minmax(100px, 0.4fr);
+            gap: clamp(20px, 3vw, 42px);
             margin: 24px 0;
-            padding: clamp(26px, 3.6vw, 44px) clamp(20px, 3vw, 38px);
+            padding: clamp(24px, 3.5vw, 42px);
             background: rgba(255, 255, 255, 0.035);
             border: 1px solid rgba(240, 234, 220, 0.14);
             border-left: 4px solid var(--accent);
             box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
-            transition: border-color 240ms ease, background-color 240ms ease, transform 240ms ease;
+            transition: border-color 240ms ease, background-color 240ms ease;
         }
 
         body.journal-page main .journal-post:hover {
@@ -342,10 +344,71 @@
             background: rgba(255, 255, 255, 0.048);
         }
 
+        /* POST IMAGE */
+
+        .journal-post-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            margin: 0;
+            overflow: hidden;
+            align-self: start;
+            background: #292321;
+        }
+
+        .journal-post-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: saturate(0.78) contrast(1.05);
+            transition: transform 650ms cubic-bezier(.2,.7,.2,1),
+                        filter 400ms ease;
+        }
+
+        .journal-post:hover .journal-post-image img {
+            transform: scale(1.035);
+            filter: saturate(0.95) contrast(1.04);
+        }
+
+        .journal-post-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(240, 234, 220, 0.12);
+            pointer-events: none;
+        }
+
+        .journal-post-image.is-placeholder {
+            background:
+                radial-gradient(ellipse at 50% 35%, rgba(255, 143, 172, 0.12), transparent 65%),
+                #292321;
+            border: 1px solid rgba(240, 234, 220, 0.12);
+        }
+
+        .journal-post-image.is-placeholder::before {
+            content: "DANCE DIVISION";
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: rgba(240, 234, 220, 0.3);
+            font: 9px var(--mono);
+            letter-spacing: 0.14em;
+        }
+
+        /* POST CONTENT */
+
+        .journal-post-content {
+            min-width: 0;
+        }
+
         .journal-post-aside {
             display: flex;
             flex-direction: column;
             gap: 10px;
+            margin-bottom: 22px;
         }
 
         body.journal-page main .journal-post-date {
@@ -363,7 +426,7 @@
         }
 
         body.journal-page main .journal-post h2 {
-            color: #f0eadc;
+            color: var(--ink);
             font-family: var(--serif);
             font-size: clamp(30px, 4.2vw, 52px);
             font-weight: 400;
@@ -388,7 +451,7 @@
             color: rgba(240, 234, 220, 0.88);
             font-size: 15.5px;
             line-height: 1.88;
-            max-width: 700px;
+            max-width: 760px;
             overflow-wrap: anywhere;
         }
 
@@ -408,6 +471,8 @@
         .journal-post-body p:last-child {
             margin-bottom: 0;
         }
+
+        /* RIGHT RAIL */
 
         .journal-post-right {
             display: flex;
@@ -453,9 +518,11 @@
             text-transform: uppercase;
         }
 
+        /* FOOTER */
+
         .journal-footer {
             border-top: 1px solid rgba(240, 234, 220, 0.18);
-            background: #171513;
+            background: var(--paper);
             padding: 22px 5vw;
             display: flex;
             justify-content: space-between;
@@ -467,10 +534,12 @@
         }
 
         .journal-footer span:first-child {
-            color: #f0eadc;
+            color: var(--ink);
         }
 
-        /* TABLET */
+        /* ========================================================
+           TABLET
+        ======================================================== */
 
         @media (max-width: 1100px) {
             .journal-opening-grid {
@@ -488,7 +557,7 @@
             }
 
             body.journal-page main .journal-post {
-                grid-template-columns: 150px minmax(0, 1fr);
+                grid-template-columns: minmax(130px, 0.55fr) minmax(0, 2fr);
             }
 
             .journal-post-right {
@@ -501,7 +570,9 @@
             }
         }
 
-        /* MOBILE */
+        /* ========================================================
+           MOBILE
+        ======================================================== */
 
         @media (max-width: 700px) {
             body.journal-page main .journal-hero {
@@ -533,14 +604,50 @@
                 padding: 28px 16px 64px;
             }
 
+            .journal-toolbar {
+                align-items: flex-start;
+            }
+
+            .journal-filters {
+                gap: 6px;
+            }
+
+            .journal-filter-btn,
+            .journal-sort-btn {
+                font-size: 8px;
+                padding: 7px 9px;
+            }
+
             body.journal-page main .journal-post {
                 grid-template-columns: 1fr;
-                gap: 14px;
-                padding: 24px 18px;
+                gap: 18px;
+                padding: 20px 18px;
+                margin: 18px 0;
+            }
+
+            .journal-post-image {
+                width: 100%;
+                aspect-ratio: 16 / 10;
+            }
+
+            .journal-post-aside {
+                margin-bottom: 17px;
+            }
+
+            body.journal-page main .journal-post h2 {
+                font-size: clamp(34px, 9vw, 46px);
+            }
+
+            .journal-post-body {
+                font-size: 14px;
+                line-height: 1.85;
             }
 
             .journal-post-right {
                 grid-column: 1;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
             }
 
             .journal-footer {
@@ -552,9 +659,14 @@
         @media (prefers-reduced-motion: reduce) {
             .journal-opening-photo,
             .journal-index-link,
-            body.journal-page main .journal-post {
+            body.journal-page main .journal-post,
+            .journal-post-image img {
                 transition: none;
                 transform: none;
+            }
+
+            html {
+                scroll-behavior: auto;
             }
         }
     </style>
@@ -565,18 +677,26 @@
 <main>
 
     <!-- ========================================================
-         00 — OPENING (HOMEPAGE SECTION 1 DESIGN + PHOTO)
+         00 — OPENING
     ======================================================== -->
 
     <section class="journal-hero" aria-labelledby="journalHeroTitle">
+
         <div class="journal-opening-grid">
+
             <div class="journal-opening-label">
                 00 / FIELD NOTES
             </div>
 
             <div class="journal-opening-main">
-                <p class="journal-kicker">DANCE DIVISION / DEVELOPMENT DISPATCHES / 00—∞</p>
-                <h1 id="journalHeroTitle">FIELD<br><em>JOURNAL.</em></h1>
+                <p class="journal-kicker">
+                    DANCE DIVISION / DEVELOPMENT DISPATCHES / 00—∞
+                </p>
+
+                <h1 id="journalHeroTitle">
+                    FIELD<br><em>JOURNAL.</em>
+                </h1>
+
                 <p class="journal-hero-copy">
                     Notes, observations, references, and dispatches from the making of DANCE DIVISION — written in the middle of the process.
                 </p>
@@ -588,30 +708,39 @@
                     alt="Backstage dressing room with illuminated vanity bulbs and mirrors during Kaatsbaan scouting"
                     fetchpriority="high"
                 >
-                <figcaption>KAATSBAAN / DRESSING ROOM SCOUTING STILL</figcaption>
+                <figcaption>
+                    KAATSBAAN / DRESSING ROOM SCOUTING STILL
+                </figcaption>
             </figure>
 
             <aside class="journal-opening-side" aria-label="Journal summary and index">
+
                 <div class="journal-opening-meta">
                     <span>PUBLICATION</span>
                     <strong>DANCE DIVISION</strong>
                 </div>
+
                 <div class="journal-opening-meta">
                     <span>ENTRIES</span>
                     <strong id="heroEntryCount">—</strong>
                 </div>
+
                 <div class="journal-opening-meta">
                     <span>LATEST DISPATCH</span>
                     <strong id="heroLatestDate">—</strong>
                 </div>
+
                 <div class="journal-opening-meta">
                     <span>STATUS</span>
                     <strong>ACTIVE DEVELOPMENT</strong>
                 </div>
 
                 <nav class="journal-index-links" id="heroIndexLinks" aria-label="Jump to journal entry"></nav>
+
             </aside>
+
         </div>
+
     </section>
 
     <!-- ========================================================
@@ -619,22 +748,25 @@
     ======================================================== -->
 
     <section class="journal-entries-band" aria-label="Journal entries">
+
         <div class="journal-main">
+
             <div class="journal-toolbar">
+
                 <div class="journal-filters" id="journalFilters" role="group" aria-label="Filter entries by category"></div>
+
                 <button class="journal-sort-btn" id="journalSortBtn" type="button" aria-pressed="false">
                     ORDER: NEWEST FIRST ↕
                 </button>
+
             </div>
 
-            <section
-                class="journal-post-list"
-                id="journalPosts"
-                aria-live="polite"
-            >
+            <section class="journal-post-list" id="journalPosts" aria-live="polite">
                 <div class="journal-empty">Loading journal…</div>
             </section>
+
         </div>
+
     </section>
 
 </main>
@@ -686,7 +818,11 @@
     };
 
     const readingMinutes = (text) => {
-        const words = String(text ?? "").trim().split(/\s+/).filter(Boolean).length;
+        const words = String(text ?? "")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean).length;
+
         return Math.max(1, Math.round(words / 210));
     };
 
@@ -700,16 +836,21 @@
             .join("");
 
     function renderPosts() {
+
         const sorted = [...publishedPosts].sort((a, b) => {
-            const cmp = (b.date || "").localeCompare(a.date || "") ||
+            const cmp =
+                (b.date || "").localeCompare(a.date || "") ||
                 (Number(a.order ?? 999999) - Number(b.order ?? 999999)) ||
                 (b.updatedAt || "").localeCompare(a.updatedAt || "");
+
             return newestFirst ? cmp : -cmp;
         });
 
         const visible = activeCategory === "ALL"
             ? sorted
-            : sorted.filter((p) => (p.category || "FIELD NOTES").toUpperCase() === activeCategory);
+            : sorted.filter((p) =>
+                (p.category || "FIELD NOTES").toUpperCase() === activeCategory
+            );
 
         if (!visible.length) {
             root.innerHTML =
@@ -718,64 +859,119 @@
         }
 
         root.innerHTML = visible.map((post, index) => {
+
             const slug = esc(post.slug || ("entry-" + (index + 1)));
             const title = esc(post.title || "Untitled entry");
             const rawBody = post.body ?? post.content ?? "";
             const mins = readingMinutes(rawBody);
+
             const excerpt = post.excerpt
                 ? '<p class="journal-post-excerpt">' + esc(post.excerpt) + "</p>"
                 : "";
+
             const body = paragraphText(rawBody);
+
+            const image = post.image
+                ? `
+                    <figure class="journal-post-image">
+                        <img
+                            src="${esc(post.image)}"
+                            alt="${esc(post.imageAlt || post.title || "Journal photograph")}"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </figure>
+                `
+                : `
+                    <figure class="journal-post-image is-placeholder" aria-hidden="true"></figure>
+                `;
 
             return `
                 <article class="journal-post" id="${slug}">
-                    <div class="journal-post-aside">
-                        <div class="journal-post-date">${dateLabel(post.date)}</div>
-                        <div class="journal-post-meta-sub">
-                            ENTRY ${String(index + 1).padStart(2, "0")} · ${mins} MIN READ
-                        </div>
-                    </div>
 
-                    <div>
+                    ${image}
+
+                    <div class="journal-post-content">
+
+                        <div class="journal-post-aside">
+                            <div class="journal-post-date">
+                                ${dateLabel(post.date)}
+                            </div>
+
+                            <div class="journal-post-meta-sub">
+                                ENTRY ${String(index + 1).padStart(2, "0")} · ${mins} MIN READ
+                            </div>
+                        </div>
+
                         <h2>${title}</h2>
+
                         ${excerpt}
+
                         <div class="journal-post-body">
                             ${body}
                         </div>
+
                     </div>
 
                     <div class="journal-post-right">
+
                         <div class="journal-post-category">
                             ${esc(post.category || "FIELD NOTES")}
                         </div>
-                        <button class="journal-copy-link" type="button" data-slug="${slug}">
+
+                        <button
+                            class="journal-copy-link"
+                            type="button"
+                            data-slug="${slug}"
+                        >
                             COPY LINK ↗
                         </button>
+
                     </div>
+
                 </article>
             `;
+
         }).join("");
 
         root.querySelectorAll(".journal-copy-link").forEach((btn) => {
+
             btn.addEventListener("click", async () => {
-                const url = `${window.location.href.split("#")[0]}#${btn.dataset.slug}`;
+
+                const url =
+                    `${window.location.href.split("#")[0]}#${btn.dataset.slug}`;
+
                 try {
                     await navigator.clipboard.writeText(url);
                     btn.textContent = "COPIED ✓";
-                    setTimeout(() => { btn.textContent = "COPY LINK ↗"; }, 1800);
+
+                    setTimeout(() => {
+                        btn.textContent = "COPY LINK ↗";
+                    }, 1800);
+
                 } catch {
                     window.location.hash = btn.dataset.slug;
                 }
+
             });
+
         });
+
     }
 
     function buildControls() {
-        const categories = ["ALL", ...new Set(
-            publishedPosts.map((p) => (p.category || "FIELD NOTES").toUpperCase())
-        )];
+
+        const categories = [
+            "ALL",
+            ...new Set(
+                publishedPosts.map((p) =>
+                    (p.category || "FIELD NOTES").toUpperCase()
+                )
+            )
+        ];
 
         if (filtersEl) {
+
             filtersEl.innerHTML = categories.map((cat) => `
                 <button
                     class="journal-filter-btn${cat === activeCategory ? " is-active" : ""}"
@@ -786,20 +982,28 @@
             `).join("");
 
             filtersEl.querySelectorAll(".journal-filter-btn").forEach((btn) => {
+
                 btn.addEventListener("click", () => {
+
                     activeCategory = btn.dataset.category || "ALL";
+
                     filtersEl.querySelectorAll(".journal-filter-btn").forEach((b) => {
                         const active = b === btn;
                         b.classList.toggle("is-active", active);
                         b.setAttribute("aria-pressed", String(active));
                     });
+
                     renderPosts();
+
                 });
+
             });
+
         }
 
         if (heroCountEl) {
-            heroCountEl.textContent = `${String(publishedPosts.length).padStart(2, "0")} PUBLISHED`;
+            heroCountEl.textContent =
+                `${String(publishedPosts.length).padStart(2, "0")} PUBLISHED`;
         }
 
         const newest = [...publishedPosts].sort((a, b) =>
@@ -811,29 +1015,48 @@
         }
 
         if (heroIndexEl) {
+
             const ordered = [...publishedPosts].sort((a, b) =>
                 (b.date || "").localeCompare(a.date || "") ||
                 (Number(a.order ?? 999999) - Number(b.order ?? 999999))
             );
+
             heroIndexEl.innerHTML = ordered.map((post, idx) => {
+
                 const slug = esc(post.slug || ("entry-" + (idx + 1)));
                 const title = esc(post.title || "Untitled entry");
-                return `<a class="journal-index-link" href="#${slug}"><span>${String(idx + 1).padStart(2, "0")} · ${title}</span><b>↘</b></a>`;
+
+                return `
+                    <a class="journal-index-link" href="#${slug}">
+                        <span>${String(idx + 1).padStart(2, "0")} · ${title}</span>
+                        <b>↘</b>
+                    </a>
+                `;
+
             }).join("");
+
         }
+
     }
 
     sortBtn?.addEventListener("click", () => {
+
         newestFirst = !newestFirst;
+
         sortBtn.textContent = newestFirst
             ? "ORDER: NEWEST FIRST ↕"
             : "ORDER: OLDEST FIRST ↕";
+
         sortBtn.setAttribute("aria-pressed", String(!newestFirst));
+
         renderPosts();
+
     });
 
     async function loadJournal() {
+
         try {
+
             const response = await fetch(
                 new URL("journal.json", window.location.href),
                 { cache: "no-store" }
@@ -867,6 +1090,7 @@
             });
 
             const updated = document.getElementById("journalUpdated");
+
             updated.textContent = data.updatedAt
                 ? "UPDATED " + String(data.updatedAt).slice(0, 10)
                 : "END";
@@ -881,6 +1105,7 @@
             renderPosts();
 
         } catch (error) {
+
             console.error("DANCE DIVISION journal:", error);
 
             const local = window.location.protocol === "file:";
@@ -894,10 +1119,13 @@
                     }
                 </div>
             `;
+
         }
+
     }
 
     loadJournal();
+
 })();
 </script>
 
