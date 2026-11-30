@@ -3436,7 +3436,7 @@ body {
     --line: rgba(23, 21, 19, .2);
     --line-strong: rgba(23, 21, 19, .48);
     --accent: #ff1744;
-    --accent-soft: #ff526e;
+    --accent-soft: #ff1743;
     --journal-paper: var(--paper);
     --journal-ink: var(--ink);
     --journal-muted: var(--muted);
