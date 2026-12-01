@@ -1,0 +1,61 @@
+{
+  "site": "DANCE DIVISION",
+  "updatedAt": "2026-12-01T12:44:00.000Z",
+  "books": [
+    {
+      "id": "book-cities-of-words",
+      "code": "LIB-01",
+      "title": "Cities of Words: Pedagogical Letters on a Register of the Moral Life",
+      "author": "Stanley Cavell",
+      "year": "2004",
+      "theme": "Intimacy & Dialogue",
+      "image": "images/books/citiesofwords.jpg",
+      "imageAlt": "Cities of Words — The Library",
+      "note": "Conversation, recognition, and moral perfectionism across film and literature—how two people speak to be seen."
+    },
+    {
+      "id": "book-walden",
+      "code": "LIB-02",
+      "title": "Walden",
+      "author": "Henry David Thoreau",
+      "year": "1854",
+      "theme": "Place & Solitude",
+      "image": "",
+      "imageAlt": "Walden — The Library",
+      "note": "Attentiveness to landscape, seasons, and deliberate living between solitude and society."
+    },
+    {
+      "id": "book-the-renaissance",
+      "code": "LIB-03",
+      "title": "The Renaissance",
+      "author": "Walter Pater",
+      "year": "1873",
+      "theme": "Aesthetics & Mood",
+      "image": "",
+      "imageAlt": "The Renaissance — The Library",
+      "note": "Fleeting impressions, intensity of perception, and holding a distinct quality of feeling in passing."
+    },
+    {
+      "id": "book-complete-stories-lispector",
+      "code": "LIB-04",
+      "title": "Complete Stories",
+      "author": "Clarice Lispector",
+      "year": "2015",
+      "theme": "Interiority & Mystery",
+      "image": "images/inspiration-354.jpg",
+            "imageAlt": "Complete Stories — The Library",
+      "note": "Sudden threshold moments where ordinary rooms, encounters, and silences open into something uncanny."
+    },
+    {
+      "id": "book-the-queer-child",
+      "code": "LIB-05",
+      "title": "The Queer Child, or Growing Sideways in the Twentieth Century",
+      "author": "Kathryn Bond Stockton",
+      "year": "2009",
+      "theme": "Growing Sideways",
+      "image": "images/books/queerchild.jpg",
+      "imageAlt": "The Queer Child — The Library",
+      "note": "Non-linear growth, sideways trajectories, and resistance to straight, predictable coming-of-age arcs."
+    }
+  ]
+}
