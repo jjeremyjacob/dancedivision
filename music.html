@@ -1,508 +1,766 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <meta name="description" content="Music, demos and sound studies for Dance Division.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DANCE DIVISION">
+  <meta property="og:title" content="Music — Dance Division">
+  <meta property="og:description" content="Original score, demos and sound studies. Music before the picture.">
+  <meta property="og:url" content="https://jjeremyjacob.github.io/dancedivision/music.html">
+  <meta property="og:image" content="https://jjeremyjacob.github.io/dancedivision/images/artboard26.jpg">
+  <meta property="og:image:alt" content="Dance Division — Music">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Music — Dance Division">
+  <meta name="twitter:description" content="Original score, demos and sound studies.">
+  <meta name="twitter:image" content="https://jjeremyjacob.github.io/dancedivision/images/artboard26.jpg">
+
   <title>Music — Dance Division</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Manrope:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,1,400&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
   <style>
-    .music-page { min-height: calc(100vh - 80px); padding: clamp(60px, 10vw, 145px) clamp(22px, 9vw, 140px); background: radial-gradient(ellipse at 78% 20%, rgba(255,143,172,.16), transparent 42%), #211614; color: #f0eadc; position: relative; overflow: hidden; }
-    .music-page::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.12; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E"); }
-    .music-content { position:relative; max-width:1080px; margin:0 auto; }
-    .music-kicker,.music-note,.music-track-meta,.music-index { font:10px/1.5 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
-    .music-kicker { color:var(--accent,#ff8fac); }
-    .music-heading { margin:24px 0 18px; font:clamp(58px,10vw,132px)/.92 'Playfair Display',serif; font-weight:400; letter-spacing:-.055em; }
-    .music-heading em { color:var(--accent,#ff8fac); font-weight:400; }
-    .music-lede { max-width:440px; margin:0 0 64px; font:16px/1.8 Manrope,sans-serif; }
-    .music-console { background:rgba(12,10,10,.3); color:#f0eadc; padding:clamp(24px,5vw,58px); border:1px solid rgba(240,234,220,.2); box-shadow:0 30px 80px rgba(0,0,0,.16); }
-    .music-console-top { display:flex; justify-content:space-between; gap:20px; align-items:center; padding-bottom:26px; border-bottom:1px solid #ffffff2b; }
-    .music-now { display:flex; flex-direction:column; gap:10px; }
-    .music-now-title { font:clamp(20px,3vw,32px)/1.2 Manrope,sans-serif; }
-    .music-status { color:#c8bfb0; }
-    .music-controls { display:flex; align-items:center; gap:18px; margin:28px 0 14px; }
-    .music-play { width:58px; height:58px; border:1px solid #f0eadc; border-radius:50%; background:transparent; color:inherit; font-size:17px; cursor:pointer; transition:background .2s,color .2s; }
-    .music-play:hover { background:var(--accent,#ff8fac); border-color:var(--accent,#ff8fac); color:#211614; }
-    .music-progress { width:100%; accent-color:var(--accent,#ff8fac); cursor:pointer; }
-    .music-time-row { display:flex; justify-content:space-between; color:#c8bfb0; font:10px 'DM Mono',monospace; }
-    .music-list { margin-top:34px; border-top:1px solid #ffffff2b; }
-    .music-track { width:100%; display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:18px; align-items:center; padding:18px 0; border:0; border-bottom:1px solid #ffffff2b; color:inherit; background:transparent; text-align:left; cursor:pointer; }
-    .music-track-title { font:14px/1.4 Manrope,sans-serif; }
-    .music-track-meta { color:#b8afa2; }
-    .music-track.active .music-track-title,.music-track.active .music-index { color:var(--accent,#ff8fac); }
-    .music-foot { margin-top:30px; color:rgba(240,234,220,.65); }
+    .music-page {
+      min-height: calc(100vh - 80px);
+      padding: clamp(60px, 10vw, 145px) clamp(22px, 9vw, 140px);
+      background:
+        radial-gradient(ellipse at 78% 20%, rgba(255,143,172,.16), transparent 42%),
+        #211614;
+      color: #f0eadc;
+      position: relative;
+      overflow: hidden;
+    }
 
-/* HOT! HOT! HOT! — LYRIC SHEET */
+    .music-page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+    }
 
-.lyrics-section {
-  margin-top: 90px;
-  padding-top: 42px;
-  border-top: 1px solid rgba(240,234,220,.25);
-  color: #f0eadc;
-}
+    .music-content {
+      position: relative;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
 
-.lyrics-header {
-  margin-bottom: 42px;
-}
+    .music-kicker,
+    .music-note,
+    .music-track-meta,
+    .music-index {
+      font: 10px/1.5 'DM Mono', monospace;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
 
-.lyrics-header h2 {
-  margin: 14px 0 0;
-  font: clamp(42px, 7vw, 82px)/.95 'Playfair Display', serif;
-  font-weight: 400;
-  letter-spacing: -.045em;
-}
+    .music-kicker {
+      color: var(--accent, #ff8fac);
+    }
 
-.lyrics-header h2 em {
-  color: var(--accent, #ff8fac);
-  font-weight: 400;
-}
+    .music-heading {
+      margin: 24px 0 18px;
+      font: clamp(58px, 10vw, 132px)/.92 'Playfair Display', serif;
+      font-weight: 400;
+      letter-spacing: -.055em;
+    }
 
-.lyrics-sheet {
-  max-width: 680px;
-  padding: clamp(24px, 5vw, 48px);
-  background: rgba(12,10,10,.3);
-  border: 1px solid rgba(240,234,220,.2);
-}
+    .music-heading em {
+      color: var(--accent, #ff8fac);
+      font-weight: 400;
+    }
 
-.lyrics-sheet h3 {
-  margin: 0 0 48px;
-  color: var(--accent, #ff8fac);
-  font: 11px 'DM Mono', monospace;
-  letter-spacing: .16em;
-}
+    .music-lede {
+      max-width: 440px;
+      margin: 0 0 64px;
+      font: 16px/1.8 Manrope, sans-serif;
+    }
 
-.lyrics-verse {
-  margin-bottom: 42px;
-}
+    .music-console {
+      background: rgba(12,10,10,.3);
+      color: #f0eadc;
+      padding: clamp(24px, 5vw, 58px);
+      border: 1px solid rgba(240,234,220,.2);
+      box-shadow: 0 30px 80px rgba(0,0,0,.16);
+    }
 
-.lyrics-verse:last-child {
-  margin-bottom: 0;
-}
+    .music-console-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 26px;
+      border-bottom: 1px solid #ffffff2b;
+    }
 
-.lyrics-label {
-  display: block;
-  margin-bottom: 17px;
-  color: #b8afa2;
-  font: 10px 'DM Mono', monospace;
-  letter-spacing: .16em;
-}
+    .music-now {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-.lyrics-verse p {
-  margin: 0;
-  font: 15px/1.9 Manrope, sans-serif;
-  color: #f0eadc;
-}
+    .music-now-title {
+      font: clamp(20px, 3vw, 32px)/1.2 Manrope, sans-serif;
+    }
 
-.lyrics-verse p b {
-  color: var(--accent, #ff8fac);
-  font: 11px 'DM Mono', monospace;
-  font-weight: 400;
-}
+    .music-status {
+      color: #c8bfb0;
+    }
 
-@media(max-width:600px) {
-  .lyrics-section {
-    margin-top: 60px;
-    padding-top: 30px;
-  }
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 28px 0 14px;
+    }
 
-  .lyrics-sheet {
-    padding: 24px 20px;
-  }
+    .music-play {
+      width: 58px;
+      height: 58px;
+      border: 1px solid #f0eadc;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
 
-  .lyrics-verse {
-    margin-bottom: 34px;
-  }
-}
+    .music-play:hover {
+      background: var(--accent, #ff8fac);
+      border-color: var(--accent, #ff8fac);
+      color: #211614;
+    }
 
-    @media(max-width:600px) { .music-page { padding-top:76px; } .music-lede { margin-bottom:42px; } .music-console-top { align-items:flex-start; flex-direction:column; } .music-track { grid-template-columns:32px minmax(0,1fr); gap:12px; } .music-track-meta { grid-column:2; } }
+    .music-progress {
+      width: 100%;
+      accent-color: var(--accent, #ff8fac);
+      cursor: pointer;
+    }
+
+    .music-time-row {
+      display: flex;
+      justify-content: space-between;
+      color: #c8bfb0;
+      font: 10px 'DM Mono', monospace;
+    }
+
+    .music-list {
+      margin-top: 34px;
+      border-top: 1px solid #ffffff2b;
+    }
+
+    .music-track {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 44px minmax(0,1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 0;
+      border: 0;
+      border-bottom: 1px solid #ffffff2b;
+      color: inherit;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .music-track-title {
+      font: 14px/1.4 Manrope, sans-serif;
+    }
+
+    .music-track-meta {
+      color: #b8afa2;
+    }
+
+    .music-track.active .music-track-title,
+    .music-track.active .music-index {
+      color: var(--accent, #ff8fac);
+    }
+
+    .music-foot {
+      margin-top: 30px;
+      color: rgba(240,234,220,.65);
+    }
+
+    /* LYRIC SHEETS */
+
+    .lyrics-section {
+      margin-top: 90px;
+      padding-top: 42px;
+      border-top: 1px solid rgba(240,234,220,.25);
+      color: #f0eadc;
+    }
+
+    .lyrics-header {
+      margin-bottom: 42px;
+    }
+
+    .lyrics-header h2 {
+      margin: 14px 0 0;
+      font: clamp(42px, 7vw, 82px)/.95 'Playfair Display', serif;
+      font-weight: 400;
+      letter-spacing: -.045em;
+    }
+
+    .lyrics-header h2 em {
+      color: var(--accent, #ff8fac);
+      font-weight: 400;
+    }
+
+    .lyrics-sheet {
+      max-width: 680px;
+      padding: clamp(24px, 5vw, 48px);
+      background: rgba(12,10,10,.3);
+      border: 1px solid rgba(240,234,220,.2);
+    }
+
+    .lyrics-sheet h3 {
+      margin: 0 0 48px;
+      color: var(--accent, #ff8fac);
+      font: 11px 'DM Mono', monospace;
+      letter-spacing: .16em;
+    }
+
+    .lyrics-verse {
+      margin-bottom: 42px;
+    }
+
+    .lyrics-verse:last-child {
+      margin-bottom: 0;
+    }
+
+    .lyrics-label {
+      display: block;
+      margin-bottom: 17px;
+      color: #b8afa2;
+      font: 10px 'DM Mono', monospace;
+      letter-spacing: .16em;
+    }
+
+    .lyrics-verse p {
+      margin: 0;
+      font: 15px/1.9 Manrope, sans-serif;
+      color: #f0eadc;
+    }
+
+    .lyrics-verse p b {
+      color: var(--accent, #ff8fac);
+      font: 11px 'DM Mono', monospace;
+      font-weight: 400;
+    }
+
+    @media(max-width:600px) {
+      .music-page {
+        padding-top: 76px;
+      }
+
+      .music-lede {
+        margin-bottom: 42px;
+      }
+
+      .music-console-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .music-track {
+        grid-template-columns: 32px minmax(0,1fr);
+        gap: 12px;
+      }
+
+      .music-track-meta {
+        grid-column: 2;
+      }
+
+      .lyrics-section {
+        margin-top: 60px;
+        padding-top: 30px;
+      }
+
+      .lyrics-sheet {
+        padding: 24px 20px;
+      }
+
+      .lyrics-verse {
+        margin-bottom: 34px;
+      }
+    }
   </style>
+
   <script src="navigation.js" defer></script>
   <script src="music.js" defer></script>
 </head>
+
 <body>
   <div class="grain" aria-hidden="true"></div>
+
   <main class="music-page">
     <div class="music-content">
+
       <div class="music-kicker">Original score / demos / working material</div>
-      <h1 class="music-heading">Music before<br><em>the picture.</em></h1>
-      <p class="music-lede">Music and language shape the physical architecture of the project. These early pieces sketch the sonic world as it takes form.</p>
+
+      <h1 class="music-heading">
+        Music before<br>
+        <em>the picture.</em>
+      </h1>
+
+      <p class="music-lede">
+        Music and language shape the physical architecture of the project.
+        These early pieces sketch the sonic world as it takes form.
+      </p>
+
       <section class="music-console" aria-label="Music player">
+
         <div class="music-console-top">
-          <div class="music-now"><span class="music-note">Now playing · <span id="musicTrackNumber">01</span></span><strong class="music-now-title" id="musicTrackTitle">DNS DVSN</strong></div>
+          <div class="music-now">
+            <span class="music-note">
+              Now playing · <span id="musicTrackNumber">01</span>
+            </span>
+            <strong class="music-now-title" id="musicTrackTitle">DNS DVSN</strong>
+          </div>
+
           <span class="music-note">Working versions</span>
         </div>
+
         <div class="music-controls">
-          <button class="music-play" id="musicPlay" type="button" aria-label="Play music" aria-pressed="false">▶</button>
-          <input class="music-progress" id="musicProgress" type="range" min="0" max="1000" value="0" aria-label="Seek through track">
+          <button
+            class="music-play"
+            id="musicPlay"
+            type="button"
+            aria-label="Play music"
+            aria-pressed="false"
+          >▶</button>
+
+          <input
+            class="music-progress"
+            id="musicProgress"
+            type="range"
+            min="0"
+            max="1000"
+            value="0"
+            aria-label="Seek through track"
+          >
         </div>
-        <div class="music-time-row"><span id="musicTime">00:00</span><span id="musicDuration">00:00</span></div>
 
-<audio id="musicAudio" src="audio/dns dvsn.mp3" preload="metadata"></audio>
+        <div class="music-time-row">
+          <span id="musicTime">00:00</span>
+          <span id="musicDuration">00:00</span>
+        </div>
 
-<div class="music-list" aria-label="Track list">
-  <button class="music-track active" type="button" data-title="DNS DVSN" data-src="audio/dns dvsn.mp3" aria-current="true">
-    <span class="music-index">01</span>
-    <span class="music-track-title">DNS DVSN</span>
-    <span class="music-track-meta">Audio</span>
-  </button>
+        <audio
+          id="musicAudio"
+          src="audio/dns dvsn.mp3"
+          preload="metadata"
+        ></audio>
 
-  <button class="music-track" type="button" data-title="F U N" data-src="audio/fun.mp3">
-    <span class="music-index">02</span>
-    <span class="music-track-title">F U N</span>
-    <span class="music-track-meta">Audio</span>
-  </button>
+        <div class="music-list" aria-label="Track list">
 
-  <button class="music-track" type="button" data-title="STAR STAR STAR (BEATS VERSION)" data-src="audio/starstarstar2.mp3">
-    <span class="music-index">03</span>
-    <span class="music-track-title">STAR STAR STAR (BEATS VERSION)</span>
-    <span class="music-track-meta">Audio</span>
-  </button>
+          <button class="music-track active" type="button"
+            data-title="DNS DVSN"
+            data-src="audio/dns dvsn.mp3"
+            aria-current="true">
+            <span class="music-index">01</span>
+            <span class="music-track-title">DNS DVSN</span>
+            <span class="music-track-meta">Audio</span>
+          </button>
 
-  <button class="music-track" type="button" data-title="STAR STAR STAR (ACOUSTIC)" data-src="audio/star star star.mp3">
-    <span class="music-index">04</span>
-    <span class="music-track-title">STAR STAR STAR (ACOUSTIC)</span>
-    <span class="music-track-meta">Audio</span>
-  </button>
+          <button class="music-track" type="button"
+            data-title="F U N"
+            data-src="audio/fun.mp3">
+            <span class="music-index">02</span>
+            <span class="music-track-title">F U N</span>
+            <span class="music-track-meta">Audio</span>
+          </button>
 
-  <button class="music-track" type="button" data-title="HOT! HOT! HOT!" data-src="audio/hothothot.mp3">
-    <span class="music-index">05</span>
-    <span class="music-track-title">HOT! HOT! HOT!</span>
-    <span class="music-track-meta">Audio</span>
-  </button>
+          <button class="music-track" type="button"
+            data-title="STAR STAR STAR (BEATS VERSION)"
+            data-src="audio/starstarstar2.mp3">
+            <span class="music-index">03</span>
+            <span class="music-track-title">STAR STAR STAR (BEATS VERSION)</span>
+            <span class="music-track-meta">Audio</span>
+          </button>
 
-<button class="music-track" type="button" data-title="THEME IN BLOW (PIANO)" data-src="audio/themeinblowpiano.mp3">
-  <span class="music-index">06</span>
-  <span class="music-track-title">THEME IN BLOW PIANO</span>
-  <span class="music-track-meta">Audio</span>
-</button>
+          <button class="music-track" type="button"
+            data-title="STAR STAR STAR (ACOUSTIC)"
+            data-src="audio/star star star.mp3">
+            <span class="music-index">04</span>
+            <span class="music-track-title">STAR STAR STAR (ACOUSTIC)</span>
+            <span class="music-track-meta">Audio</span>
+          </button>
 
-<button class="music-track" type="button" data-title="THEME IN XY" data-src="audio/themeinxylo.mp3">
-  <span class="music-index">07</span>
-  <span class="music-track-title">THEME IN XYLO</span>
-  <span class="music-track-meta">Audio</span>
-</button>
+          <button class="music-track" type="button"
+            data-title="HOT! HOT! HOT!"
+            data-src="audio/hothothot.mp3">
+            <span class="music-index">05</span>
+            <span class="music-track-title">HOT! HOT! HOT!</span>
+            <span class="music-track-meta">Audio</span>
+          </button>
 
-<button class="music-track" type="button" data-title="THEME IN HARMONICA" data-src="audio/themeinharmonica.mp3">
-  <span class="music-index">08</span>
-  <span class="music-track-title">THEME IN HARMONICA</span>
-  <span class="music-track-meta">Audio</span>
-</button>
+          <button class="music-track" type="button"
+            data-title="THEME IN BLOW PIANO"
+            data-src="audio/themeinblowpiano.mp3">
+            <span class="music-index">06</span>
+            <span class="music-track-title">THEME IN BLOW PIANO</span>
+            <span class="music-track-meta">Audio</span>
+          </button>
 
-<button class="music-track" type="button" data-title="THEME IN GUITAR" data-src="audio/themeinguitar.mp3">
-  <span class="music-index">09</span>
-  <span class="music-track-title">THEME IN GUITAR</span>
-  <span class="music-track-meta">Audio</span>
-</button>
+          <button class="music-track" type="button"
+            data-title="THEME IN XYLO"
+            data-src="audio/themeinxylo.mp3">
+            <span class="music-index">07</span>
+            <span class="music-track-title">THEME IN XYLO</span>
+            <span class="music-track-meta">Audio</span>
+          </button>
 
-</div>
+          <button class="music-track" type="button"
+            data-title="THEME IN HARMONICA"
+            data-src="audio/themeinharmonica.mp3">
+            <span class="music-index">08</span>
+            <span class="music-track-title">THEME IN HARMONICA</span>
+            <span class="music-track-meta">Audio</span>
+          </button>
 
+          <button class="music-track" type="button"
+            data-title="THEME IN GUITAR"
+            data-src="audio/themeinguitar.mp3">
+            <span class="music-index">09</span>
+            <span class="music-track-title">THEME IN GUITAR</span>
+            <span class="music-track-meta">Audio</span>
+          </button>
+
+        </div>
       </section>
 
+      <!-- DANCE DIVISION CHEER -->
 
-<section class="lyrics-section dance-division-lyrics" aria-label="Dance Division cheer lyrics">
-  <div class="lyrics-header">
-    <span class="music-kicker"> / Lyrics · Cheer</span>
-    <h2>DANCE <em>DIVISION</em></h2>
-  </div>
+      <section class="lyrics-section dance-division-lyrics"
+        aria-label="Dance Division cheer lyrics">
 
-  <div class="lyrics-sheet">
-    <h3>DANCE DIVISION (CHEER)</h3>
+        <div class="lyrics-header">
+          <span class="music-kicker"> / Lyrics · Cheer</span>
+          <h2>DANCE <em>DIVISION</em></h2>
+        </div>
 
-    <div class="lyrics-verse">
-      <p>DANCE DIVISION</p>
-      <p>DANCE DANCE DIVISION</p>
-      <p>DANCE DIVISION</p>
-      <p>DANCE DANCE DIVISION</p>
-    </div>
+        <div class="lyrics-sheet">
+          <h3>DANCE DIVISION (CHEER)</h3>
 
-    <div class="lyrics-verse">
-      <p>HERE WE ARE</p>
-      <p>WE ARE</p>
-      <p>FOR YOU</p>
-      <p>TO DO WITH US</p>
-      <p>WE'LL DO FOR YOU</p>
-      <p>ALL DAY FOR YOU</p>
-      <p>ALL NIGHT FOR YOU</p>
-      <p>WE'LL DO FOR YOU</p>
-    </div>
+          <div class="lyrics-verse">
+            <p>DANCE DIVISION</p>
+            <p>DANCE DANCE DIVISION</p>
+            <p>DANCE DIVISION</p>
+            <p>DANCE DANCE DIVISION</p>
+          </div>
 
-    <div class="lyrics-verse">
-      <p>DANCE D</p>
-      <p>DANCE DIVISION</p>
-      <p>DANCE DANCE DIVISION</p>
-      <p>DANCE DIVISION</p>
-      <p>DANCE DANCE DIVISION</p>
-    </div>
+          <div class="lyrics-verse">
+            <p>HERE WE ARE</p>
+            <p>WE ARE</p>
+            <p>FOR YOU</p>
+            <p>TO DO WITH US</p>
+            <p>WE'LL DO FOR YOU</p>
+            <p>ALL DAY FOR YOU</p>
+            <p>ALL NIGHT FOR YOU</p>
+            <p>WE'LL DO FOR YOU</p>
+          </div>
 
-    <div class="lyrics-verse">
-      <p>HERE WE ARE</p>
-      <p>HERE WE ARE</p>
-      <p>HERE WE ARE</p>
-      <br>
-      <p>FOR YOU</p>
-      <p>TO DO</p>
-      <p>WITH US</p>
-      <p>WE'LL DO</p>
-      <p>FOR YOU</p>
-    </div>
+          <div class="lyrics-verse">
+            <p>DANCE D</p>
+            <p>DANCE DIVISION</p>
+            <p>DANCE DANCE DIVISION</p>
+            <p>DANCE DIVISION</p>
+            <p>DANCE DANCE DIVISION</p>
+          </div>
 
-    <div class="lyrics-verse lyrics-chant">
-      <p>WE'VE BEEN TRAINING</p>
-      <p>WE'VE BEEN SPINNING</p>
-      <p>WE'RE NOT PLAYIN</p>
-      <p>WE'VE BEEN STRAININ</p>
-      <br>
-      <p>BUT NOW</p>
-      <p>ITS TIME</p>
-      <br>
-      <p>FOR YOU</p>
-      <p>TO DO</p>
-      <p>WITH US</p>
-      <p>WE'LL DO</p>
-      <p>FOR YOU</p>
-      <br>
-      <p>ALL DAY</p>
-      <p>FOR YOU</p>
-      <p>FOR YOU</p>
-      <p>ITS TRUE</p>
-    </div>
+          <div class="lyrics-verse">
+            <p>HERE WE ARE</p>
+            <p>HERE WE ARE</p>
+            <p>HERE WE ARE</p>
+            <br>
+            <p>FOR YOU</p>
+            <p>TO DO</p>
+            <p>WITH US</p>
+            <p>WE'LL DO</p>
+            <p>FOR YOU</p>
+          </div>
 
-    <div class="lyrics-verse">
-      <p>DANCE DIVISION</p>
-      <p>DANCE DANCE DIVISION</p>
-      <p>DANCE DIVISION</p>
-      <p>DANCE DANCE DIVISION</p>
-      <p>DANCE DIVISION</p>
-      <p>DANCE DANCE DIVISION</p>
-      <p>DANCE DIVISION</p>
-      <p>DANCE DANCE DIVISION</p>
-    </div>
-  </div>
-</section>
+          <div class="lyrics-verse lyrics-chant">
+            <p>WE'VE BEEN TRAINING</p>
+            <p>WE'VE BEEN SPINNING</p>
+            <p>WE'RE NOT PLAYIN</p>
+            <p>WE'VE BEEN STRAININ</p>
+            <br>
+            <p>BUT NOW</p>
+            <p>ITS TIME</p>
+            <br>
+            <p>FOR YOU</p>
+            <p>TO DO</p>
+            <p>WITH US</p>
+            <p>WE'LL DO</p>
+            <p>FOR YOU</p>
+            <br>
+            <p>ALL DAY</p>
+            <p>FOR YOU</p>
+            <p>FOR YOU</p>
+            <p>ITS TRUE</p>
+          </div>
 
-<section class="lyrics-section fun-lyrics" aria-label="F U N lyrics">
-  <div class="lyrics-header">
-    <span class="music-kicker">02 / Lyrics</span>
-    <h2>F U <em>N</em></h2>
-  </div>
+          <div class="lyrics-verse">
+            <p>DANCE DIVISION</p>
+            <p>DANCE DANCE DIVISION</p>
+            <p>DANCE DIVISION</p>
+            <p>DANCE DANCE DIVISION</p>
+            <p>DANCE DIVISION</p>
+            <p>DANCE DANCE DIVISION</p>
+            <p>DANCE DIVISION</p>
+            <p>DANCE DANCE DIVISION</p>
+          </div>
+        </div>
+      </section>
 
-  <div class="lyrics-sheet">
-    <h3>F U N</h3>
+      <!-- F U N -->
 
-    <div class="lyrics-verse">
-      <p>Hey you</p>
-      <p>Get over here</p>
-      <br>
-      <p>I wanta</p>
-      <p>I needa</p>
-      <p>I gotta</p>
-      <p>Oh pleasa gotta</p>
-      <p>ef you en</p>
-    </div>
+      <section class="lyrics-section fun-lyrics" aria-label="F U N lyrics">
 
-    <div class="lyrics-verse">
-      <p>At the party</p>
-      <p>At the disco</p>
-      <p>At the ballet</p>
-      <p>At the bistro</p>
-      <br>
-      <p>I wanta</p>
-      <p>I needa</p>
-      <p>I gotta</p>
-      <p>ef you en</p>
-    </div>
+        <div class="lyrics-header">
+          <span class="music-kicker">02 / Lyrics</span>
+          <h2>F U <em>N</em></h2>
+        </div>
 
-    <div class="lyrics-verse">
-      <p>I needa</p>
-      <p>I musta</p>
-      <p>I lusta</p>
-      <p>ef you en</p>
-    </div>
+        <div class="lyrics-sheet">
+          <h3>F U N</h3>
 
-    <div class="lyrics-verse">
-      <p>Take meeeeee</p>
-      <p>Away from heeeeerrrah</p>
-      <p>Let's go as far away as we can</p>
-      <br>
-      <p>Take meeeeee</p>
-      <p>Away from heeeerraaah</p>
-      <p>Let's go as far away as we can</p>
-    </div>
+          <div class="lyrics-verse">
+            <p>Hey you</p>
+            <p>Get over here</p>
+            <br>
+            <p>I wanta</p>
+            <p>I needa</p>
+            <p>I gotta</p>
+            <p>Oh pleasa gotta</p>
+            <p>ef you en</p>
+          </div>
 
-    <div class="lyrics-verse">
-      <p>To the city</p>
-      <p>To the country</p>
-      <p>To the walmart</p>
-      <p>To the water park, yah</p>
-      <br>
-      <p>I wanta</p>
-      <p>I needa</p>
-      <p>I gotta</p>
-      <p>I really do I lusta afta</p>
-      <p>ef you en</p>
-    </div>
+          <div class="lyrics-verse">
+            <p>At the party</p>
+            <p>At the disco</p>
+            <p>At the ballet</p>
+            <p>At the bistro</p>
+            <br>
+            <p>I wanta</p>
+            <p>I needa</p>
+            <p>I gotta</p>
+            <p>ef you en</p>
+          </div>
 
-    <div class="lyrics-verse">
-      <p>I needa</p>
-      <p>I musta</p>
-      <p>I lusta</p>
-      <p>ef you en</p>
-    </div>
-  </div>
-</section>
+          <div class="lyrics-verse">
+            <p>I needa</p>
+            <p>I musta</p>
+            <p>I lusta</p>
+            <p>ef you en</p>
+          </div>
 
+          <div class="lyrics-verse">
+            <p>Take meeeeee</p>
+            <p>Away from heeeeerrrah</p>
+            <p>Let's go as far away as we can</p>
+            <br>
+            <p>Take meeeeee</p>
+            <p>Away from heeeerraaah</p>
+            <p>Let's go as far away as we can</p>
+          </div>
 
-<section class="lyrics-section" aria-label="Hot Hot Hot lyrics">
-  <div class="lyrics-header">
-    <span class="music-kicker">05 / Lyrics & chords</span>
-    <h2>HOT! HOT! <em>HOT!</em></h2>
-  </div>
+          <div class="lyrics-verse">
+            <p>To the city</p>
+            <p>To the country</p>
+            <p>To the walmart</p>
+            <p>To the water park, yah</p>
+            <br>
+            <p>I wanta</p>
+            <p>I needa</p>
+            <p>I gotta</p>
+            <p>I really do I lusta afta</p>
+            <p>ef you en</p>
+          </div>
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">VERSE 1</span>
-      <p><b>[G]</b> Spinning round and round we go</p>
-      <p>Turned up so high we're about to blow</p>
-      <p>Up on your screen</p>
-      <p>Getting seen and turning green</p>
-      <p><b>[EM]</b> Man overboard</p>
-      <p>Things are turning up ob<b>[D]</b>scene</p>
-      <p><b>[G]</b> 'Cause we've got the heat</p>
-      <p>We've got the heat</p>
-    </div>
+          <div class="lyrics-verse">
+            <p>I needa</p>
+            <p>I musta</p>
+            <p>I lusta</p>
+            <p>ef you en</p>
+          </div>
+        </div>
+      </section>
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">CHORUS</span>
-      <p><b>[C]</b> HOT! HOT! HOT!</p>
-      <p>Isn't it sweet? <b>[G]</b></p>
-      <p>Cooking with high heat</p>
-      <p>Swept off of our <b>[D]</b> feet</p>
-      <p><b>[G]</b> 'Cause we've got the heat</p>
-      <p>We've got the heat</p>
-    </div>
+      <!-- HOT HOT HOT -->
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">VERSE 2</span>
-      <p><b>[G]</b> Everybody wants a show</p>
-      <p>But all y'all got somewhere to go</p>
-      <p>Look at look at me</p>
-      <p>Looking looking at you</p>
-      <p>Tell me what we're supposed to <b>[EM]</b> do</p>
-      <p><b>[G]</b> Round and round and round we go</p>
-      <p>We're floating around</p>
-      <p>No one's touching the ground</p>
-      <p><b>[G]</b> 'Cause we've got the heat</p>
-      <p>We've got the heat</p>
-    </div>
+      <section class="lyrics-section hot-lyrics"
+        aria-label="Hot Hot Hot lyrics">
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">CHORUS</span>
-      <p><b>[C]</b> HOT! HOT! HOT!</p>
-      <p><b>[G]</b> Isn't it sweet?</p>
-      <p><b>[D]</b> Cooking with high <b>[G]</b> heat</p>
-      <p><b>[C]</b> Swept off of our <b>[D]</b> feet</p>
-      <p><b>[G]</b> We've got the heat</p>
-      <p><b>[C]</b> HOT! HOT! <b>[G]</b> HOT!</p>
-    </div>
-  </div>
-</section>
+        <div class="lyrics-header">
+          <span class="music-kicker">05 / Lyrics &amp; chords</span>
+          <h2>HOT! HOT! <em>HOT!</em></h2>
+        </div>
 
+        <div class="lyrics-sheet">
+          <h3>HOT! HOT! HOT!</h3>
 
-<section class="lyrics-section star-lyrics" aria-label="Star Star Star lyrics">
-  <div class="lyrics-header">
-    <span class="music-kicker">03 / Lyrics & chords</span>
-    <h2>STAR STAR <em>STAR</em></h2>
-  </div>
+          <div class="lyrics-verse">
+            <span class="lyrics-label">VERSE 1</span>
+            <p><b>[G]</b> Spinning round and round we go</p>
+            <p>Turned up so high we're about to blow</p>
+            <p>Up on your screen</p>
+            <p>Getting seen and turning green</p>
+            <p><b>[EM]</b> Man overboard</p>
+            <p>Things are turning up ob<b>[D]</b>scene</p>
+            <p><b>[G]</b> 'Cause we've got the heat</p>
+            <p>We've got the heat</p>
+          </div>
 
-  <div class="lyrics-sheet">
-    <h3>STAR STAR STAR</h3>
+          <div class="lyrics-verse">
+            <span class="lyrics-label">CHORUS</span>
+            <p><b>[C]</b> HOT! HOT! HOT!</p>
+            <p>Isn't it sweet? <b>[G]</b></p>
+            <p>Cooking with high heat</p>
+            <p>Swept off of our <b>[D]</b> feet</p>
+            <p><b>[G]</b> 'Cause we've got the heat</p>
+            <p>We've got the heat</p>
+          </div>
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">VERSE 1</span>
-      <p><b>[G]</b> You were the first one, I thought might love me <b>[C]</b></p>
-      <p><b>[Em]</b> Crawling through my window, into the night with me <b>[D]</b></p>
-      <br>
-      <p><b>[G]</b> Cold air rushing round me, bare feet on the ground <b>[C]</b></p>
-      <p><b>[Em]</b> A pale light moving somewhere, where the dark was found <b>[D]</b></p>
-    </div>
+          <div class="lyrics-verse">
+            <span class="lyrics-label">VERSE 2</span>
+            <p><b>[G]</b> Everybody wants a show</p>
+            <p>But all y'all got somewhere to go</p>
+            <p>Look at look at me</p>
+            <p>Looking looking at you</p>
+            <p>Tell me what we're supposed to <b>[EM]</b> do</p>
+            <p><b>[G]</b> Round and round and round we go</p>
+            <p>We're floating around</p>
+            <p>No one's touching the ground</p>
+            <p><b>[G]</b> 'Cause we've got the heat</p>
+            <p>We've got the heat</p>
+          </div>
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">CHORUS</span>
-      <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
-      <p><b>[Em]</b> Still bound to the darkness, trying to burn through <b>[D]</b></p>
-      <br>
-      <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
-      <p><b>[Em]</b> A shadow in the light, a light passing through <b>[D]</b></p>
-    </div>
+          <div class="lyrics-verse">
+            <span class="lyrics-label">CHORUS</span>
+            <p><b>[C]</b> HOT! HOT! HOT!</p>
+            <p><b>[G]</b> Isn't it sweet?</p>
+            <p><b>[D]</b> Cooking with high <b>[G]</b> heat</p>
+            <p><b>[C]</b> Swept off of our <b>[D]</b> feet</p>
+            <p><b>[G]</b> We've got the heat</p>
+            <p><b>[C]</b> HOT! HOT! <b>[G]</b> HOT!</p>
+          </div>
+        </div>
+      </section>
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">VERSE 2</span>
-      <p><b>[G]</b> Years have come and gone now, and sometimes I can see <b>[C]</b></p>
-      <p><b>[Em]</b> A shape behind the dark, where the dark ought to be <b>[D]</b></p>
-      <br>
-      <p><b>[G]</b> Something beyond my reach, something coming near <b>[C]</b></p>
-      <p><b>[Em]</b> The edges lose their edges, the distance disappears <b>[D]</b></p>
-      <br>
-      <p><b>[G]</b> Leave the window open, leave the curtains drawn <b>[C]</b></p>
-      <p><b>[Em]</b> You're waiting beyond the window, till the dark is gone <b>[D]</b></p>
-    </div>
+      <!-- STAR STAR STAR -->
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">CHORUS</span>
-      <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
-      <p><b>[Em]</b> Still bound to the darkness, trying to burn through <b>[D]</b></p>
-      <br>
-      <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
-      <p><b>[Em]</b> A shadow in the light, a light passing through <b>[D]</b></p>
-    </div>
+      <section class="lyrics-section star-lyrics"
+        aria-label="Star Star Star lyrics">
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">BRIDGE</span>
-      <p><b>[Em]</b> And I can feel the cold night air, moving through the room <b>[C]</b></p>
-      <p><b>[G]</b> Curtains breathe against the glass, and disappear too soon <b>[D]</b></p>
-      <br>
-      <p><b>[Em]</b> And everything is almost there, but nothing stays in sight <b>[C]</b></p>
-      <p><b>[G]</b> The dark becomes a window, the window becomes light <b>[D]</b></p>
-      <br>
-      <p><b>[Em]</b> Brushes past me, something I can't see <b>[C]</b></p>
-      <p><b>[G]</b> I turn toward the window, and the window turns towards me <b>[D]</b></p>
-    </div>
+        <div class="lyrics-header">
+          <span class="music-kicker">03 / Lyrics &amp; chords</span>
+          <h2>STAR STAR <em>STAR</em></h2>
+        </div>
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">VERSE 3</span>
-      <p><b>[G]</b> A flicker at the edge of things, somewhere in the room <b>[C]</b></p>
-      <p><b>[Em]</b> A light that leaves no shadow, no shadow without a moon <b>[D]</b></p>
-      <br>
-      <p><b>[G]</b> Sometimes I feel you near me, before I see the light <b>[C]</b></p>
-      <p><b>[Em]</b> As if you have been waiting, just beyond my sight <b>[D]</b></p>
-    </div>
+        <div class="lyrics-sheet">
+          <h3>STAR STAR STAR</h3>
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">FINAL CHORUS</span>
-      <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
-      <p><b>[Em]</b> Still bound to the darkness, trying to burn through <b>[D]</b></p>
-      <br>
-      <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
-      <p><b>[Em]</b> A shadow in the light, a light passing through <b>[D]</b></p>
-    </div>
+          <div class="lyrics-verse">
+            <span class="lyrics-label">VERSE 1</span>
+            <p><b>[G]</b> You were the first one, I thought might love me <b>[C]</b></p>
+            <p><b>[Em]</b> Crawling through my window, into the night with me <b>[D]</b></p>
+            <br>
+            <p><b>[G]</b> Cold air rushing round me, bare feet on the ground <b>[C]</b></p>
+            <p><b>[Em]</b> A pale light moving somewhere, where the dark was found <b>[D]</b></p>
+          </div>
 
-    <div class="lyrics-verse">
-      <span class="lyrics-label">OUTRO</span>
-      <p><b>[G]</b> Cold air, moving through <b>[C]</b></p>
-      <p><b>[Em]</b> The room has lost its dark now but I can still feel you <b>[D]</b></p>
-      <br>
-      <p><b>[G]</b> Star</p>
-      <p><b>[C]</b> Star</p>
-      <p><b>[Em]</b> Star</p>
-      <p><b>[D]</b></p>
-    </div>
-  </div>
-</section>
+          <div class="lyrics-verse">
+            <span class="lyrics-label">CHORUS</span>
+            <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
+            <p><b>[Em]</b> Still bound to the darkness, trying to burn through <b>[D]</b></p>
+            <br>
+            <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
+            <p><b>[Em]</b> A shadow in the light, a light passing through <b>[D]</b></p>
+          </div>
 
+          <div class="lyrics-verse">
+            <span class="lyrics-label">VERSE 2</span>
+            <p><b>[G]</b> Years have come and gone now, and sometimes I can see <b>[C]</b></p>
+            <p><b>[Em]</b> A shape behind the dark, where the dark ought to be <b>[D]</b></p>
+            <br>
+            <p><b>[G]</b> Something beyond my reach, something coming near <b>[C]</b></p>
+            <p><b>[Em]</b> The edges lose their edges, the distance disappears <b>[D]</b></p>
+            <br>
+            <p><b>[G]</b> Leave the window open, leave the curtains drawn <b>[C]</b></p>
+            <p><b>[Em]</b> You're waiting beyond the window, till the dark is gone <b>[D]</b></p>
+          </div>
 
-      <div class="music-note music-foot">Listening note / movement, voice and rhythm in progress</div>
+          <div class="lyrics-verse">
+            <span class="lyrics-label">CHORUS</span>
+            <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
+            <p><b>[Em]</b> Still bound to the darkness, trying to burn through <b>[D]</b></p>
+            <br>
+            <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
+            <p><b>[Em]</b> A shadow in the light, a light passing through <b>[D]</b></p>
+          </div>
+
+          <div class="lyrics-verse">
+            <span class="lyrics-label">BRIDGE</span>
+            <p><b>[Em]</b> And I can feel the cold night air, moving through the room <b>[C]</b></p>
+            <p><b>[G]</b> Curtains breathe against the glass, and disappear too soon <b>[D]</b></p>
+            <br>
+            <p><b>[Em]</b> And everything is almost there, but nothing stays in sight <b>[C]</b></p>
+            <p><b>[G]</b> The dark becomes a window, the window becomes light <b>[D]</b></p>
+            <br>
+            <p><b>[Em]</b> Brushes past me, something I can't see <b>[C]</b></p>
+            <p><b>[G]</b> I turn toward the window, and the window turns towards me <b>[D]</b></p>
+          </div>
+
+          <div class="lyrics-verse">
+            <span class="lyrics-label">VERSE 3</span>
+            <p><b>[G]</b> A flicker at the edge of things, somewhere in the room <b>[C]</b></p>
+            <p><b>[Em]</b> A light that leaves no shadow, no shadow without a moon <b>[D]</b></p>
+            <br>
+            <p><b>[G]</b> Sometimes I feel you near me, before I see the light <b>[C]</b></p>
+            <p><b>[Em]</b> As if you have been waiting, just beyond my sight <b>[D]</b></p>
+          </div>
+
+          <div class="lyrics-verse">
+            <span class="lyrics-label">FINAL CHORUS</span>
+            <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
+            <p><b>[Em]</b> Still bound to the darkness, trying to burn through <b>[D]</b></p>
+            <br>
+            <p><b>[G]</b> Star, star, star up there <b>[C]</b></p>
+            <p><b>[Em]</b> A shadow in the light, a light passing through <b>[D]</b></p>
+          </div>
+
+          <div class="lyrics-verse">
+            <span class="lyrics-label">OUTRO</span>
+            <p><b>[G]</b> Cold air, moving through <b>[C]</b></p>
+            <p><b>[Em]</b> The room has lost its dark now but I can still feel you <b>[D]</b></p>
+            <br>
+            <p><b>[G]</b> Star</p>
+            <p><b>[C]</b> Star</p>
+            <p><b>[Em]</b> Star</p>
+            <p><b>[D]</b></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="music-note music-foot">
+        Listening note / movement, voice and rhythm in progress
+      </div>
+
     </div>
   </main>
 </body>
