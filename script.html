@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f0eadc">
-    <meta name="description" content="Read the current DANCE DIVISION script draft.">
+    <meta name="description" content="Read the current DANCE DIVISION script draft and explore the episode breakdown.">
     <title>Script — DANCE DIVISION</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +19,7 @@
     <style>
         .script-main {
             min-height: calc(100vh - 64px);
-            padding: 1px clamp(18px, 5vw, 72px) 64px;
+            padding: 1px clamp(18px, 5vw, 72px) 90px;
             background: var(--paper);
         }
 
@@ -98,7 +99,9 @@
 
         .script-main .pdf-page-count,
         .script-main .pdf-buttons button,
-        .script-main .pdf-download { color: var(--ink); }
+        .script-main .pdf-download {
+            color: var(--ink);
+        }
 
         .script-main .pdf-buttons button:hover,
         .script-main .pdf-download:hover {
@@ -106,11 +109,262 @@
             background: var(--ink);
         }
 
+        /* EPISODE BREAKDOWN */
+
+        .episode-section {
+            width: min(1320px, 100%);
+            margin: clamp(90px, 12vw, 160px) auto 0;
+        }
+
+        .episode-section-heading {
+            display: grid;
+            grid-template-columns: 1fr minmax(180px, 300px);
+            align-items: end;
+            gap: 30px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        .episode-section-kicker {
+            margin: 0 0 14px;
+            color: var(--accent);
+            font: 10px/1.5 var(--mono);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .episode-section-heading h2 {
+            margin: 0;
+            color: var(--ink);
+            font: 500 clamp(38px, 6vw, 76px)/.95 var(--sans);
+            letter-spacing: -.075em;
+        }
+
+        .episode-section-heading h2 em {
+            color: var(--accent);
+            font-family: var(--serif);
+            font-weight: 400;
+        }
+
+        .episode-section-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .episode-groups {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: clamp(24px, 5vw, 72px);
+        }
+
+        .episode-group {
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr);
+            gap: 18px;
+            padding: 26px 0 30px;
+            border-bottom: 1px solid var(--line);
+            align-content: start;
+        }
+
+        .episode-group-number {
+            padding-top: 3px;
+            color: var(--accent);
+            font: 11px/1.5 var(--mono);
+            letter-spacing: .04em;
+        }
+
+        .episode-group-content h3 {
+            margin: 0 0 18px;
+            color: var(--ink);
+            font: 600 14px/1.4 var(--sans);
+            letter-spacing: -.025em;
+            text-transform: uppercase;
+        }
+
+        .episode-list {
+            display: grid;
+            gap: 0;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .episode-list li {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr);
+            gap: 12px;
+            align-items: baseline;
+            padding: 9px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .episode-number {
+            color: var(--muted);
+            font: 10px/1.5 var(--mono);
+            white-space: nowrap;
+        }
+
+        .episode-title {
+            color: var(--ink);
+            font-size: 12px;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+
+        .episode-note {
+            display: inline-block;
+            margin-left: 4px;
+            color: var(--accent);
+            font: 9px/1.4 var(--mono);
+            vertical-align: 1px;
+        }
+
+        /* BEYOND KAATSBAAN */
+
+        .beyond-section {
+            margin-top: clamp(90px, 12vw, 150px);
+            padding: clamp(28px, 5vw, 58px);
+            color: #f0eadc;
+            background: #28211e;
+        }
+
+        .beyond-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 24px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(240, 234, 220, .25);
+        }
+
+        .beyond-kicker {
+            margin: 0 0 14px;
+            color: #c4a58b;
+            font: 10px/1.5 var(--mono);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .beyond-header h2 {
+            margin: 0;
+            color: #f0eadc;
+            font: 500 clamp(36px, 6vw, 76px)/.95 var(--sans);
+            letter-spacing: -.075em;
+        }
+
+        .beyond-header h2 em {
+            color: #c4a58b;
+            font-family: var(--serif);
+            font-weight: 400;
+        }
+
+        .beyond-location {
+            color: #c4a58b;
+            font: 10px/1.5 var(--mono);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .beyond-content {
+            display: grid;
+            grid-template-columns: minmax(120px, .4fr) 1fr;
+            gap: 32px;
+            padding-top: 30px;
+        }
+
+        .beyond-content h3 {
+            margin: 0;
+            color: #c4a58b;
+            font: 10px/1.5 var(--mono);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .beyond-episodes {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 40px;
+        }
+
+        .beyond-episode {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr);
+            gap: 12px;
+            padding: 12px 0;
+            border-top: 1px solid rgba(240, 234, 220, .2);
+        }
+
+        .beyond-episode .episode-number {
+            color: #c4a58b;
+        }
+
+        .beyond-episode .episode-title {
+            color: #f0eadc;
+        }
+
         @media (max-width: 700px) {
-            .script-main { padding: 1px 16px 42px; }
-            .script-hero { grid-template-columns: 1fr; gap: 20px; padding-top: 42px; }
-            .script-intro { max-width: 420px; }
-            .script-main .pdf-stage { height: 66vh; min-height: 380px; }
+            .script-main {
+                padding: 1px 16px 56px;
+            }
+
+            .script-hero {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-top: 42px;
+            }
+
+            .script-intro {
+                max-width: 420px;
+            }
+
+            .script-main .pdf-stage {
+                height: 66vh;
+                min-height: 380px;
+            }
+
+            .episode-section {
+                margin-top: 84px;
+            }
+
+            .episode-section-heading {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .episode-groups {
+                grid-template-columns: 1fr;
+            }
+
+            .episode-group {
+                grid-template-columns: 32px minmax(0, 1fr);
+                gap: 12px;
+                padding: 23px 0 26px;
+            }
+
+            .beyond-section {
+                margin-top: 84px;
+                padding: 26px 20px;
+            }
+
+            .beyond-header {
+                display: block;
+            }
+
+            .beyond-location {
+                display: block;
+                margin-top: 20px;
+            }
+
+            .beyond-content {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .beyond-episodes {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -156,6 +410,343 @@
                 </div>
             </div>
         </section>
+
+        <!-- EPISODE BREAKDOWN -->
+
+<section class="production-schedule" aria-labelledby="schedule-heading">
+    <div class="schedule-header">
+        <p class="schedule-kicker">DANCE DIVISION / PRODUCTION PLAN</p>
+        <h2 id="schedule-heading">Six Days of <em>Shooting.</em></h2>
+    </div>
+
+    <div class="schedule-table-wrap">
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th scope="col">PERIOD</th>
+                    <th scope="col">DAY 01</th>
+                    <th scope="col">DAY 02</th>
+                    <th scope="col">DAY 03</th>
+                    <th scope="col">DAY 04</th>
+                    <th scope="col">DAY 05</th>
+                    <th scope="col">DAY 06</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">MORNING</th>
+                    <td>01.</td>
+                    <td>06.</td>
+                    <td>06. <span>THEATER</span></td>
+                    <td>02.</td>
+                    <td>09.</td>
+                    <td>09.</td>
+                </tr>
+                <tr>
+                    <th scope="row">MIDDAY</th>
+                    <td>03.</td>
+                    <td>06.</td>
+                    <td>06. <span>THEATER</span></td>
+                    <td>07.</td>
+                    <td>09.</td>
+                    <td>09.</td>
+                </tr>
+                <tr>
+                    <th scope="row">DARK</th>
+                    <td>05.</td>
+                    <td>06.</td>
+                    <td>10.</td>
+                    <td>08.</td>
+                    <td>04.</td>
+                    <td>10.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<style>
+.production-schedule {
+    width: min(1320px, 100%);
+    margin: clamp(80px, 12vw, 150px) auto 0;
+}
+
+.schedule-header {
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.schedule-kicker {
+    margin: 0 0 14px;
+    color: var(--accent);
+    font: 10px/1.5 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.schedule-header h2 {
+    margin: 0;
+    color: var(--ink);
+    font: 500 clamp(38px, 6vw, 76px)/.95 var(--sans);
+    letter-spacing: -.075em;
+}
+
+.schedule-header h2 em {
+    color: var(--accent);
+    font-family: var(--serif);
+    font-weight: 400;
+}
+
+.schedule-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 24px;
+}
+
+.schedule-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: center;
+}
+
+.schedule-table th,
+.schedule-table td {
+    padding: 22px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.schedule-table thead th {
+    color: var(--muted);
+    font: 10px/1.5 var(--mono);
+    letter-spacing: .08em;
+}
+
+.schedule-table thead th:first-child {
+    width: 120px;
+    text-align: left;
+}
+
+.schedule-table tbody th {
+    color: var(--accent);
+    font: 10px/1.5 var(--mono);
+    letter-spacing: .08em;
+    text-align: left;
+}
+
+.schedule-table td {
+    color: var(--ink);
+    font: 600 19px/1.2 var(--sans);
+    letter-spacing: -.04em;
+}
+
+.schedule-table td span {
+    display: block;
+    margin-top: 5px;
+    color: var(--accent);
+    font: 9px/1.4 var(--mono);
+    letter-spacing: .08em;
+}
+
+@media (max-width: 700px) {
+    .schedule-table th,
+    .schedule-table td {
+        padding: 18px 8px;
+    }
+
+    .schedule-table td {
+        font-size: 16px;
+    }
+
+    .schedule-table thead th {
+        font-size: 9px;
+    }
+}
+</style>
+
+
+
+        <section class="episode-section" aria-labelledby="episode-heading">
+            <div class="episode-section-heading">
+                <div>
+                    <p class="episode-section-kicker">DANCE DIVISION / PRODUCTION GUIDE</p>
+                    <h2 id="episode-heading">The Episode<em>Groups.</em></h2>
+                </div>
+                <p class="episode-section-description">
+                    A scene-by-scene episode breakdown, organized by location and setting.
+                </p>
+            </div>
+
+            <div class="episode-groups">
+
+                <article class="episode-group">
+                    <span class="episode-group-number">01</span>
+                    <div class="episode-group-content">
+                        <h3>Lucy’s House (Morning)</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 04</span><span class="episode-title">Audition Scene</span></li>
+                            <li><span class="episode-number">EP. 06</span><span class="episode-title">Audition Scene Continued</span></li>
+                            <li><span class="episode-number">EP. 07</span><span class="episode-title">Audition Scene Continued</span></li>
+                            <li><span class="episode-number">EP. 09</span><span class="episode-title">Audition Scene Continued</span></li>
+                            <li><span class="episode-number">EP. 10</span><span class="episode-title">Audition Scene Continued</span></li>
+                            <li><span class="episode-number">EP. 12</span><span class="episode-title">Audition Scene Continued</span></li>
+                            <li><span class="episode-number">EP. 05</span><span class="episode-title">Jude Dance in Audition <span class="episode-note">*</span></span></li>
+                            <li><span class="episode-number">EP. 08</span><span class="episode-title">Kim Special Audition</span></li>
+                            <li><span class="episode-number">EP. 11</span><span class="episode-title">Frankie Audition <span class="episode-note">*</span></span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="episode-group">
+                    <span class="episode-group-number">02</span>
+                    <div class="episode-group-content">
+                        <h3>Studio / Hallway / Dressing Room</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 24</span><span class="episode-title">Locked Out (Early Morning)</span></li>
+                            <li><span class="episode-number">EP. 26</span><span class="episode-title">The Key (Early Morning)</span></li>
+                            <li><span class="episode-number">EP. 27</span><span class="episode-title">Stolen Star</span></li>
+                            <li><span class="episode-number">EP. 27.5</span><span class="episode-title">Wake Up Call</span></li>
+                            <li><span class="episode-number">EP. 02</span><span class="episode-title">Hallway Confrontation with Zane</span></li>
+                            <li><span class="episode-number">EP. 16</span><span class="episode-title">Costume / Budget Scene</span></li>
+                            <li><span class="episode-number">EP. 18</span><span class="episode-title">This Isn’t Working</span></li>
+                            <li><span class="episode-number">EP. 22</span><span class="episode-title">Capture Everything</span></li>
+                            <li><span class="episode-number">EP. 32</span><span class="episode-title">Jude’s Story Time</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="episode-group">
+                    <span class="episode-group-number">03</span>
+                    <div class="episode-group-content">
+                        <h3>Outside Daytime</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 18</span><span class="episode-title">Bodhi Arrives</span></li>
+                            <li><span class="episode-number">EP. 20</span><span class="episode-title">Bodhi Bench Continued</span></li>
+                            <li><span class="episode-number">EP. 21</span><span class="episode-title">Frankie and Lucy Outside</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="episode-group">
+                    <span class="episode-group-number">04</span>
+                    <div class="episode-group-content">
+                        <h3>Lucy and Jonah at Night</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 31</span><span class="episode-title">Following Lucy, Lucy’s Room</span></li>
+                            <li><span class="episode-number">EP. 35</span><span class="episode-title">The Quest Begins</span></li>
+                            <li><span class="episode-number">EP. 37</span><span class="episode-title">Three Keys</span></li>
+                            <li><span class="episode-number">EP. 39</span><span class="episode-title">Into the Woods</span></li>
+                            <li><span class="episode-number">EP. 41</span><span class="episode-title">Star Star Star</span></li>
+                            <li><span class="episode-number">EP. 42</span><span class="episode-title">Coming to Terms</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="episode-group">
+                    <span class="episode-group-number">05</span>
+                    <div class="episode-group-content">
+                        <h3>Bodhi and Frankie at Night</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 34</span><span class="episode-title">Sandwich Contest Reel</span></li>
+                            <li><span class="episode-number">EP. 36</span><span class="episode-title">Sandwich Contest Reel Continued</span></li>
+                            <li><span class="episode-number">EP. 40</span><span class="episode-title">Suspiria Watch Party</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="episode-group">
+                    <span class="episode-group-number">06</span>
+                    <div class="episode-group-content">
+                        <h3>Large Group / Dance Studio</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 01</span><span class="episode-title">Intro Dance <span class="episode-note">*</span></span></li>
+                            <li><span class="episode-number">EP. 13</span><span class="episode-title">Zane’s Class (Daytime)</span></li>
+                            <li><span class="episode-number">EP. 14</span><span class="episode-title">Zane’s Dance (Daytime) <span class="episode-note">*</span></span></li>
+                            <li><span class="episode-number">EP. 15</span><span class="episode-title">Zane’s Class Continued (Daytime)</span></li>
+                            <li><span class="episode-number">EP. 46</span><span class="episode-title">The Show Must Go On (Theater)</span></li>
+                            <li><span class="episode-number">EP. 47</span><span class="episode-title">Rogue — Final Episode (Theater)</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="episode-group">
+                    <span class="episode-group-number">07</span>
+                    <div class="episode-group-content">
+                        <h3>Library (Morning)</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 25</span><span class="episode-title">Frankie Bodhi Library</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="episode-group">
+                    <span class="episode-group-number">08</span>
+                    <div class="episode-group-content">
+                        <h3>Lucy’s Room at Night</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 03</span><span class="episode-title">Lucy’s Dance Division Reel <span class="episode-note">*</span></span></li>
+                            <li><span class="episode-number">EP. 43</span><span class="episode-title">Bodhi Performs in Lucy’s Room <span class="episode-note">*</span></span></li>
+                            <li><span class="episode-number">EP. 44</span><span class="episode-title">The Revelations</span></li>
+                            <li><span class="episode-number">EP. 45</span><span class="episode-title">Family Matters</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="episode-group">
+                    <span class="episode-group-number">09</span>
+                    <div class="episode-group-content">
+                        <h3>Core Group Dances</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 17</span><span class="episode-title">A Dance (Frankie Ducks Down)</span></li>
+                            <li><span class="episode-number">EP. 28</span><span class="episode-title">Dance Rehearsal for Zane</span></li>
+                            <li><span class="episode-number">EP. 29</span><span class="episode-title">Notes from Zane</span></li>
+                            <li><span class="episode-number">EP. 30</span><span class="episode-title">Boiling Over</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="episode-group">
+                    <span class="episode-group-number">10</span>
+                    <div class="episode-group-content">
+                        <h3>Special at Night</h3>
+                        <ul class="episode-list">
+                            <li><span class="episode-number">EP. 23</span><span class="episode-title">Mall Rats <span class="episode-note">*</span></span></li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- BEYOND KAATSBAAN -->
+
+        <section class="beyond-section" aria-labelledby="beyond-heading">
+            <div class="beyond-header">
+                <div>
+                    <p class="beyond-kicker">DANCE DIVISION / BEYOND THE RESIDENCY</p>
+                    <h2 id="beyond-heading">Beyond <em>Kaatsbaan.</em></h2>
+                </div>
+                <span class="beyond-location">New York City</span>
+            </div>
+
+            <div class="beyond-content">
+                <h3>NYC / Additional Episodes</h3>
+                <div class="beyond-episodes">
+                    <div class="beyond-episode">
+                        <span class="episode-number">EP. 33</span>
+                        <span class="episode-title">Lucy and Jude Take Manhattan</span>
+                    </div>
+
+                    <div class="beyond-episode">
+                        <span class="episode-number">EP. 38</span>
+                        <span class="episode-title">Zane’s Dog</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
     </main>
 </body>
 </html>
