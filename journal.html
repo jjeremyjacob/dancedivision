@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +12,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
     <script src="navigation.js" defer></script>
@@ -21,11 +20,13 @@
     <style>
         body.journal-page {
             --paper: #171513;
+            --paper-elevated: #1e1a19;
             --ink: #f0eadc;
-            --muted: rgba(240, 234, 220, 0.62);
-            --line: rgba(240, 234, 220, 0.18);
+            --muted: rgba(240, 234, 220, 0.56);
+            --line: rgba(240, 234, 220, 0.16);
             --line-strong: rgba(240, 234, 220, 0.34);
             --accent: #fa1754;
+            --accent-soft: rgba(250, 23, 84, 0.12);
             --mono: "DM Mono", monospace;
             --sans: "Manrope", sans-serif;
             --serif: "Playfair Display", serif;
@@ -35,20 +36,91 @@
             color: var(--ink);
             font-family: var(--sans);
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 100px;
+            scroll-padding-top: 90px;
+        }
+
+        /* ========================================================
+           READING PROGRESS BAR
+        ======================================================== */
+
+        .journal-progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            z-index: 999;
+            background: rgba(240, 234, 220, 0.06);
+            pointer-events: none;
+        }
+
+        .journal-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            box-shadow: 0 0 12px rgba(250, 23, 84, 0.65);
+            transition: width 80ms linear;
         }
 
         body.journal-page main {
             width: 100%;
             background: var(--paper);
+        }
+
+        /* ========================================================
+           SHARED POLAROID CONTACT-SHEET CARD
+        ======================================================== */
+
+        .journal-contact-card {
+            --card-tilt: 0deg;
+            position: relative;
+            width: 100%;
+            margin: 0;
+            padding: 8px 8px 11px;
+            background: #e9e1d3;
+            color: #171513;
+            transform: rotate(var(--card-tilt));
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.44);
+            transition: transform 350ms cubic-bezier(.2,.8,.2,1), box-shadow 350ms ease;
+        }
+
+        .journal-contact-card:hover,
+        .journal-post:hover .journal-contact-card {
+            transform: rotate(0deg) translateY(-4px);
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.58);
+        }
+
+        .journal-contact-card img {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+            filter: saturate(0.78) contrast(1.06);
+            transition: filter 400ms ease;
+        }
+
+        .journal-contact-card:hover img,
+        .journal-post:hover .journal-contact-card img {
+            filter: saturate(0.92) contrast(1.05);
+        }
+
+        .journal-contact-card figcaption {
+            padding: 9px 3px 1px;
+            color: #171513;
+            font: 8px/1.3 var(--mono);
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* ========================================================
@@ -59,11 +131,11 @@
             position: relative;
             width: 100%;
             padding: clamp(54px, 7.5vw, 112px) 5vw clamp(54px, 7vw, 96px);
-            border-bottom: 1px solid rgba(240, 234, 220, 0.22);
+            border-bottom: 1px solid var(--line);
             color: var(--ink);
             background:
-                radial-gradient(ellipse at 66% 48%, rgba(111, 33, 38, 0.32), transparent 52%),
-                radial-gradient(ellipse at 14% 85%, rgba(255, 143, 172, 0.08), transparent 44%),
+                radial-gradient(ellipse at 68% 42%, rgba(111, 33, 38, 0.34), transparent 54%),
+                radial-gradient(ellipse at 12% 88%, rgba(250, 23, 84, 0.08), transparent 44%),
                 var(--paper);
         }
 
@@ -72,17 +144,17 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: clamp(44px, 8vw, 112px);
+            width: clamp(54px, 9vw, 128px);
             height: 4px;
             background: var(--accent);
         }
 
         .journal-opening-grid {
-            width: min(100%, 1500px);
+            width: min(100%, 1520px);
             margin: 0 auto;
             display: grid;
-            grid-template-columns: minmax(70px, 0.52fr) minmax(300px, 1.6fr) minmax(190px, 0.78fr) minmax(230px, 0.95fr);
-            gap: clamp(20px, 2.5vw, 40px);
+            grid-template-columns: minmax(70px, 0.45fr) minmax(300px, 1.65fr) minmax(190px, 0.78fr) minmax(240px, 0.95fr);
+            gap: clamp(20px, 2.6vw, 44px);
             align-items: start;
         }
 
@@ -90,7 +162,7 @@
             font-family: var(--mono);
             font-size: 10px;
             font-weight: 500;
-            letter-spacing: 0.07em;
+            letter-spacing: 0.09em;
             text-transform: uppercase;
             color: var(--accent);
             padding-top: 4px;
@@ -101,11 +173,11 @@
         }
 
         body.journal-page main .journal-kicker {
-            margin: 0 0 28px;
+            margin: 0 0 26px;
             font-family: var(--mono);
             font-size: 10px;
             font-weight: 500;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.11em;
             text-transform: uppercase;
             color: var(--accent);
         }
@@ -142,21 +214,10 @@
         /* OPENING PHOTO */
 
         .journal-opening-photo {
-            position: relative;
+            --card-tilt: 2deg;
             align-self: start;
-            width: 100%;
             max-width: 310px;
-            margin: 22px 0 0;
-            padding: 8px;
-            background: #e9e1d3;
-            transform: rotate(2deg);
-            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.44);
-            transition: transform 350ms ease, box-shadow 350ms ease;
-        }
-
-        .journal-opening-photo:hover {
-            transform: rotate(0deg) translateY(-4px);
-            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.58);
+            margin-top: 22px;
         }
 
         .journal-opening-photo::before {
@@ -173,20 +234,8 @@
         }
 
         .journal-opening-photo img {
-            display: block;
-            width: 100%;
             height: clamp(240px, 34vh, 410px);
-            object-fit: cover;
             object-position: 51% 38%;
-            filter: saturate(0.78) contrast(1.06);
-        }
-
-        .journal-opening-photo figcaption {
-            padding: 9px 3px 2px;
-            color: #171513;
-            font: 8px/1.3 var(--mono);
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
         }
 
         /* OPENING METADATA */
@@ -202,9 +251,9 @@
             align-items: baseline;
             gap: 14px;
             padding: 11px 0;
-            border-bottom: 1px solid rgba(240, 234, 220, 0.18);
+            border-bottom: 1px solid rgba(240, 234, 220, 0.16);
             font-family: var(--mono);
-            font-size: 8px;
+            font-size: 8.5px;
             line-height: 1.5;
             letter-spacing: 0.06em;
             text-transform: uppercase;
@@ -232,9 +281,9 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 9px 10px;
-            border: 1px solid rgba(240, 234, 220, 0.16);
-            background: rgba(255, 255, 255, 0.025);
+            padding: 9px 11px;
+            border: 1px solid rgba(240, 234, 220, 0.14);
+            background: rgba(255, 255, 255, 0.02);
             color: rgba(240, 234, 220, 0.88);
             font-family: var(--mono);
             font-size: 9px;
@@ -252,40 +301,48 @@
         .journal-index-link:hover,
         .journal-index-link:focus-visible {
             border-color: var(--accent);
-            background: rgba(255, 143, 172, 0.1);
+            background: var(--accent-soft);
             transform: translateX(3px);
             outline: none;
         }
 
         /* ========================================================
-           01 — JOURNAL ENTRIES
+           01 — JOURNAL ENTRIES BAND & STICKY TOOLBAR
         ======================================================== */
 
         .journal-entries-band {
-            padding: clamp(36px, 5vw, 70px) 5vw clamp(70px, 9vw, 120px);
+            padding: clamp(28px, 4vw, 56px) 5vw clamp(80px, 10vw, 140px);
             background:
-                radial-gradient(ellipse at 18% 20%, rgba(111, 33, 38, 0.2), transparent 48%),
-                #1b1516;
+                radial-gradient(ellipse at 16% 18%, rgba(111, 33, 38, 0.18), transparent 46%),
+                radial-gradient(ellipse at 85% 72%, rgba(250, 23, 84, 0.05), transparent 50%),
+                #191515;
         }
 
         .journal-main {
-            width: min(100%, 1440px);
+            width: min(100%, 1520px);
             margin: 0 auto;
             color: var(--ink);
         }
 
         .journal-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 14px;
-            padding: 0 0 22px;
-            margin-bottom: 12px;
+            padding: 16px 0;
+            margin-bottom: clamp(28px, 4vw, 52px);
             border-bottom: 1px solid var(--line);
+            background: rgba(25, 21, 21, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
-        .journal-filters {
+        .journal-filters,
+        .journal-controls-right {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
@@ -293,10 +350,12 @@
         }
 
         .journal-filter-btn,
-        .journal-sort-btn {
+        .journal-sort-btn,
+        .journal-view-btn,
+        .journal-font-btn {
             padding: 7px 12px;
             border: 1px solid var(--line-strong);
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.025);
             color: rgba(240, 234, 220, 0.82);
             font-family: var(--mono);
             font-size: 9px;
@@ -307,207 +366,433 @@
         }
 
         .journal-filter-btn:hover,
-        .journal-sort-btn:hover {
+        .journal-sort-btn:hover,
+        .journal-view-btn:hover,
+        .journal-font-btn:hover {
             border-color: var(--accent);
             color: #ffffff;
         }
 
-        .journal-filter-btn.is-active {
+        .journal-filter-btn.is-active,
+        .journal-view-btn.is-active,
+        .journal-font-btn.is-active {
             background: var(--accent);
             border-color: var(--accent);
             color: #171513;
             font-weight: 500;
         }
 
-        /* POST LIST */
+        /* ========================================================
+           02 — EDITORIAL POST ARCHITECTURE
+        ======================================================== */
 
         .journal-post-list {
-            padding: 8px 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(64px, 9vw, 128px);
         }
 
-        body.journal-page main .journal-post {
-            display: grid;
-            grid-template-columns: minmax(155px, 0.62fr) minmax(0, 2.2fr) minmax(100px, 0.4fr);
-            gap: clamp(20px, 3vw, 42px);
-            margin: 24px 0;
-            padding: clamp(24px, 3.5vw, 42px);
-            background: rgba(255, 255, 255, 0.035);
-            border: 1px solid rgba(240, 234, 220, 0.14);
-            border-left: 4px solid var(--accent);
-            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
-            transition: border-color 240ms ease, background-color 240ms ease;
-        }
+        /* LEAD DISPATCH (FEATURED FIRST POST) */
 
-        body.journal-page main .journal-post:hover {
-            border-color: rgba(240, 234, 220, 0.28);
-            border-left-color: var(--accent);
-            background: rgba(255, 255, 255, 0.048);
-        }
-
-        /* POST IMAGE */
-
-        .journal-post-image {
+        body.journal-page main .journal-post.is-lead {
             position: relative;
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            margin: 0;
-            overflow: hidden;
-            align-self: start;
-            background: #292321;
-        }
-
-        .journal-post-image img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: saturate(0.78) contrast(1.05);
-            transition: transform 650ms cubic-bezier(.2,.7,.2,1),
-                        filter 400ms ease;
-        }
-
-        .journal-post:hover .journal-post-image img {
-            transform: scale(1.035);
-            filter: saturate(0.95) contrast(1.04);
-        }
-
-        .journal-post-image::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border: 1px solid rgba(240, 234, 220, 0.12);
-            pointer-events: none;
-        }
-
-        .journal-post-image.is-placeholder {
-            background:
-                radial-gradient(ellipse at 50% 35%, rgba(255, 143, 172, 0.12), transparent 65%),
-                #292321;
-            border: 1px solid rgba(240, 234, 220, 0.12);
-        }
-
-        .journal-post-image.is-placeholder::before {
-            content: "DANCE DIVISION";
-            position: absolute;
-            inset: 0;
             display: grid;
-            place-items: center;
-            color: rgba(240, 234, 220, 0.3);
-            font: 9px var(--mono);
-            letter-spacing: 0.14em;
+            grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.72fr);
+            gap: clamp(32px, 5vw, 76px);
+            padding: clamp(32px, 4.5vw, 60px);
+            background:
+                linear-gradient(135deg, rgba(250, 23, 84, 0.07) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(240, 234, 220, 0.22);
+            border-top: 3px solid var(--accent);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
         }
 
-        /* POST CONTENT */
+        .journal-lead-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding: 4px 10px;
+            background: var(--accent);
+            color: #171513;
+            font: 500 9px/1.3 var(--mono);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        body.journal-page main .journal-post.is-lead h2 {
+            font-size: clamp(42px, 5.6vw, 76px);
+            line-height: 0.96;
+            letter-spacing: -0.055em;
+            margin: 0 0 28px;
+        }
+
+        .journal-lead-rail {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 28px;
+            padding-left: clamp(0px, 2vw, 24px);
+            border-left: 1px solid var(--line);
+        }
+
+        .journal-lead-card {
+            --card-tilt: -1.5deg;
+        }
+
+        .journal-lead-card img {
+            aspect-ratio: 4 / 5;
+        }
+
+        .journal-lead-dossier-box {
+            padding: 24px;
+            border: 1px dashed rgba(240, 234, 220, 0.28);
+            background: rgba(0, 0, 0, 0.22);
+            font-family: var(--mono);
+        }
+
+        .journal-lead-dossier-box .dossier-label {
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .journal-lead-dossier-box p {
+            margin: 0;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 19px;
+            line-height: 1.55;
+            color: rgba(240, 234, 220, 0.85);
+        }
+
+        /* STANDARD EDITORIAL ENTRIES */
+
+        body.journal-page main .journal-post:not(.is-lead) {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(220px, 0.64fr) minmax(0, 1.88fr) minmax(120px, 0.38fr);
+            gap: clamp(24px, 3.8vw, 56px);
+            padding-top: clamp(32px, 4.5vw, 54px);
+            border-top: 1px solid var(--line-strong);
+            align-items: start;
+        }
+
+        body.journal-page main .journal-post:not(.is-lead):nth-of-type(even) {
+            grid-template-columns: minmax(120px, 0.38fr) minmax(0, 1.88fr) minmax(220px, 0.64fr);
+        }
+
+        body.journal-page main .journal-post:not(.is-lead):nth-of-type(even) .journal-post-media {
+            order: 3;
+        }
+
+        body.journal-page main .journal-post:not(.is-lead):nth-of-type(even) .journal-post-content {
+            order: 2;
+        }
+
+        body.journal-page main .journal-post:not(.is-lead):nth-of-type(even) .journal-post-right {
+            order: 1;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        /* STICKY RAILS & POST POLAROID CARDS */
+
+        .journal-post-media {
+            position: sticky;
+            top: 84px;
+            padding-top: 6px;
+        }
+
+        .journal-post-card {
+            --card-tilt: 1.8deg;
+        }
+
+        body.journal-page main .journal-post:nth-of-type(even) .journal-post-card {
+            --card-tilt: -1.8deg;
+        }
+
+        .journal-post-card img {
+            aspect-ratio: 3 / 4;
+        }
+
+        /* ========================================================
+           03 — DYNAMIC EDITORIAL TEXT CHOREOGRAPHY
+        ======================================================== */
 
         .journal-post-content {
             min-width: 0;
         }
 
-        .journal-post-aside {
+        .journal-post-header-meta {
             display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 22px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
         }
 
         body.journal-page main .journal-post-date {
-            font: 10px/1.6 var(--mono);
-            letter-spacing: 0.08em;
+            font: 500 10px/1.4 var(--mono);
+            letter-spacing: 0.09em;
             text-transform: uppercase;
             color: var(--accent);
         }
 
         .journal-post-meta-sub {
-            font: 9px/1.6 var(--mono);
+            font: 9.5px/1.4 var(--mono);
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: rgba(240, 234, 220, 0.54);
+            color: var(--muted);
         }
 
         body.journal-page main .journal-post h2 {
             color: var(--ink);
             font-family: var(--serif);
-            font-size: clamp(30px, 4.2vw, 52px);
+            font-size: clamp(32px, 4.4vw, 56px);
             font-weight: 400;
-            letter-spacing: -0.045em;
-            line-height: 1.02;
-            margin: 0 0 18px;
+            letter-spacing: -0.048em;
+            line-height: 1.0;
+            margin: 0 0 22px;
         }
 
         .journal-post-excerpt {
             font-family: var(--serif);
             font-style: italic;
-            font-size: 18px;
-            line-height: 1.65;
-            color: rgba(240, 234, 220, 0.78);
-            max-width: 700px;
-            margin: 0 0 22px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid rgba(240, 234, 220, 0.14);
+            font-size: clamp(19px, 1.65vw, 23px);
+            line-height: 1.55;
+            color: rgba(240, 234, 220, 0.9);
+            max-width: 58ch;
+            margin: 0 0 30px;
+            padding: 16px 0 20px 20px;
+            border-left: 2px solid var(--accent);
+            border-bottom: 1px solid var(--line);
         }
 
         .journal-post-body {
             color: rgba(240, 234, 220, 0.88);
-            font-size: 15.5px;
+            font-size: 16px;
             line-height: 1.88;
-            max-width: 760px;
             overflow-wrap: anywhere;
         }
 
-        .journal-post-body p {
-            margin: 0 0 1.35em;
+        body.journal-page.is-serif-body .journal-post-body {
+            font-family: var(--serif);
+            font-size: 17.5px;
+            line-height: 1.84;
+            letter-spacing: -0.005em;
         }
 
-        .journal-post-body p:first-child::first-letter {
+        .journal-post-lead-para {
+            position: relative;
+            font-size: 1.12em;
+            line-height: 1.82;
+            color: var(--ink);
+            max-width: 62ch;
+            margin: 0 0 2.1em;
+            padding-bottom: 1.8em;
+            border-bottom: 1px solid rgba(240, 234, 220, 0.12);
+        }
+
+        .journal-post-lead-para::first-letter {
             float: left;
-            padding: 4px 11px 0 0;
+            padding: 6px 14px 2px 0;
             font-family: var(--serif);
-            font-size: 3.35em;
-            line-height: 0.82;
+            font-style: italic;
+            font-size: 4.1em;
+            line-height: 0.76;
             color: var(--accent);
         }
 
-        .journal-post-body p:last-child {
-            margin-bottom: 0;
+        .journal-post-columns {
+            column-count: 2;
+            column-gap: clamp(28px, 3.6vw, 48px);
+            column-rule: 1px solid rgba(240, 234, 220, 0.12);
         }
 
-        /* RIGHT RAIL */
+        .journal-post-single-flow {
+            max-width: 58ch;
+            margin-left: clamp(0px, 4vw, 56px);
+        }
+
+        .journal-para {
+            position: relative;
+            margin: 0 0 1.45em;
+            break-inside: avoid-column;
+        }
+
+        .journal-para[data-num]::before {
+            content: attr(data-num);
+            position: absolute;
+            left: -34px;
+            top: 4px;
+            font-family: var(--mono);
+            font-size: 8.5px;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            opacity: 0;
+            transition: opacity 200ms ease;
+            pointer-events: none;
+        }
+
+        .journal-para:hover::before {
+            opacity: 0.85;
+        }
+
+        .journal-post-body em {
+            color: #ffffff;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.07em;
+            background: linear-gradient(transparent 62%, rgba(250, 23, 84, 0.18) 62%);
+            padding: 0 2px;
+        }
+
+        .journal-pullquote {
+            column-span: all;
+            margin: 2.2em 0;
+            padding: 24px 28px;
+            border-top: 1px solid var(--accent);
+            border-bottom: 1px solid var(--line-strong);
+            background: rgba(250, 23, 84, 0.045);
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: clamp(21px, 2.2vw, 28px);
+            line-height: 1.42;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .journal-pullquote::before {
+            content: "“";
+            display: block;
+            font-family: var(--serif);
+            font-size: 42px;
+            line-height: 0.6;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .journal-end-mark {
+            display: inline-block;
+            margin-left: 8px;
+            color: var(--accent);
+            font-family: var(--mono);
+            font-size: 11px;
+            vertical-align: middle;
+        }
+
+        /* RIGHT / MARGIN RAIL */
 
         .journal-post-right {
+            position: sticky;
+            top: 84px;
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            justify-content: space-between;
-            gap: 16px;
+            gap: 14px;
+        }
+
+        .journal-post-number {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 38px;
+            line-height: 1;
+            color: rgba(240, 234, 220, 0.16);
+            user-select: none;
         }
 
         body.journal-page main .journal-post-category {
             padding: 5px 10px;
-            border: 1px solid rgba(255, 143, 172, 0.35);
-            background: rgba(255, 143, 172, 0.08);
+            border: 1px solid rgba(250, 23, 84, 0.38);
+            background: var(--accent-soft);
             font: 9px/1.4 var(--mono);
             letter-spacing: 0.09em;
             text-transform: uppercase;
             color: var(--accent);
-            text-align: right;
         }
 
         .journal-copy-link {
             padding: 6px 10px;
-            border: 1px solid rgba(240, 234, 220, 0.18);
+            border: 1px solid var(--line);
             background: transparent;
-            color: rgba(240, 234, 220, 0.65);
-            font: 8px/1.3 var(--mono);
+            color: var(--muted);
+            font: 8.5px/1.3 var(--mono);
             letter-spacing: 0.08em;
             text-transform: uppercase;
             cursor: pointer;
-            transition: border-color 180ms ease, color 180ms ease;
+            transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
         }
 
         .journal-copy-link:hover {
             border-color: var(--accent);
-            color: var(--accent);
+            color: var(--ink);
+            background: var(--accent-soft);
+        }
+
+        /* ========================================================
+           04 — COMPACT ARCHIVE INDEX MODE
+        ======================================================== */
+
+        .journal-post-list.is-compact {
+            gap: 0;
+            border-top: 1px solid var(--line-strong);
+        }
+
+        body.journal-page main .journal-post-list.is-compact .journal-post {
+            display: grid !important;
+            grid-template-columns: 160px minmax(0, 1fr) auto !important;
+            align-items: center;
+            gap: 24px;
+            padding: 22px 14px;
+            margin: 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--line);
+            box-shadow: none;
+            transition: background-color 180ms ease;
+        }
+
+        body.journal-page main .journal-post-list.is-compact .journal-post:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .journal-post-list.is-compact .journal-post-media,
+        .journal-post-list.is-compact .journal-lead-rail,
+        .journal-post-list.is-compact .journal-post-body,
+        .journal-post-list.is-compact .journal-lead-badge,
+        .journal-post-list.is-compact .journal-post-meta-sub {
+            display: none;
+        }
+
+        .journal-post-list.is-compact .journal-post-content,
+        .journal-post-list.is-compact .journal-post-right {
+            order: unset !important;
+            position: static;
+        }
+
+        .journal-post-list.is-compact .journal-post-header-meta {
+            margin: 0;
+        }
+
+        body.journal-page main .journal-post-list.is-compact .journal-post h2 {
+            font-size: clamp(22px, 2.5vw, 30px);
+            margin: 0;
+        }
+
+        .journal-post-list.is-compact .journal-post-excerpt {
+            font-size: 14px;
+            margin: 6px 0 0;
+            padding: 0;
+            border: none;
+            color: var(--muted);
+        }
+
+        .journal-post-list.is-compact .journal-post-right {
+            flex-direction: row;
+            align-items: center;
         }
 
         .journal-empty {
@@ -518,19 +803,21 @@
             text-transform: uppercase;
         }
 
-        /* FOOTER */
+        /* ========================================================
+           FOOTER
+        ======================================================== */
 
         .journal-footer {
-            border-top: 1px solid rgba(240, 234, 220, 0.18);
+            border-top: 1px solid var(--line);
             background: var(--paper);
-            padding: 22px 5vw;
+            padding: 24px 5vw;
             display: flex;
             justify-content: space-between;
             gap: 20px;
             font: 9px var(--mono);
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: rgba(240, 234, 220, 0.66);
+            color: var(--muted);
         }
 
         .journal-footer span:first-child {
@@ -538,8 +825,18 @@
         }
 
         /* ========================================================
-           TABLET
+           RESPONSIVE BREAKPOINTS
         ======================================================== */
+
+        @media (max-width: 1200px) {
+            .journal-post-columns {
+                column-count: 1;
+            }
+
+            .journal-post-single-flow {
+                margin-left: 0;
+            }
+        }
 
         @media (max-width: 1100px) {
             .journal-opening-grid {
@@ -547,36 +844,51 @@
                 gap: 28px;
             }
 
-            .journal-opening-label {
-                grid-column: 1 / -1;
-            }
-
+            .journal-opening-label,
             .journal-opening-side {
                 grid-column: 1 / -1;
-                margin-top: 18px;
             }
 
-            body.journal-page main .journal-post {
-                grid-template-columns: minmax(130px, 0.55fr) minmax(0, 2fr);
+            body.journal-page main .journal-post.is-lead {
+                grid-template-columns: 1fr;
+            }
+
+            .journal-lead-rail {
+                padding-left: 0;
+                border-left: none;
+                border-top: 1px solid var(--line);
+                padding-top: 24px;
+            }
+
+            body.journal-page main .journal-post:not(.is-lead),
+            body.journal-page main .journal-post:not(.is-lead):nth-of-type(even) {
+                grid-template-columns: minmax(160px, 0.55fr) minmax(0, 1.85fr);
+            }
+
+            body.journal-page main .journal-post:not(.is-lead):nth-of-type(even) .journal-post-media,
+            body.journal-page main .journal-post:not(.is-lead):nth-of-type(even) .journal-post-content {
+                order: unset;
             }
 
             .journal-post-right {
                 grid-column: 2;
+                position: static;
                 flex-direction: row;
                 align-items: center;
                 justify-content: space-between;
-                padding-top: 14px;
-                border-top: 1px solid rgba(240, 234, 220, 0.12);
+                padding-top: 16px;
+                border-top: 1px solid var(--line);
+            }
+
+            .journal-post-number,
+            .journal-para::before {
+                display: none;
             }
         }
 
-        /* ========================================================
-           MOBILE
-        ======================================================== */
-
-        @media (max-width: 700px) {
+        @media (max-width: 720px) {
             body.journal-page main .journal-hero {
-                padding: 38px 16px 44px;
+                padding: 38px 18px 44px;
             }
 
             .journal-opening-grid {
@@ -588,7 +900,7 @@
             }
 
             body.journal-page main .journal-hero h1 {
-                font-size: clamp(58px, 16vw, 96px);
+                font-size: clamp(56px, 16vw, 92px);
             }
 
             .journal-opening-photo {
@@ -596,71 +908,49 @@
                 margin: 34px 10px 28px auto;
             }
 
-            .journal-opening-photo img {
-                height: min(86vw, 350px);
-            }
-
             .journal-entries-band {
-                padding: 28px 16px 64px;
+                padding: 20px 18px 72px;
             }
 
             .journal-toolbar {
-                align-items: flex-start;
+                position: static;
+                background: transparent;
+                backdrop-filter: none;
             }
 
-            .journal-filters {
-                gap: 6px;
-            }
-
-            .journal-filter-btn,
-            .journal-sort-btn {
-                font-size: 8px;
-                padding: 7px 9px;
-            }
-
-            body.journal-page main .journal-post {
+            body.journal-page main .journal-post:not(.is-lead),
+            body.journal-page main .journal-post:not(.is-lead):nth-of-type(even) {
                 grid-template-columns: 1fr;
-                gap: 18px;
-                padding: 20px 18px;
-                margin: 18px 0;
+                gap: 20px;
             }
 
-            .journal-post-image {
-                width: 100%;
+            .journal-post-media {
+                position: static;
+            }
+
+            .journal-post-card img {
                 aspect-ratio: 16 / 10;
-            }
-
-            .journal-post-aside {
-                margin-bottom: 17px;
-            }
-
-            body.journal-page main .journal-post h2 {
-                font-size: clamp(34px, 9vw, 46px);
-            }
-
-            .journal-post-body {
-                font-size: 14px;
-                line-height: 1.85;
             }
 
             .journal-post-right {
                 grid-column: 1;
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
+            }
+
+            body.journal-page main .journal-post-list.is-compact .journal-post {
+                grid-template-columns: 1fr !important;
+                gap: 8px;
             }
 
             .journal-footer {
-                padding: 18px 16px;
+                padding: 18px;
                 flex-wrap: wrap;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .journal-opening-photo,
+            .journal-contact-card,
             .journal-index-link,
-            body.journal-page main .journal-post,
-            .journal-post-image img {
+            .journal-contact-card img {
                 transition: none;
                 transform: none;
             }
@@ -673,6 +963,10 @@
 </head>
 
 <body class="journal-page">
+
+<div class="journal-progress-track" aria-hidden="true">
+    <div class="journal-progress-fill" id="journalProgress"></div>
+</div>
 
 <main>
 
@@ -702,7 +996,7 @@
                 </p>
             </div>
 
-            <figure class="journal-opening-photo">
+            <figure class="journal-contact-card journal-opening-photo">
                 <img
                     src="images/DANCE DIVISION_KAATSBAAN SCOUTING_V.00_04_10_07.Still003.jpg"
                     alt="Backstage dressing room with illuminated vanity bulbs and mirrors during Kaatsbaan scouting"
@@ -755,9 +1049,19 @@
 
                 <div class="journal-filters" id="journalFilters" role="group" aria-label="Filter entries by category"></div>
 
-                <button class="journal-sort-btn" id="journalSortBtn" type="button" aria-pressed="false">
-                    ORDER: NEWEST FIRST ↕
-                </button>
+                <div class="journal-controls-right">
+                    <button class="journal-font-btn" id="journalFontBtn" type="button" aria-pressed="false">
+                        TYPE: SANS
+                    </button>
+
+                    <button class="journal-view-btn" id="journalViewBtn" type="button" aria-pressed="false">
+                        VIEW: EDITORIAL
+                    </button>
+
+                    <button class="journal-sort-btn" id="journalSortBtn" type="button" aria-pressed="false">
+                        ORDER: NEWEST FIRST ↕
+                    </button>
+                </div>
 
             </div>
 
@@ -781,16 +1085,85 @@
 (() => {
     "use strict";
 
+    const FALLBACK_POSTS = [
+        {
+            id: "entry-mi5-mystery-romance-2026",
+            slug: "holding-the-mystery",
+            title: "Holding the Mystery",
+            date: "2026-12-01",
+            category: "Field Notes",
+            excerpt: "Is it possible to be seen? Is it possible to hide? Is it possible to touch anything outside of ourselves?",
+            pullQuote: "If I had friends good enough to do this, I wouldn’t need to make anything at all.",
+            image: "",
+            imageAlt: "DANCE DIVISION — Journal",
+            body: "The tricky part of mystery is that one has to suppose a great deal about the story’s audience. Most importantly, perhaps, their willingness to overcome the mystery, or say, allow the mystery paired with their interest in it, call this their ability to hold the mystery with a certain tenderness? The most satisfying approach I have found is to make the thing for myself, for a version of myself, for the audience version of myself. This too is as tricky as anything because I, and my versions, are always shifting, I hope, meaning my interest and ability to hold any mystery with any tenderness, or say care, is vertiginous. I think of what Emerson calls moods. So, I suppose, it's just a matter of throwing things at the wall and letting things stick where they might.\n\nI heard an artist speaking about making things for their artist friends. It seems to me that if I had friends good enough to do this, that I wouldn’t need to make anything at all.\n\nWhy am I even talking about this? Why am I not talking about pas de deuxs, cat fights, frenemies, and all of the iconic plot devices and twists of college/high school comedies: the characters and the dramas? Because I have never cared about such things, I have never cared about people in this way, but in this project I have found them useful in this opportunity to try to go other places, or really to the one place that I am always interested in: the place between two people. Is it possible to be seen? Is it possible to hide? Is it possible to touch anything outside of ourselves? Essentially the plot of every story ever told to some degree. But only on occasion are they taken seriously. Yes, romance.",
+            status: "published",
+            updatedAt: "2026-12-01T12:44:00.000Z",
+            order: 0
+        },
+        {
+            id: "entry-mi4-introductions-2026",
+            slug: "introductions",
+            title: "Introductions",
+            date: "2026-11-30",
+            category: "Field Notes",
+            excerpt: "Getting to know each other, art is like dating. Lies are also a kind of truth.",
+            pullQuote: "I doubt that I can exist to you in any meaningful way, which is to say it is my greatest hope that we might somehow find each other, find a way to touch.",
+            image: "images/inspiration-354.jpg",
+            imageAlt: "DANCE DIVISION — Journal",
+            body: "I realize that introductions are in order or past due even. But in my defense, they always are. Getting to know each other, art is like dating. Lies are also a kind of truth, so things are as easy as they are difficult. <em>As she, many years later, looked back at those minutes, that seemed like hours, in the woods during which she lost herself completely, she remembered most clearly the way in which words slid uncontrollably past each other as if they’d been oiled. This unusual lubrication extended also to the things all around, the ground on which she attempted to traverse to get home and all the way to the stars above.</em>  Something you should know about me is that I doubt that I can exist to you in any meaningful way, which is to say it is my greatest hope that we might somehow find each other, find a way to touch. This is philosophy of course. And psychology no doubt. But also the stuff of romantic comedies and horror movies. But back to me, let me put some irrelevant facts on the table. I was born in central Minnesota, a place I’ve often described as the middle of nowhere but in reality it is a place as valid as any other. I think I was brought home from the hospital to an apartment in a small town of which I have no memory. Supposedly, it was the middle of the 1980’s. Soon thereafter I was moved, along with my sister, to the chicken farm on which lived, or attempted, in various ways and to varying degrees, to live. At first many chickens, and later a huge amount of chickens, and then many fewer chickens. I don’t want to talk about living there or how I left right now.",
+            status: "published",
+            updatedAt: "2026-11-30T18:00:00.000Z",
+            order: 0
+        },
+        {
+            id: "entry-mi3k7n2p-dd2026",
+            slug: "living-through-making",
+            title: "Living Through Making",
+            date: "2026-11-29",
+            category: "Field Notes",
+            excerpt: "",
+            pullQuote: "This is not merely about making a thing; this is about living through making, and living well in collaboration with other people.",
+            image: "images/inspiration-351.jpg",
+            imageAlt: "DANCE DIVISION — Artboard 4",
+            body: "It is incredible that anything ever gets made, or, say, miraculous. I watch movies and think: impossible. How did they get all of those people together, organize filming at that location, capture such an intimate movement, or reveal themselves so nakedly?\n\nTo imagine the circumstances of bringing such moments into being on screen in reverse is a fool’s errand. Most of what happens is a version of a mistake, its opposite, what I want to call a miracle. But we do everything we can to prepare in spite of this because that’s all that we can do.\n\nThat and stack ourselves full of dreams and possibilities so that, in the moment of creation, we stand some chance of pulling together some file from the archive to meet the once-in-a-lifetime moment that every moment is.\n\nPerhaps this is the most magical part of the magic of photography, perhaps its most obvious, if not apparent, aspect: its ability to capture a representation of a moment and carry it into the future. This makes retracing foolish because it is always, in hindsight, with a feeling of inevitability that the past is viewed, a feeling the future never has.\n\nOf course, there is a way of filmmaking that seeks to reduce the risks, or, say, possibilities, of filmmaking as much as possible (thinking of studio sets on which, seemingly, everything can be controlled). But even in the most extreme of circumstances, life usually finds a way in.\n\nSo what to do with the overwhelming fear that should accompany any endeavor so out of one’s control? Trade it for creative excitement.\n\nAnd this is where I find myself. Sitting in the pleasure of the unknown and the thrill of possibility. This is out of character and only made possible by many years of concerted effort and psychoanalysis.\n\nIn the past, I would be doing everything possible to mitigate the lack of control, and perhaps that method would actually serve the product of the project. But this is not merely about making a thing; this is about living through making, and living well in collaboration with other people.",
+            status: "published",
+            updatedAt: "2026-11-30T18:00:00.000Z",
+            order: 0
+        },
+        {
+            id: "entry-mvgnjslz-a9uuw",
+            slug: "hanging-out",
+            title: "Hanging Out",
+            date: "2026-10-20",
+            category: "Art School",
+            excerpt: "The importance of casual communal experience.",
+            pullQuote: "There is never a goal in true Hanging Out, except a kind of opting out from goals.",
+            image: "images/prdesign-5.jpg",
+            imageAlt: "",
+            body: "I have always longed to be carefree and I am in love with and hate everyone who is. If you too aren’t one of the carefree, you probably recognize this feeling. If you are of the carefree variety, this may come as a surprise, perhaps a delightful surprise.\n\nI grew up afraid of the world and my way of coping was to be extremely careful. More than anything, I was always careful about how much to reveal about myself while always feeling that I was revealing too much, that (too) much was out of my control.\n\nI think this caring developed into a mode of creativity which is centered in caring about things generally but also aesthetically. Caring what this here next to that there might become, caring why I do this or that and not this other thing and what it might start to mean to me and others. The artist cares, even if for the most mundane of things (like the way a paint moves across a surface), and even if at times their care turns into a fire that burns down entire villages.\n\nSo how did I end up on the topic of caring when I came here to talk about Hanging Out? My interest in Hanging Out is that it seems to be a place specifically for carefree activity. And importantly, not carefree as one might be when alone which is a horse of a different color, but carefree togetherness in which the self is confronted, reflected, and refracted by the presence of others and through this there can be a free play (play!) of selves.\n\nThere is never a goal in true Hanging Out, except a kind of opting out from goals. In college this is a time of not-doing, taken as a place of procrastinating from the work that has been assigned. And yet I am convinced that Hanging Out is perhaps the most important aspect of a liberal arts education, which is to say, of learning how to be the best form of oneself (in the Aristotelian or Emersonian sense) in a society.\n\nMore on this another time...",
+            status: "published",
+            updatedAt: "2026-10-23T12:25:59.198Z",
+            order: 1
+        }
+    ];
+
     const root = document.getElementById("journalPosts");
     const filtersEl = document.getElementById("journalFilters");
     const sortBtn = document.getElementById("journalSortBtn");
+    const viewBtn = document.getElementById("journalViewBtn");
+    const fontBtn = document.getElementById("journalFontBtn");
     const heroCountEl = document.getElementById("heroEntryCount");
     const heroLatestEl = document.getElementById("heroLatestDate");
     const heroIndexEl = document.getElementById("heroIndexLinks");
+    const updatedEl = document.getElementById("journalUpdated");
+    const progressEl = document.getElementById("journalProgress");
 
     let publishedPosts = [];
     let activeCategory = "ALL";
     let newestFirst = true;
+    let compactView = false;
+    let serifBody = false;
 
     const esc = (value) =>
         String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -803,11 +1176,7 @@
 
     const dateLabel = (value) => {
         if (!value) return "UNDATED";
-
-        const date = new Date(
-            String(value).slice(0, 10) + "T12:00:00"
-        );
-
+        const date = new Date(String(value).slice(0, 10) + "T12:00:00");
         return Number.isNaN(date.getTime())
             ? esc(value)
             : date.toLocaleDateString("en-US", {
@@ -819,30 +1188,72 @@
 
     const readingMinutes = (text) => {
         const words = String(text ?? "")
+            .replace(/<[^>]+>/g, " ")
             .trim()
             .split(/\s+/)
             .filter(Boolean).length;
-
         return Math.max(1, Math.round(words / 210));
     };
 
-const paragraphText = (value) =>
-    String(value ?? "")
-        .split(/\n\s*\n/)
-        .filter((paragraph) => paragraph.trim())
-        .map((paragraph) =>
-            "<p>" + paragraph.replace(/\n/g, "<br>") + "</p>"
-        )
-        .join("");
+    function formatEditorialBody(post) {
+        const raw = String(post.body ?? post.content ?? "").trim();
+        if (!raw) return "";
+
+        const paragraphs = raw
+            .split(/\n\s*\n/)
+            .map((p) => p.trim())
+            .filter(Boolean);
+
+        const endMark = `<span class="journal-end-mark" aria-hidden="true">■</span>`;
+
+        let pullQuote = post.pullQuote || "";
+        if (!pullQuote) {
+            const emMatch = raw.match(/<em>(.*?)<\/em>/i);
+            if (emMatch && emMatch[1].length > 40 && emMatch[1].length < 240) {
+                pullQuote = emMatch[1].replace(/<[^>]+>/g, "");
+            }
+        }
+
+        if (paragraphs.length === 1) {
+            const htmlPara = paragraphs[0].replace(/\n/g, "<br>");
+            const pqHtml = pullQuote
+                ? `<blockquote class="journal-pullquote">${esc(pullQuote)}</blockquote>`
+                : "";
+            return `
+                <p class="journal-post-lead-para">${htmlPara}${pqHtml ? "" : endMark}</p>
+                ${pqHtml ? `<div class="journal-post-single-flow">${pqHtml}</div>` : ""}
+            `;
+        }
+
+        const leadHtml = `<p class="journal-post-lead-para">${paragraphs[0].replace(/\n/g, "<br>")}</p>`;
+        const rest = paragraphs.slice(1);
+        const quoteInsertIndex = Math.max(1, Math.floor(rest.length / 2));
+
+        const restHtml = rest.map((p, idx) => {
+            const paraNum = `¶ ${String(idx + 2).padStart(2, "0")}`;
+            const isLast = idx === rest.length - 1;
+            const pTag = `<p class="journal-para" data-num="${paraNum}">${p.replace(/\n/g, "<br>")}${isLast ? endMark : ""}</p>`;
+
+            if (pullQuote && idx === quoteInsertIndex) {
+                return `<blockquote class="journal-pullquote">${esc(pullQuote)}</blockquote>${pTag}`;
+            }
+            return pTag;
+        }).join("");
+
+        return `
+            ${leadHtml}
+            <div class="journal-post-columns">
+                ${restHtml}
+            </div>
+        `;
+    }
 
     function renderPosts() {
-
         const sorted = [...publishedPosts].sort((a, b) => {
             const cmp =
                 (b.date || "").localeCompare(a.date || "") ||
                 (Number(a.order ?? 999999) - Number(b.order ?? 999999)) ||
                 (b.updatedAt || "").localeCompare(a.updatedAt || "");
-
             return newestFirst ? cmp : -cmp;
         });
 
@@ -852,6 +1263,8 @@ const paragraphText = (value) =>
                 (p.category || "FIELD NOTES").toUpperCase() === activeCategory
             );
 
+        root.classList.toggle("is-compact", compactView);
+
         if (!visible.length) {
             root.innerHTML =
                 '<div class="journal-empty">No journal entries match this selection.</div>';
@@ -859,48 +1272,110 @@ const paragraphText = (value) =>
         }
 
         root.innerHTML = visible.map((post, index) => {
-
             const slug = esc(post.slug || ("entry-" + (index + 1)));
             const title = esc(post.title || "Untitled entry");
             const rawBody = post.body ?? post.content ?? "";
             const mins = readingMinutes(rawBody);
+            const num = String(index + 1).padStart(2, "0");
+            const category = esc(post.category || "FIELD NOTES");
+            const isLead = index === 0 && newestFirst && activeCategory === "ALL" && !compactView;
+            const cardCaption = esc(post.imageAlt || post.title || `PLATE ${num} / ARCHIVE STILL`);
 
             const excerpt = post.excerpt
-                ? '<p class="journal-post-excerpt">' + esc(post.excerpt) + "</p>"
+                ? `<p class="journal-post-excerpt">${esc(post.excerpt)}</p>`
                 : "";
 
-            const body = paragraphText(rawBody);
+            const body = formatEditorialBody(post);
 
-            const image = post.image
+            if (isLead) {
+                const leadVisual = post.image
+                    ? `
+                        <figure class="journal-contact-card journal-lead-card">
+                            <img
+                                src="${esc(post.image)}"
+                                alt="${esc(post.imageAlt || post.title || "Journal photograph")}"
+                                loading="eager"
+                            >
+                            <figcaption>
+                                PLATE ${num} / ${cardCaption}
+                            </figcaption>
+                        </figure>
+                    `
+                    : `
+                        <div class="journal-lead-dossier-box">
+                            <div class="dossier-label">DISPATCH NOTE // ${num}</div>
+                            <p>“${esc(post.excerpt || "Yes, romance.")}”</p>
+                        </div>
+                    `;
+
+                return `
+                    <article class="journal-post is-lead" id="${slug}">
+                        <div class="journal-post-content">
+                            <div class="journal-lead-badge">
+                                <span>●</span> LATEST DISPATCH / ENTRY ${num}
+                            </div>
+
+                            <div class="journal-post-header-meta">
+                                <div class="journal-post-date">${dateLabel(post.date)}</div>
+                                <div class="journal-post-meta-sub">· ${mins} MIN READ</div>
+                            </div>
+
+                            <h2>${title}</h2>
+
+                            ${post.image && post.excerpt ? excerpt : ""}
+
+                            <div class="journal-post-body">
+                                ${body}
+                            </div>
+                        </div>
+
+                        <aside class="journal-lead-rail">
+                            ${leadVisual}
+
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:16px; border-top:1px solid var(--line);">
+                                <div class="journal-post-category">${category}</div>
+                                <button class="journal-copy-link" type="button" data-slug="${slug}">
+                                    COPY LINK ↗
+                                </button>
+                            </div>
+                        </aside>
+                    </article>
+                `;
+            }
+
+            const media = post.image
                 ? `
-                    <figure class="journal-post-image">
-                        <img
-                            src="${esc(post.image)}"
-                            alt="${esc(post.imageAlt || post.title || "Journal photograph")}"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                    </figure>
+                    <div class="journal-post-media">
+                        <figure class="journal-contact-card journal-post-card">
+                            <img
+                                src="${esc(post.image)}"
+                                alt="${esc(post.imageAlt || post.title || "Journal photograph")}"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <figcaption>
+                                PLATE ${num} / ${cardCaption}
+                            </figcaption>
+                        </figure>
+                    </div>
                 `
                 : `
-                    <figure class="journal-post-image is-placeholder" aria-hidden="true"></figure>
+                    <div class="journal-post-media">
+                        <div class="journal-lead-dossier-box">
+                            <div class="dossier-label">TEXT DISPATCH // ${num}</div>
+                            <p>${esc(post.excerpt || "Notes from the middle of the process.")}</p>
+                        </div>
+                    </div>
                 `;
 
             return `
                 <article class="journal-post" id="${slug}">
-
-                    ${image}
+                    ${media}
 
                     <div class="journal-post-content">
-
-                        <div class="journal-post-aside">
-                            <div class="journal-post-date">
-                                ${dateLabel(post.date)}
-                            </div>
-
-                            <div class="journal-post-meta-sub">
-                                ENTRY ${String(index + 1).padStart(2, "0")} · ${mins} MIN READ
-                            </div>
+                        <div class="journal-post-header-meta">
+                            <div class="journal-post-date">${dateLabel(post.date)}</div>
+                            <div class="journal-post-meta-sub">· ENTRY ${num} · ${mins} MIN READ</div>
                         </div>
 
                         <h2>${title}</h2>
@@ -910,57 +1385,36 @@ const paragraphText = (value) =>
                         <div class="journal-post-body">
                             ${body}
                         </div>
-
                     </div>
 
                     <div class="journal-post-right">
-
-                        <div class="journal-post-category">
-                            ${esc(post.category || "FIELD NOTES")}
-                        </div>
-
-                        <button
-                            class="journal-copy-link"
-                            type="button"
-                            data-slug="${slug}"
-                        >
+                        <div class="journal-post-number">${num}</div>
+                        <div class="journal-post-category">${category}</div>
+                        <button class="journal-copy-link" type="button" data-slug="${slug}">
                             COPY LINK ↗
                         </button>
-
                     </div>
-
                 </article>
             `;
-
         }).join("");
 
         root.querySelectorAll(".journal-copy-link").forEach((btn) => {
-
             btn.addEventListener("click", async () => {
-
-                const url =
-                    `${window.location.href.split("#")[0]}#${btn.dataset.slug}`;
-
+                const url = `${window.location.href.split("#")[0]}#${btn.dataset.slug}`;
                 try {
                     await navigator.clipboard.writeText(url);
                     btn.textContent = "COPIED ✓";
-
                     setTimeout(() => {
                         btn.textContent = "COPY LINK ↗";
                     }, 1800);
-
                 } catch {
                     window.location.hash = btn.dataset.slug;
                 }
-
             });
-
         });
-
     }
 
     function buildControls() {
-
         const categories = [
             "ALL",
             ...new Set(
@@ -971,7 +1425,6 @@ const paragraphText = (value) =>
         ];
 
         if (filtersEl) {
-
             filtersEl.innerHTML = categories.map((cat) => `
                 <button
                     class="journal-filter-btn${cat === activeCategory ? " is-active" : ""}"
@@ -982,28 +1435,20 @@ const paragraphText = (value) =>
             `).join("");
 
             filtersEl.querySelectorAll(".journal-filter-btn").forEach((btn) => {
-
                 btn.addEventListener("click", () => {
-
                     activeCategory = btn.dataset.category || "ALL";
-
                     filtersEl.querySelectorAll(".journal-filter-btn").forEach((b) => {
                         const active = b === btn;
                         b.classList.toggle("is-active", active);
                         b.setAttribute("aria-pressed", String(active));
                     });
-
                     renderPosts();
-
                 });
-
             });
-
         }
 
         if (heroCountEl) {
-            heroCountEl.textContent =
-                `${String(publishedPosts.length).padStart(2, "0")} PUBLISHED`;
+            heroCountEl.textContent = `${String(publishedPosts.length).padStart(2, "0")} PUBLISHED`;
         }
 
         const newest = [...publishedPosts].sort((a, b) =>
@@ -1014,118 +1459,87 @@ const paragraphText = (value) =>
             heroLatestEl.textContent = dateLabel(newest.date);
         }
 
-        if (heroIndexEl) {
+        if (updatedEl && newest) {
+            updatedEl.textContent = `UPDATED ${dateLabel(newest.date)}`;
+        }
 
+        if (heroIndexEl) {
             const ordered = [...publishedPosts].sort((a, b) =>
                 (b.date || "").localeCompare(a.date || "") ||
                 (Number(a.order ?? 999999) - Number(b.order ?? 999999))
             );
 
             heroIndexEl.innerHTML = ordered.map((post, idx) => {
-
                 const slug = esc(post.slug || ("entry-" + (idx + 1)));
                 const title = esc(post.title || "Untitled entry");
-
                 return `
                     <a class="journal-index-link" href="#${slug}">
                         <span>${String(idx + 1).padStart(2, "0")} · ${title}</span>
                         <b>↘</b>
                     </a>
                 `;
-
             }).join("");
-
         }
-
     }
 
     sortBtn?.addEventListener("click", () => {
-
         newestFirst = !newestFirst;
-
         sortBtn.textContent = newestFirst
             ? "ORDER: NEWEST FIRST ↕"
             : "ORDER: OLDEST FIRST ↕";
-
         sortBtn.setAttribute("aria-pressed", String(!newestFirst));
-
         renderPosts();
-
     });
 
+    viewBtn?.addEventListener("click", () => {
+        compactView = !compactView;
+        viewBtn.textContent = compactView ? "VIEW: INDEX" : "VIEW: EDITORIAL";
+        viewBtn.classList.toggle("is-active", compactView);
+        viewBtn.setAttribute("aria-pressed", String(compactView));
+        renderPosts();
+    });
+
+    fontBtn?.addEventListener("click", () => {
+        serifBody = !serifBody;
+        document.body.classList.toggle("is-serif-body", serifBody);
+        fontBtn.textContent = serifBody ? "TYPE: SERIF" : "TYPE: SANS";
+        fontBtn.classList.toggle("is-active", serifBody);
+        fontBtn.setAttribute("aria-pressed", String(serifBody));
+    });
+
+    window.addEventListener("scroll", () => {
+        if (!progressEl) return;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+
     async function loadJournal() {
-
         try {
-
             const response = await fetch(
                 new URL("journal.json", window.location.href),
                 { cache: "no-store" }
             );
-
             if (!response.ok) {
-                throw new Error(
-                    "journal.json returned HTTP " + response.status
-                );
+                throw new Error("journal.json returned HTTP " + response.status);
             }
-
             const data = await response.json();
-
-            const all = Array.isArray(data)
-                ? data
-                : Array.isArray(data.posts)
-                    ? data.posts
-                    : null;
-
-            if (!all) {
-                throw new Error(
-                    "journal.json must contain a posts array, or be an array of entries."
-                );
-            }
-
-            publishedPosts = all.filter((post) => {
-                if (!post) return false;
-                if (post.status === "draft" || post.status === "unpublished") return false;
-                if (post.published === false) return false;
-                return true;
-            });
-
-            const updated = document.getElementById("journalUpdated");
-
-            updated.textContent = data.updatedAt
-                ? "UPDATED " + String(data.updatedAt).slice(0, 10)
-                : "END";
-
-            if (!publishedPosts.length) {
-                root.innerHTML =
-                    '<div class="journal-empty">No journal entries have been published yet.</div>';
-                return;
-            }
-
-            buildControls();
-            renderPosts();
-
-        } catch (error) {
-
-            console.error("DANCE DIVISION journal:", error);
-
-            const local = window.location.protocol === "file:";
-
-            root.innerHTML = `
-                <div class="journal-empty">
-                    ${
-                        local
-                            ? "The journal cannot fetch journal.json when this page is opened directly from your computer. Preview it through GitHub Pages or a local web server."
-                            : "The journal could not load journal.json. Confirm that journal.json is in the same folder as journal.html, is valid JSON, and has a posts array. Check the browser console for details."
-                    }
-                </div>
-            `;
-
+            const posts = Array.isArray(data) ? data : (data.posts || []);
+            publishedPosts = posts.filter((p) => !p.status || p.status === "published");
+        } catch {
+            publishedPosts = FALLBACK_POSTS;
         }
 
+        buildControls();
+        renderPosts();
+
+        if (window.location.hash) {
+            const target = document.querySelector(window.location.hash);
+            target?.scrollIntoView({ behavior: "smooth" });
+        }
     }
 
     loadJournal();
-
 })();
 </script>
 
