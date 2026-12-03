@@ -33,7 +33,7 @@
   <style>
     /* =========================================================
        DANCE DIVISION — MUSIC
-       EXPANSIVE / EDITORIAL / PLAYFUL
+       EDITORIAL IMAGE SYSTEM / EXPANSIVE / PLAYFUL
     ========================================================= */
 
     :root {
@@ -68,7 +68,8 @@
     .music-note,
     .music-track-meta,
     .music-index,
-    .lyrics-label {
+    .lyrics-label,
+    .music-photo-caption {
       font-family: "DM Mono", monospace;
       font-size: 10px;
       font-weight: 400;
@@ -85,16 +86,16 @@
 
     .music-intro {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(240px, .7fr);
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
       align-items: end;
-      gap: 40px;
+      gap: clamp(30px, 5vw, 75px);
       margin-bottom: clamp(58px, 8vw, 112px);
     }
 
     .music-heading {
       margin: 22px 0 0;
       font-family: "Playfair Display", serif;
-      font-size: clamp(68px, 11vw, 172px);
+      font-size: clamp(68px, 10vw, 160px);
       font-weight: 400;
       line-height: .83;
       letter-spacing: -.075em;
@@ -105,14 +106,70 @@
       font-weight: 400;
     }
 
+    .music-intro-side {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      align-items: flex-end;
+    }
+
     .music-lede {
       max-width: 390px;
-      margin: 0 0 7px auto;
+      margin: 0 0 0 auto;
       color: var(--music-muted);
       font-family: Manrope, sans-serif;
       font-size: clamp(14px, 1.2vw, 17px);
       font-weight: 400;
       line-height: 1.85;
+    }
+
+    /* PHOTOGRAPHIC SYSTEM */
+
+    .music-photo {
+      position: relative;
+      max-width: 500px;
+      margin: 0;
+      padding: 8px;
+      border: 1px solid var(--music-line);
+      background: var(--music-panel);
+    }
+
+    .music-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: var(--music-panel-raised);
+    }
+
+    .music-photo figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 15px;
+      padding: 12px 4px 3px;
+      color: var(--music-muted);
+    }
+
+    .music-photo-caption {
+      font-size: 9px;
+    }
+
+    .music-photo-number {
+      flex: 0 0 auto;
+      color: var(--music-accent);
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .1em;
+    }
+
+    .music-hero-photo {
+      width: min(100%, 430px);
+      transform: rotate(1.2deg);
+    }
+
+    .music-hero-photo img {
+      aspect-ratio: 5 / 4;
     }
 
     /* PLAYER */
@@ -302,6 +359,46 @@
       color: var(--music-muted);
     }
 
+    /* IMAGE INTERLUDE */
+
+    .music-image-interlude {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(180px, .55fr);
+      align-items: center;
+      gap: clamp(25px, 5vw, 80px);
+      margin: clamp(85px, 12vw, 165px) 0;
+    }
+
+    .music-image-interlude .music-photo {
+      transform: rotate(-.8deg);
+    }
+
+    .music-image-interlude .music-photo img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .music-interlude-copy {
+      max-width: 270px;
+    }
+
+    .music-interlude-copy .music-kicker {
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .music-interlude-copy p {
+      margin: 0;
+      color: var(--music-ink);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(25px, 3vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+
+    .music-interlude-copy em {
+      color: var(--music-accent);
+    }
+
     /* LYRICS */
 
     .lyrics-section {
@@ -400,6 +497,58 @@
       margin-bottom: 12px;
     }
 
+    /* PHOTO BREAKS BETWEEN SONGS */
+
+    .music-photo-break {
+      display: grid;
+      grid-template-columns: minmax(180px, .65fr) minmax(0, 1.35fr);
+      align-items: center;
+      gap: clamp(25px, 6vw, 100px);
+      margin: clamp(75px, 10vw, 140px) 0;
+    }
+
+    .music-photo-break .music-photo {
+      width: min(100%, 420px);
+      justify-self: center;
+      transform: rotate(1deg);
+    }
+
+    .music-photo-break .music-photo img {
+      aspect-ratio: 4 / 5;
+    }
+
+    .music-photo-break--reverse {
+      grid-template-columns: minmax(0, 1.3fr) minmax(180px, .7fr);
+    }
+
+    .music-photo-break--reverse .music-photo {
+      grid-column: 2;
+      grid-row: 1;
+      transform: rotate(-1deg);
+    }
+
+    .music-photo-break--reverse .music-photo-copy {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .music-photo-copy {
+      max-width: 430px;
+    }
+
+    .music-photo-copy .music-kicker {
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .music-photo-copy p {
+      margin: 0;
+      color: var(--music-muted);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(14px, 1.2vw, 17px);
+      line-height: 1.9;
+    }
+
     /* SONG-SPECIFIC CHARACTER */
 
     .dance-division-lyrics .lyrics-sheet {
@@ -464,12 +613,23 @@
     @media (max-width: 900px) {
       .music-intro {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 35px;
+      }
+
+      .music-intro-side {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr);
+        align-items: center;
+        gap: 25px;
       }
 
       .music-lede {
         max-width: 520px;
         margin: 0;
+      }
+
+      .music-hero-photo {
+        width: 100%;
       }
 
       .music-console {
@@ -500,9 +660,19 @@
         font-size: clamp(64px, 17vw, 100px);
       }
 
+      .music-intro-side {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
       .music-lede {
         max-width: 340px;
         font-size: 14px;
+      }
+
+      .music-hero-photo {
+        width: 88%;
+        margin-left: auto;
       }
 
       .music-console {
@@ -555,6 +725,43 @@
       .music-foot {
         flex-direction: column;
         gap: 8px;
+      }
+
+      .music-image-interlude,
+      .music-photo-break,
+      .music-photo-break--reverse {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin: 75px 0;
+      }
+
+      .music-image-interlude .music-photo {
+        width: 100%;
+      }
+
+      .music-image-interlude .music-photo img {
+        aspect-ratio: 5 / 4;
+      }
+
+      .music-interlude-copy {
+        max-width: 300px;
+      }
+
+      .music-photo-break .music-photo,
+      .music-photo-break--reverse .music-photo {
+        grid-column: 1;
+        grid-row: auto;
+        width: 78%;
+        justify-self: end;
+      }
+
+      .music-photo-break--reverse .music-photo-copy {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .music-photo-copy {
+        max-width: 340px;
       }
 
       .lyrics-section {
@@ -628,10 +835,24 @@
           </h1>
         </div>
 
-        <p class="music-lede">
-          Music and language shape the physical architecture of the project.
-          These early pieces sketch the sonic world as it takes form.
-        </p>
+        <div class="music-intro-side">
+          <p class="music-lede">
+            Music and language shape the physical architecture of the project.
+            These early pieces sketch the sonic world as it takes form.
+          </p>
+
+          <figure class="music-photo music-hero-photo">
+            <img
+              src="images/dancedivisionsocial_h.jpg"
+              alt="A framed visual from the Dance Division project"
+              loading="eager"
+            >
+            <figcaption>
+              <span class="music-photo-caption">Dance Division / Visual study</span>
+              <span class="music-photo-number">01—09</span>
+            </figcaption>
+          </figure>
+        </div>
       </header>
 
       <section class="music-console" aria-label="Music player">
@@ -768,6 +989,31 @@
           </div>
         </div>
 
+      </section>
+
+      <!-- IMAGE INTERLUDE -->
+
+      <section class="music-image-interlude" aria-label="Dance Division visual study">
+        <figure class="music-photo">
+          <img
+            src="images/dancedivisionsocial_h1.jpg"
+            alt="Dance Division music and visual campaign artwork"
+            loading="lazy"
+          >
+          <figcaption>
+            <span class="music-photo-caption">Sound / image / movement</span>
+            <span class="music-photo-number">02—09</span>
+          </figcaption>
+        </figure>
+
+        <div class="music-interlude-copy">
+          <span class="music-kicker">A work in progress</span>
+          <p>
+            A little rhythm.
+            A little <em>theater.</em>
+            A world taking shape.
+          </p>
+        </div>
       </section>
 
       <!-- DANCE DIVISION CHEER -->
@@ -929,6 +1175,30 @@
         </div>
       </section>
 
+      <!-- PHOTO BREAK -->
+
+      <section class="music-photo-break" aria-label="Dance Division production photograph">
+        <div class="music-photo-copy">
+          <span class="music-kicker">Movement study / 01</span>
+          <p>
+            The music lives somewhere between the rehearsal room,
+            the stage, and the strange little worlds in between.
+          </p>
+        </div>
+
+        <figure class="music-photo">
+          <img
+            src="images/artboard31.jpg"
+            alt="Dance Division dancer in a movement study"
+            loading="lazy"
+          >
+          <figcaption>
+            <span class="music-photo-caption">Movement / Rehearsal</span>
+            <span class="music-photo-number">03—09</span>
+          </figcaption>
+        </figure>
+      </section>
+
       <!-- HOT HOT HOT -->
 
       <section class="lyrics-section hot-lyrics"
@@ -991,6 +1261,30 @@
             <p> HOT! HOT! HOT! <b>[G]</b></p>
           </div>
         </div>
+      </section>
+
+      <!-- PHOTO BREAK -->
+
+      <section class="music-photo-break music-photo-break--reverse" aria-label="Dance Division costume and design photograph">
+        <div class="music-photo-copy">
+          <span class="music-kicker">Costume / Character / Color</span>
+          <p>
+            Songs become gestures. Gestures become characters.
+            The visual world keeps changing around them.
+          </p>
+        </div>
+
+        <figure class="music-photo">
+          <img
+            src="images/costumes-12.jpg"
+            alt="Dance Division costume design and styling"
+            loading="lazy"
+          >
+          <figcaption>
+            <span class="music-photo-caption">Dance Division</span>
+            <span class="music-photo-number">04—09</span>
+          </figcaption>
+        </figure>
       </section>
 
       <!-- STAR STAR STAR -->
@@ -1087,6 +1381,20 @@
           </div>
         </div>
       </section>
+
+      <!-- CLOSING IMAGE -->
+<br>
+      <figure class="music-photo music-closing-photo">
+        <img
+          src="images/dancedivisionsocial_h3.jpg"
+          alt="Dance Division location and production study at Kaatsbaan"
+          loading="lazy"
+        >
+        <figcaption>
+          <span class="music-photo-caption">Dance Division / Kaatsbaan scouting</span>
+          <span class="music-photo-number">END—01</span>
+        </figcaption>
+      </figure>
 
       <div class="music-note music-foot">
         <span>Listening note / movement, voice and rhythm in progress</span>
