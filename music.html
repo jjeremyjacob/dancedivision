@@ -20,220 +20,350 @@
   <meta name="twitter:description" content="Original score, demos and sound studies.">
   <meta name="twitter:image" content="https://jjeremyjacob.github.io/dancedivision/images/artboard26.jpg">
 
+  <meta name="theme-color" content="#10100f">
+
   <title>Music — Dance Division</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Manrope:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
   <style>
-    .music-page {
-      min-height: calc(100vh - 80px);
-      padding: clamp(60px, 10vw, 145px) clamp(22px, 9vw, 140px);
-      background:
-        radial-gradient(ellipse at 78% 20%, rgba(255,143,172,.16), transparent 42%),
-        #211614;
-      color: #f0eadc;
-      position: relative;
-      overflow: hidden;
+    /* =========================================================
+       DANCE DIVISION — MUSIC
+       EXPANSIVE / EDITORIAL / PLAYFUL
+    ========================================================= */
+
+    :root {
+      --music-bg: #10100f;
+      --music-panel: #191918;
+      --music-panel-raised: #222220;
+      --music-ink: #eeeae2;
+      --music-muted: #96938a;
+      --music-line: rgba(238,234,226,.19);
+      --music-accent: #ff1744;
+      --music-gutter: clamp(22px, 4vw, 64px);
     }
 
-    .music-page::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: .12;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+    .music-page {
+      position: relative;
+      min-height: 100vh;
+      padding: clamp(78px, 9vw, 132px) var(--music-gutter) 100px;
+      overflow: hidden;
+      background: var(--music-bg);
+      color: var(--music-ink);
     }
 
     .music-content {
       position: relative;
-      max-width: 1080px;
+      z-index: 1;
+      width: 100%;
+      max-width: 1800px;
       margin: 0 auto;
     }
 
     .music-kicker,
     .music-note,
     .music-track-meta,
-    .music-index {
-      font: 10px/1.5 'DM Mono', monospace;
+    .music-index,
+    .lyrics-label {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1.5;
       letter-spacing: .14em;
       text-transform: uppercase;
     }
 
     .music-kicker {
-      color: var(--accent, #ff8fac);
+      color: var(--music-accent);
+    }
+
+    /* INTRO */
+
+    .music-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(240px, .7fr);
+      align-items: end;
+      gap: 40px;
+      margin-bottom: clamp(58px, 8vw, 112px);
     }
 
     .music-heading {
-      margin: 24px 0 18px;
-      font: clamp(58px, 10vw, 132px)/.92 'Playfair Display', serif;
+      margin: 22px 0 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(68px, 11vw, 172px);
       font-weight: 400;
-      letter-spacing: -.055em;
+      line-height: .83;
+      letter-spacing: -.075em;
     }
 
     .music-heading em {
-      color: var(--accent, #ff8fac);
+      color: var(--music-accent);
       font-weight: 400;
     }
 
     .music-lede {
-      max-width: 440px;
-      margin: 0 0 64px;
-      font: 16px/1.8 Manrope, sans-serif;
+      max-width: 390px;
+      margin: 0 0 7px auto;
+      color: var(--music-muted);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(14px, 1.2vw, 17px);
+      font-weight: 400;
+      line-height: 1.85;
     }
 
+    /* PLAYER */
+
     .music-console {
-      background: rgba(12,10,10,.3);
-      color: #f0eadc;
-      padding: clamp(24px, 5vw, 58px);
-      border: 1px solid rgba(240,234,220,.2);
-      box-shadow: 0 30px 80px rgba(0,0,0,.16);
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(300px, .8fr) minmax(0, 1.2fr);
+      gap: clamp(30px, 5vw, 80px);
+      padding: clamp(25px, 4vw, 60px);
+      background: var(--music-panel);
+      border: 1px solid var(--music-line);
+    }
+
+    .music-console::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 90px;
+      height: 3px;
+      background: var(--music-accent);
+    }
+
+    .music-player-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
     }
 
     .music-console-top {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 20px;
-      align-items: center;
-      padding-bottom: 26px;
-      border-bottom: 1px solid #ffffff2b;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--music-line);
     }
 
     .music-now {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
+      min-width: 0;
     }
 
     .music-now-title {
-      font: clamp(20px, 3vw, 32px)/1.2 Manrope, sans-serif;
+      display: block;
+      font-family: Manrope, sans-serif;
+      font-size: clamp(25px, 3.2vw, 48px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -.055em;
+      overflow-wrap: anywhere;
     }
 
     .music-status {
-      color: #c8bfb0;
+      color: var(--music-muted);
+    }
+
+    .music-console-top > .music-note {
+      color: var(--music-muted);
+      text-align: right;
     }
 
     .music-controls {
       display: flex;
       align-items: center;
-      gap: 18px;
-      margin: 28px 0 14px;
+      gap: 22px;
+      margin: 36px 0 18px;
     }
 
     .music-play {
-      width: 58px;
-      height: 58px;
-      border: 1px solid #f0eadc;
+      display: grid;
+      flex: 0 0 62px;
+      width: 62px;
+      height: 62px;
+      place-items: center;
+      padding: 0 0 2px 3px;
+      border: 1px solid var(--music-ink);
       border-radius: 50%;
       background: transparent;
-      color: inherit;
-      font-size: 17px;
+      color: var(--music-ink);
+      font-size: 18px;
       cursor: pointer;
-      transition: background .2s, color .2s;
+      transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        transform .2s ease;
     }
 
     .music-play:hover {
-      background: var(--accent, #ff8fac);
-      border-color: var(--accent, #ff8fac);
-      color: #211614;
+      transform: scale(1.05);
+      border-color: var(--music-accent);
+      background: var(--music-accent);
+      color: #10100f;
     }
 
     .music-progress {
       width: 100%;
-      accent-color: var(--accent, #ff8fac);
+      height: 3px;
+      accent-color: var(--music-accent);
       cursor: pointer;
     }
 
     .music-time-row {
       display: flex;
       justify-content: space-between;
-      color: #c8bfb0;
-      font: 10px 'DM Mono', monospace;
+      color: var(--music-muted);
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .08em;
     }
 
     .music-list {
-      margin-top: 34px;
-      border-top: 1px solid #ffffff2b;
+      min-width: 0;
+      margin: 0;
+      border-top: 1px solid var(--music-line);
+    }
+
+    .music-list-heading {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 0 15px;
+      color: var(--music-muted);
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
     }
 
     .music-track {
-      width: 100%;
       display: grid;
-      grid-template-columns: 44px minmax(0,1fr) auto;
-      gap: 18px;
+      width: 100%;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
       align-items: center;
-      padding: 18px 0;
+      gap: 15px;
+      padding: 13px 0;
       border: 0;
-      border-bottom: 1px solid #ffffff2b;
-      color: inherit;
+      border-bottom: 1px solid var(--music-line);
       background: transparent;
+      color: var(--music-ink);
       text-align: left;
       cursor: pointer;
+      transition: padding .2s ease, color .2s ease;
+    }
+
+    .music-track:hover {
+      padding-left: 7px;
+    }
+
+    .music-index {
+      color: var(--music-muted);
+      transition: color .2s ease;
     }
 
     .music-track-title {
-      font: 14px/1.4 Manrope, sans-serif;
+      min-width: 0;
+      font-family: Manrope, sans-serif;
+      font-size: clamp(12px, 1vw, 14px);
+      font-weight: 500;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
     }
 
     .music-track-meta {
-      color: #b8afa2;
+      color: var(--music-muted);
+      font-size: 9px;
     }
 
     .music-track.active .music-track-title,
     .music-track.active .music-index {
-      color: var(--accent, #ff8fac);
+      color: var(--music-accent);
+    }
+
+    .music-track.active .music-track-meta {
+      color: var(--music-accent);
     }
 
     .music-foot {
-      margin-top: 30px;
-      color: rgba(240,234,220,.65);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 24px;
+      color: var(--music-muted);
     }
 
-    /* LYRIC SHEETS */
+    /* LYRICS */
 
     .lyrics-section {
-      margin-top: 90px;
-      padding-top: 42px;
-      border-top: 1px solid rgba(240,234,220,.25);
-      color: #f0eadc;
+      margin-top: clamp(100px, 12vw, 180px);
+      padding-top: 28px;
+      border-top: 1px solid var(--music-line);
     }
 
     .lyrics-header {
-      margin-bottom: 42px;
+      display: grid;
+      grid-template-columns: minmax(100px, .25fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 30px;
+      margin-bottom: clamp(35px, 5vw, 65px);
+    }
+
+    .lyrics-header .music-kicker {
+      padding-top: 13px;
     }
 
     .lyrics-header h2 {
-      margin: 14px 0 0;
-      font: clamp(42px, 7vw, 82px)/.95 'Playfair Display', serif;
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(52px, 9vw, 130px);
       font-weight: 400;
-      letter-spacing: -.045em;
+      line-height: .9;
+      letter-spacing: -.065em;
     }
 
     .lyrics-header h2 em {
-      color: var(--accent, #ff8fac);
+      color: var(--music-accent);
       font-weight: 400;
     }
 
     .lyrics-sheet {
-      max-width: 680px;
-      padding: clamp(24px, 5vw, 48px);
-      background: rgba(12,10,10,.3);
-      border: 1px solid rgba(240,234,220,.2);
+      width: 100%;
+      padding: clamp(24px, 4vw, 54px);
+      background: var(--music-panel);
+      border: 1px solid var(--music-line);
+      column-count: 2;
+      column-gap: clamp(30px, 5vw, 80px);
+      column-rule: 1px solid var(--music-line);
+      column-fill: balance;
     }
 
     .lyrics-sheet h3 {
-      margin: 0 0 48px;
-      color: var(--accent, #ff8fac);
-      font: 11px 'DM Mono', monospace;
-      letter-spacing: .16em;
+      margin: 0 0 45px;
+      color: var(--music-accent);
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      column-span: all;
     }
 
     .lyrics-verse {
-      margin-bottom: 42px;
+      display: inline-block;
+      width: 100%;
+      margin: 0 0 38px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .lyrics-verse:last-child {
@@ -242,58 +372,238 @@
 
     .lyrics-label {
       display: block;
-      margin-bottom: 17px;
-      color: #b8afa2;
-      font: 10px 'DM Mono', monospace;
-      letter-spacing: .16em;
+      margin-bottom: 16px;
+      color: var(--music-muted);
+      font-size: 9px;
     }
 
     .lyrics-verse p {
       margin: 0;
-      font: 15px/1.9 Manrope, sans-serif;
-      color: #f0eadc;
+      color: var(--music-ink);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(13px, 1vw, 15px);
+      font-weight: 400;
+      line-height: 1.85;
     }
 
     .lyrics-verse p b {
-      color: var(--accent, #ff8fac);
-      font: 11px 'DM Mono', monospace;
+      color: var(--music-accent);
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
       font-weight: 400;
+      white-space: nowrap;
     }
 
-    @media(max-width:600px) {
-      .music-page {
-        padding-top: 76px;
+    .lyrics-verse br {
+      display: block;
+      content: "";
+      margin-bottom: 12px;
+    }
+
+    /* SONG-SPECIFIC CHARACTER */
+
+    .dance-division-lyrics .lyrics-sheet {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(255,23,68,.08), transparent 34%),
+        var(--music-panel);
+    }
+
+    .dance-division-lyrics .lyrics-verse p {
+      font-size: clamp(14px, 1.15vw, 17px);
+      font-weight: 600;
+      letter-spacing: -.025em;
+      line-height: 1.7;
+    }
+
+    .dance-division-lyrics .lyrics-chant {
+      padding: 20px;
+      background: rgba(255,23,68,.07);
+      border-left: 2px solid var(--music-accent);
+    }
+
+    .fun-lyrics .lyrics-sheet {
+      background:
+        radial-gradient(circle at 10% 90%, rgba(255,23,68,.07), transparent 35%),
+        var(--music-panel);
+    }
+
+    .hot-lyrics .lyrics-sheet {
+      background:
+        linear-gradient(135deg, rgba(255,23,68,.06), transparent 50%),
+        var(--music-panel);
+    }
+
+    .star-lyrics .lyrics-sheet {
+      background:
+        radial-gradient(ellipse at 80% 15%, rgba(238,234,226,.055), transparent 42%),
+        var(--music-panel);
+    }
+
+    /* RESPONSIVE */
+
+    @media (min-width: 1000px) {
+      .lyrics-sheet {
+        column-count: 3;
+      }
+
+      .dance-division-lyrics .lyrics-sheet {
+        column-count: 3;
+      }
+    }
+
+    @media (min-width: 1500px) {
+      .lyrics-sheet {
+        column-count: 4;
+      }
+
+      .dance-division-lyrics .lyrics-sheet {
+        column-count: 3;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .music-intro {
+        grid-template-columns: 1fr;
+        gap: 28px;
       }
 
       .music-lede {
-        margin-bottom: 42px;
+        max-width: 520px;
+        margin: 0;
       }
 
-      .music-console-top {
-        align-items: flex-start;
-        flex-direction: column;
+      .music-console {
+        grid-template-columns: 1fr;
+        gap: 45px;
       }
 
-      .music-track {
-        grid-template-columns: 32px minmax(0,1fr);
-        gap: 12px;
-      }
-
-      .music-track-meta {
-        grid-column: 2;
-      }
-
-      .lyrics-section {
-        margin-top: 60px;
-        padding-top: 30px;
+      .music-player-main {
+        min-height: 250px;
       }
 
       .lyrics-sheet {
-        padding: 24px 20px;
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .music-page {
+        padding-top: 76px;
+        padding-bottom: 70px;
+      }
+
+      .music-intro {
+        margin-bottom: 55px;
+      }
+
+      .music-heading {
+        font-size: clamp(64px, 17vw, 100px);
+      }
+
+      .music-lede {
+        max-width: 340px;
+        font-size: 14px;
+      }
+
+      .music-console {
+        padding: 23px 20px;
+        gap: 35px;
+      }
+
+      .music-console-top {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .music-console-top > .music-note {
+        text-align: left;
+      }
+
+      .music-now-title {
+        font-size: 28px;
+      }
+
+      .music-player-main {
+        min-height: 0;
+      }
+
+      .music-controls {
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .music-play {
+        flex-basis: 54px;
+        width: 54px;
+        height: 54px;
+      }
+
+      .music-track {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 11px;
+        padding: 14px 0;
+      }
+
+      .music-track-meta {
+        display: none;
+      }
+
+      .music-track-title {
+        font-size: 12px;
+      }
+
+      .music-foot {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .lyrics-section {
+        margin-top: 75px;
+        padding-top: 23px;
+      }
+
+      .lyrics-header {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .lyrics-header .music-kicker {
+        padding-top: 0;
+      }
+
+      .lyrics-header h2 {
+        font-size: clamp(48px, 13vw, 76px);
+      }
+
+      .lyrics-sheet {
+        padding: 26px 22px;
+        column-count: 1;
+        column-rule: 0;
+      }
+
+      .lyrics-sheet h3 {
+        margin-bottom: 36px;
       }
 
       .lyrics-verse {
-        margin-bottom: 34px;
+        margin-bottom: 32px;
+      }
+
+      .lyrics-verse p {
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .dance-division-lyrics .lyrics-verse p {
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .music-play,
+      .music-track {
+        transition: none;
       }
     }
   </style>
@@ -308,138 +618,156 @@
   <main class="music-page">
     <div class="music-content">
 
-      <div class="music-kicker">Original score / demos / working material</div>
+      <header class="music-intro">
+        <div>
+          <div class="music-kicker">Original score / demos / working material</div>
 
-      <h1 class="music-heading">
-        Music before<br>
-        <em>the picture.</em>
-      </h1>
+          <h1 class="music-heading">
+            Music before<br>
+            <em>the picture.</em>
+          </h1>
+        </div>
 
-      <p class="music-lede">
-        Music and language shape the physical architecture of the project.
-        These early pieces sketch the sonic world as it takes form.
-      </p>
+        <p class="music-lede">
+          Music and language shape the physical architecture of the project.
+          These early pieces sketch the sonic world as it takes form.
+        </p>
+      </header>
 
       <section class="music-console" aria-label="Music player">
 
-        <div class="music-console-top">
-          <div class="music-now">
-            <span class="music-note">
-              Now playing · <span id="musicTrackNumber">01</span>
-            </span>
-            <strong class="music-now-title" id="musicTrackTitle">DNS DVSN</strong>
+        <div class="music-player-main">
+
+          <div class="music-console-top">
+            <div class="music-now">
+              <span class="music-note">
+                Now playing · <span id="musicTrackNumber">01</span>
+              </span>
+              <strong class="music-now-title" id="musicTrackTitle">DNS DVSN</strong>
+            </div>
+
+            <span class="music-note">Working versions</span>
           </div>
 
-          <span class="music-note">Working versions</span>
-        </div>
+          <div>
+            <div class="music-controls">
+              <button
+                class="music-play"
+                id="musicPlay"
+                type="button"
+                aria-label="Play music"
+                aria-pressed="false"
+              >▶</button>
 
-        <div class="music-controls">
-          <button
-            class="music-play"
-            id="musicPlay"
-            type="button"
-            aria-label="Play music"
-            aria-pressed="false"
-          >▶</button>
+              <input
+                class="music-progress"
+                id="musicProgress"
+                type="range"
+                min="0"
+                max="1000"
+                value="0"
+                aria-label="Seek through track"
+              >
+            </div>
 
-          <input
-            class="music-progress"
-            id="musicProgress"
-            type="range"
-            min="0"
-            max="1000"
-            value="0"
-            aria-label="Seek through track"
-          >
-        </div>
+            <div class="music-time-row">
+              <span id="musicTime">00:00</span>
+              <span id="musicDuration">00:00</span>
+            </div>
+          </div>
 
-        <div class="music-time-row">
-          <span id="musicTime">00:00</span>
-          <span id="musicDuration">00:00</span>
-        </div>
-
-        <audio
-          id="musicAudio"
-          src="audio/dns dvsn.mp3"
-          preload="metadata"
-        ></audio>
-
-        <div class="music-list" aria-label="Track list">
-
-          <button class="music-track active" type="button"
-            data-title="DNS DVSN"
-            data-src="audio/dns dvsn.mp3"
-            aria-current="true">
-            <span class="music-index">01</span>
-            <span class="music-track-title">DNS DVSN</span>
-            <span class="music-track-meta">Audio</span>
-          </button>
-
-          <button class="music-track" type="button"
-            data-title="F U N"
-            data-src="audio/fun.mp3">
-            <span class="music-index">02</span>
-            <span class="music-track-title">F U N</span>
-            <span class="music-track-meta">Audio</span>
-          </button>
-
-          <button class="music-track" type="button"
-            data-title="STAR STAR STAR (BEATS VERSION)"
-            data-src="audio/starstarstar2.mp3">
-            <span class="music-index">03</span>
-            <span class="music-track-title">STAR STAR STAR (BEATS VERSION)</span>
-            <span class="music-track-meta">Audio</span>
-          </button>
-
-          <button class="music-track" type="button"
-            data-title="STAR STAR STAR (ACOUSTIC)"
-            data-src="audio/star star star.mp3">
-            <span class="music-index">04</span>
-            <span class="music-track-title">STAR STAR STAR (ACOUSTIC)</span>
-            <span class="music-track-meta">Audio</span>
-          </button>
-
-          <button class="music-track" type="button"
-            data-title="HOT! HOT! HOT!"
-            data-src="audio/hothothot1.mp3">
-            <span class="music-index">05</span>
-            <span class="music-track-title">HOT! HOT! HOT!</span>
-            <span class="music-track-meta">Audio</span>
-          </button>
-
-          <button class="music-track" type="button"
-            data-title="THEME IN BLOW PIANO"
-            data-src="audio/themeinblowpiano.mp3">
-            <span class="music-index">06</span>
-            <span class="music-track-title">THEME IN BLOW PIANO</span>
-            <span class="music-track-meta">Audio</span>
-          </button>
-
-          <button class="music-track" type="button"
-            data-title="THEME IN XYLO"
-            data-src="audio/themeinxylo.mp3">
-            <span class="music-index">07</span>
-            <span class="music-track-title">THEME IN XYLO</span>
-            <span class="music-track-meta">Audio</span>
-          </button>
-
-          <button class="music-track" type="button"
-            data-title="THEME IN HARMONICA"
-            data-src="audio/themeinharmonica.mp3">
-            <span class="music-index">08</span>
-            <span class="music-track-title">THEME IN HARMONICA</span>
-            <span class="music-track-meta">Audio</span>
-          </button>
-
-          <button class="music-track" type="button"
-            data-title="THEME IN GUITAR"
-            data-src="audio/themeinguitar.mp3">
-            <span class="music-index">09</span>
-            <span class="music-track-title">THEME IN GUITAR</span>
-            <span class="music-track-meta">Audio</span>
-          </button>
+          <audio
+            id="musicAudio"
+            src="audio/dns dvsn.mp3"
+            preload="metadata"
+          ></audio>
 
         </div>
+
+        <div>
+          <div class="music-list-heading">
+            <span>Track list</span>
+            <span>09 pieces</span>
+          </div>
+
+          <div class="music-list" aria-label="Track list">
+
+            <button class="music-track active" type="button"
+              data-title="DNS DVSN"
+              data-src="audio/dns dvsn.mp3"
+              aria-current="true">
+              <span class="music-index">01</span>
+              <span class="music-track-title">DNS DVSN</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+            <button class="music-track" type="button"
+              data-title="F U N"
+              data-src="audio/fun.mp3">
+              <span class="music-index">02</span>
+              <span class="music-track-title">F U N</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+            <button class="music-track" type="button"
+              data-title="STAR STAR STAR (BEATS VERSION)"
+              data-src="audio/starstarstar2.mp3">
+              <span class="music-index">03</span>
+              <span class="music-track-title">STAR STAR STAR (BEATS VERSION)</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+            <button class="music-track" type="button"
+              data-title="STAR STAR STAR (ACOUSTIC)"
+              data-src="audio/star star star.mp3">
+              <span class="music-index">04</span>
+              <span class="music-track-title">STAR STAR STAR (ACOUSTIC)</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+            <button class="music-track" type="button"
+              data-title="HOT! HOT! HOT!"
+              data-src="audio/hothothot1.mp3">
+              <span class="music-index">05</span>
+              <span class="music-track-title">HOT! HOT! HOT!</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+            <button class="music-track" type="button"
+              data-title="THEME IN BLOW PIANO"
+              data-src="audio/themeinblowpiano.mp3">
+              <span class="music-index">06</span>
+              <span class="music-track-title">THEME IN BLOW PIANO</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+            <button class="music-track" type="button"
+              data-title="THEME IN XYLO"
+              data-src="audio/themeinxylo.mp3">
+              <span class="music-index">07</span>
+              <span class="music-track-title">THEME IN XYLO</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+            <button class="music-track" type="button"
+              data-title="THEME IN HARMONICA"
+              data-src="audio/themeinharmonica.mp3">
+              <span class="music-index">08</span>
+              <span class="music-track-title">THEME IN HARMONICA</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+            <button class="music-track" type="button"
+              data-title="THEME IN GUITAR"
+              data-src="audio/themeinguitar.mp3">
+              <span class="music-index">09</span>
+              <span class="music-track-title">THEME IN GUITAR</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+          </div>
+        </div>
+
       </section>
 
       <!-- DANCE DIVISION CHEER -->
@@ -643,7 +971,7 @@
             <p>Look at, look at me<b>[G]</b></p>
             <p>Looking looking at you<b>[G]</b></p>
             <p>Tell me what we're supposed to <b>[EM]</b> do</p>
-            <p>Running round & round we go<b>[G]</b> </p>
+            <p>Running round &amp; round we go<b>[G]</b> </p>
             <p>We're floating around<b>[G]</b> </p>
             <p>No one's touching the ground<b>[D]</b></p>
             <p> 'Cause we've got the heat<b>[G]</b></p>
@@ -761,7 +1089,8 @@
       </section>
 
       <div class="music-note music-foot">
-        Listening note / movement, voice and rhythm in progress
+        <span>Listening note / movement, voice and rhythm in progress</span>
+        <span>DANCE DIVISION — MUSIC</span>
       </div>
 
     </div>

@@ -1,70 +1,171 @@
+
+/* ============================================================
+   DANCE DIVISION
+   MUSIC PLAYER
+   CLICK TRACK TO PLAY / SWITCH TRACKS
+============================================================ */
+
 (() => {
   const audio = document.getElementById("musicAudio");
   const playButton = document.getElementById("musicPlay");
   const progress = document.getElementById("musicProgress");
-  const title = document.getElementById("musicTrackTitle");
-  const number = document.getElementById("musicTrackNumber");
-  const elapsed = document.getElementById("musicTime");
+
+  const trackTitle = document.getElementById("musicTrackTitle");
+  const trackNumber = document.getElementById("musicTrackNumber");
+  const currentTime = document.getElementById("musicTime");
   const duration = document.getElementById("musicDuration");
+
   const tracks = [...document.querySelectorAll(".music-track")];
+
   if (!audio || !playButton || !progress || !tracks.length) return;
 
-  let activeIndex = 0;
-  const formatTime = value => {
-    if (!Number.isFinite(value)) return "00:00";
-    const seconds = Math.floor(value);
-    return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
-  };
-  const updatePlayState = () => {
-    const playing = !audio.paused;
+  let currentTrack = 0;
+
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "00:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remaining = Math.floor(seconds % 60);
+
+    return (
+      String(minutes).padStart(2, "0") +
+      ":" +
+      String(remaining).padStart(2, "0")
+    );
+  }
+
+  function updatePlayButton(playing) {
     playButton.textContent = playing ? "Ⅱ" : "▶";
     playButton.setAttribute("aria-label", playing ? "Pause music" : "Play music");
     playButton.setAttribute("aria-pressed", String(playing));
-  };
-  const loadTrack = (index, autoplay = false) => {
-    activeIndex = (index + tracks.length) % tracks.length;
-    const track = tracks[activeIndex];
-    audio.src = track.dataset.src;
-    title.textContent = track.dataset.title;
-    number.textContent = String(activeIndex + 1).padStart(2, "0");
-    tracks.forEach((button, i) => {
-      const active = i === activeIndex;
-      button.classList.toggle("active", active);
-      if (active) button.setAttribute("aria-current", "true");
-      else button.removeAttribute("aria-current");
+  }
+
+  function updateActiveTrack(index) {
+    tracks.forEach((track, i) => {
+      const active = i === index;
+
+      track.classList.toggle("active", active);
+
+      if (active) {
+        track.setAttribute("aria-current", "true");
+      } else {
+        track.removeAttribute("aria-current");
+      }
     });
-    progress.value = "0";
-    elapsed.textContent = "00:00";
-    duration.textContent = "00:00";
+  }
+
+  function loadTrack(index, autoplay = true) {
+    if (index < 0 || index >= tracks.length) return;
+
+    currentTrack = index;
+
+    const track = tracks[index];
+    const source = track.dataset.src;
+    const title = track.dataset.title;
+
+    trackTitle.textContent = title;
+    trackNumber.textContent = String(index + 1).padStart(2, "0");
+
+    audio.pause();
+    audio.src = source;
     audio.load();
-    if (autoplay) audio.play().catch(() => {});
-  };
+
+    progress.value = 0;
+    currentTime.textContent = "00:00";
+    duration.textContent = "00:00";
+
+    updateActiveTrack(index);
+    updatePlayButton(false);
+
+    if (autoplay) {
+      const playPromise = audio.play();
+
+      if (playPromise) {
+        playPromise.catch(error => {
+          console.error("Unable to play track:", error);
+          updatePlayButton(false);
+        });
+      }
+    }
+  }
+
+  // CLICK ANY TRACK TO PLAY IT
+
+  tracks.forEach((track, index) => {
+    track.addEventListener("click", () => {
+      loadTrack(index, true);
+    });
+  });
+
+  // MAIN PLAY / PAUSE BUTTON
 
   playButton.addEventListener("click", () => {
-    if (audio.paused) audio.play().catch(() => {});
-    else audio.pause();
+    if (audio.paused) {
+      const playPromise = audio.play();
+
+      if (playPromise) {
+        playPromise.catch(error => {
+          console.error("Unable to play audio:", error);
+        });
+      }
+    } else {
+      audio.pause();
+    }
   });
-  tracks.forEach((track, index) => track.addEventListener("click", () => {
-    const wasPlaying = !audio.paused;
-    if (index === activeIndex) {
-      if (wasPlaying) audio.pause();
-      else audio.play().catch(() => {});
-    } else loadTrack(index, wasPlaying);
-  }));
-  audio.addEventListener("play", updatePlayState);
-  audio.addEventListener("pause", updatePlayState);
-  audio.addEventListener("ended", () => loadTrack(activeIndex + 1, true));
-  audio.addEventListener("loadedmetadata", () => { duration.textContent = formatTime(audio.duration); });
+
+  // PLAYBACK STATE
+
+  audio.addEventListener("play", () => {
+    updatePlayButton(true);
+  });
+
+  audio.addEventListener("pause", () => {
+    updatePlayButton(false);
+  });
+
+  // TIME AND PROGRESS
+
+  audio.addEventListener("loadedmetadata", () => {
+    duration.textContent = formatTime(audio.duration);
+  });
+
   audio.addEventListener("timeupdate", () => {
-    elapsed.textContent = formatTime(audio.currentTime);
-    if (Number.isFinite(audio.duration) && audio.duration > 0) {
-      progress.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
-    }
+    if (!Number.isFinite(audio.duration) || audio.duration === 0) return;
+
+    progress.value = Math.round(
+      (audio.currentTime / audio.duration) * 1000
+    );
+
+    currentTime.textContent = formatTime(audio.currentTime);
   });
+
+  // SEEK THROUGH TRACK
+
   progress.addEventListener("input", () => {
-    if (Number.isFinite(audio.duration) && audio.duration > 0) {
-      audio.currentTime = (Number(progress.value) / 1000) * audio.duration;
+    if (!Number.isFinite(audio.duration)) return;
+
+    audio.currentTime =
+      (Number(progress.value) / 1000) * audio.duration;
+  });
+
+  // AUTOMATICALLY PLAY NEXT TRACK
+
+  audio.addEventListener("ended", () => {
+    const nextTrack = (currentTrack + 1) % tracks.length;
+    loadTrack(nextTrack, true);
+  });
+
+  // AUDIO ERRORS
+
+  audio.addEventListener("error", () => {
+    if (audio.error) {
+      console.error("Audio loading error:", audio.error.message);
     }
   });
-  loadTrack(0);
+
+  // INITIAL STATE
+
+  updateActiveTrack(0);
+  updatePlayButton(false);
+
 })();
