@@ -1,7 +1,36 @@
+
 {
   "site": "DANCE DIVISION",
-  "updatedAt": "2026-12-01T12:44:00.000Z",
+  "updatedAt": "2026-12-04T12:00:00.000Z",
   "posts": [
+    {
+      "id": "entry-mi7-education-2026",
+      "slug": "education-and-the-making-of-values",
+      "title": "Education and the Making of Values",
+      "date": "2026-12-03",
+      "category": "Art School",
+      "excerpt": "On John Stuart Mill, Thoreau, education, and the formation of personal values.",
+"image": "images/artboard26.jpg",
+      "imageAlt": "",
+      "body": "I’ve just re-opened Mill’s autobiography, after failing to find Augustine’s confessions, and was tickled to find Mill’s introduction provides a specific and limited purpose of their writing of the autobiography paired with a warning, or promise, that it will not be to everyone’s liking. This is strikingly similar to what Thoreau does at the outset of Walden. And as both writings are about how one comes to be educated, what is taken to be an education, how values are established, the resonance produces a rather exquisite harmony at 6:00am.\n\nI did aim to write something about education in Dance Division. The testing of life, where two roads diverge, which for John Stuart Mill happens through a conflict with poetry and feeling which was left out of the education they received as a child, happens in Dance Division for each character in different ways. The question is always about what kind of person you are going to be, what is your life’s purpose, and through that what is your relationship to other people going to be (friend, lover, enemy, dictator…). The period of an undergraduate education is experienced as a crucial time during which to decide your life, especially by those without financial means who are given this small window of time to make something of themselves before becoming enslaved to financial survival. However, as those lucky enough to get older know, life continues to daze and confuse indefinitely and money is only one issue of many. As we enter the unknown era of the AI revolution, it is as good of time as any to focus on one’s fundamental values (sometimes called spirituality).",
+      "status": "published",
+      "updatedAt": "2026-12-03T18:00:00.000Z",
+      "order": 0
+    },
+    {
+      "id": "entry-mi6-home-wizard-oz-2026",
+      "slug": "theres-no-place-like-home",
+      "title": "There's No Place Like Home",
+      "date": "2026-12-02",
+      "category": "Field Notes",
+      "excerpt": "On Dorothy, the fantasy of home, and the possibility of belonging anywhere.",
+      "image": "images/quote3.jpg",
+      "imageAlt": "",
+      "body": "Let me start by saying I don’t believe this is what the creators of The Wizard of Oz were thinking. And there is much more that can be said about the function of intention here, but I will let that pass for now. What I am saying is that the incantation at the end of the 1939 film The Wizard of Oz of “there’s no place like home” can be read as something other than a wish by Dorothy to return home to Kansas, which to my disposition makes the story a kind of tragedy. So my wish, my wish as Dorothy, is to read, or speak, “there’s no place like home” as a statement of fact about the fantasy, the unrealness of any idea of home and that no place could ever be home because “home” can’t be a place because it is first and foremost a state of being at home with oneself. This relation would simultaneously transform the otherness, or say fantasy, of Oz into a place just as acceptable for home-making as any other. The potential for the looks of things to have very little bearing on our souls. Spoken like a true orphan perhaps, by which I mean an American, or a person in the new world. Home is where the heart is.",
+      "status": "published",
+      "updatedAt": "2026-12-02T18:00:00.000Z",
+      "order": 1
+    },
     {
       "id": "entry-mi5-mystery-romance-2026",
       "slug": "holding-the-mystery",
@@ -14,7 +43,7 @@
       "body": "The tricky part of mystery is that one has to suppose a great deal about the story’s audience. Most importantly, perhaps, their willingness to overcome the mystery, or say, allow the mystery paired with their interest in it, call this their ability to hold the mystery with a certain tenderness? The most satisfying approach I have found is to make the thing for myself, for a version of myself, for the audience version of myself. This too is as tricky as anything because I, and my versions, are always shifting, I hope, meaning my interest and ability to hold any mystery with any tenderness, or say care, is vertiginous. I think of what Emerson calls moods. So, I suppose, it's just a matter of throwing things at the wall and letting things stick where they might.\n\nI heard an artist speaking about making things for their artist friends. It seems to me that if I had friends good enough to do this, that I wouldn’t need to make anything at all.\n\nWhy am I even talking about this? Why am I not talking about pas de deuxs, cat fights, frenemies, and all of the iconic plot devices and twists of college/high school comedies: the characters and the dramas? Because I have never cared about such things, I have never cared about people in this way, but in this project I have found them useful in this opportunity to try to go other places, or really to the one place that I am always interested in: the place between two people. Is it possible to be seen? Is it possible to hide? Is it possible to touch anything outside of ourselves? Essentially the plot of every story ever told to some degree. But only on occasion are they taken seriously. Yes, romance.",
       "status": "published",
       "updatedAt": "2026-12-01T12:44:00.000Z",
-      "order": 0
+      "order": 2
     },
     {
       "id": "entry-mi4-introductions-2026",
@@ -28,7 +57,7 @@
       "body": "I realize that introductions are in order or past due even. But in my defense, they always are. Getting to know each other, art is like dating. Lies are also a kind of truth, so things are as easy as they are difficult. <em>As she, many years later, looked back at those minutes, that seemed like hours, in the woods during which she lost herself completely, she remembered most clearly the way in which words slid uncontrollably past each other as if they’d been oiled. This unusual lubrication extended also to the things all around, the ground on which she attempted to traverse to get home and all the way to the stars above.</em>  Something you should know about me is that I doubt that I can exist to you in any meaningful way, which is to say it is my greatest hope that we might somehow find each other, find a way to touch. This is philosophy of course. And psychology no doubt. But also the stuff of romantic comedies and horror movies. But back to me, let me put some irrelevant facts on the table. I was born in central Minnesota, a place I’ve often described as the middle of nowhere but in reality it is a place as valid as any other. I think I was brought home from the hospital to an apartment in a small town of which I have no memory. Supposedly, it was the middle of the 1980’s. Soon thereafter I was moved, along with my sister, to the chicken farm on which lived, or attempted, in various ways and to varying degrees, to live. At first many chickens, and later a huge amount of chickens, and then many fewer chickens. I don’t want to talk about living there or how I left right now.",
       "status": "published",
       "updatedAt": "2026-11-30T18:00:00.000Z",
-      "order": 0
+      "order": 3
     },
     {
       "id": "entry-mi3k7n2p-dd2026",
@@ -42,7 +71,7 @@
       "body": "It is incredible that anything ever gets made, or, say, miraculous. I watch movies and think: impossible. How did they get all of those people together, organize filming at that location, capture such an intimate movement, or reveal themselves so nakedly?\n\nTo imagine the circumstances of bringing such moments into being on screen in reverse is a fool’s errand. Most of what happens is a version of a mistake, its opposite, what I want to call a miracle. But we do everything we can to prepare in spite of this because that’s all that we can do.\n\nThat and stack ourselves full of dreams and possibilities so that, in the moment of creation, we stand some chance of pulling together some file from the archive to meet the once-in-a-lifetime moment that every moment is.\n\nPerhaps this is the most magical part of the magic of photography, perhaps its most obvious, if not apparent, aspect: its ability to capture a representation of a moment and carry it into the future. This makes retracing foolish because it is always, in hindsight, with a feeling of inevitability that the past is viewed, a feeling the future never has.\n\nOf course, there is a way of filmmaking that seeks to reduce the risks, or, say, possibilities, of filmmaking as much as possible (thinking of studio sets on which, seemingly, everything can be controlled). But even in the most extreme of circumstances, life usually finds a way in.\n\nSo what to do with the overwhelming fear that should accompany any endeavor so out of one’s control? Trade it for creative excitement.\n\nAnd this is where I find myself. Sitting in the pleasure of the unknown and the thrill of possibility. This is out of character and only made possible by many years of concerted effort and psychoanalysis.\n\nIn the past, I would be doing everything possible to mitigate the lack of control, and perhaps that method would actually serve the product of the project. But this is not merely about making a thing; this is about living through making, and living well in collaboration with other people.",
       "status": "published",
       "updatedAt": "2026-11-30T18:00:00.000Z",
-      "order": 0
+      "order": 4
     },
     {
       "id": "entry-mvgnjslz-a9uuw",
@@ -56,7 +85,7 @@
       "body": "I have always longed to be carefree and I am in love with and hate everyone who is. If you too aren’t one of the carefree, you probably recognize this feeling. If you are of the carefree variety, this may come as a surprise, perhaps a delightful surprise.\n\nI grew up afraid of the world and my way of coping was to be extremely careful. More than anything, I was always careful about how much to reveal about myself while always feeling that I was revealing too much, that (too) much was out of my control.\n\nI think this caring developed into a mode of creativity which is centered in caring about things generally but also aesthetically. Caring what this here next to that there might become, caring why I do this or that and not this other thing and what it might start to mean to me and others. The artist cares, even if for the most mundane of things (like the way a paint moves across a surface), and even if at times their care turns into a fire that burns down entire villages.\n\nSo how did I end up on the topic of caring when I came here to talk about Hanging Out? My interest in Hanging Out is that it seems to be a place specifically for carefree activity. And importantly, not carefree as one might be when alone which is a horse of a different color, but carefree togetherness in which the self is confronted, reflected, and refracted by the presence of others and through this there can be a free play (play!) of selves.\n\nThere is never a goal in true Hanging Out, except a kind of opting out from goals. In college this is a time of not-doing, taken as a place of procrastinating from the work that has been assigned. And yet I am convinced that Hanging Out is perhaps the most important aspect of a liberal arts education, which is to say, of learning how to be the best form of oneself (in the Aristotelian or Emersonian sense) in a society.\n\nMore on this another time...",
       "status": "published",
       "updatedAt": "2026-10-23T12:25:59.198Z",
-      "order": 1
+      "order": 5
     }
   ]
 }
