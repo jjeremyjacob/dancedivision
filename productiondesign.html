@@ -1,0 +1,1533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#110d0e">
+<meta name="description" content="DANCE DIVISION — Production Design, locations, interiors, sets, and visual references.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DANCE DIVISION">
+<meta property="og:title" content="Production Design — DANCE DIVISION">
+<meta property="og:description" content="Production design and visual development.">
+<meta property="og:url" content="https://jjeremyjacob.github.io/dancedivision/productiondesign.html">
+<meta property="og:image" content="https://jjeremyjacob.github.io/dancedivision/images/dancedivisionsocial.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Production Design — DANCE DIVISION</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<script src="navigation.js" defer></script>
+
+<style>
+body.production-page {
+    --paper:#110d0e;
+    --ink:#f0eadc;
+    --muted:rgba(240,234,220,.6);
+    --line:rgba(240,234,220,.16);
+    --line-strong:rgba(240,234,220,.3);
+    --accent:#ff1352;
+    --mono:"DM Mono",monospace;
+    --sans:"Manrope",sans-serif;
+    --serif:"Playfair Display",serif;
+    --page-pad:clamp(18px,4vw,52px);
+    --media-indent:14%;
+    --media-width:86%;
+    margin:0;
+    background:#110d0e;
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+}
+
+* {box-sizing:border-box}
+
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:120px;
+}
+
+a {color:inherit;text-decoration:none}
+button {color:inherit;font:inherit}
+
+body.production-page main {
+    width:100%;
+    background:#110d0e;
+}
+
+/* INTRO */
+
+.page-intro {
+    position:relative;
+    overflow:hidden;
+    padding:clamp(54px,7vw,104px) var(--page-pad) clamp(48px,6vw,82px);
+    border-bottom:1px solid var(--line-strong);
+    background:
+        radial-gradient(ellipse 62% 72% at 72% 34%,rgba(165,28,56,.34),transparent 64%),
+        radial-gradient(ellipse 46% 52% at 14% 88%,rgba(255,143,172,.11),transparent 60%),
+        linear-gradient(160deg,#161012 0%,#100c0d 55%,#181014 100%);
+}
+
+.page-intro:before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:clamp(56px,10vw,140px);
+    height:4px;
+    background:linear-gradient(90deg,var(--accent),#ff1744);
+}
+
+.hero-layout {
+    position:relative;
+    z-index:1;
+    width:min(100%,1480px);
+    margin:auto;
+}
+
+.eyebrow {
+    margin:0 0 22px;
+    font-family:var(--mono);
+    font-size:10px;
+    line-height:1.5;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+}
+
+.page-intro h1 {
+    margin:0;
+    color:#f0eadc;
+    font-family:var(--serif);
+    font-size:clamp(54px,10vw,144px);
+    font-weight:400;
+    line-height:.86;
+    letter-spacing:-.075em;
+}
+
+.page-intro h1 em {
+    color:var(--accent);
+    font-style:italic;
+}
+
+.intro-bottom {
+    margin-top:34px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+}
+
+.intro-description {
+    max-width:490px;
+    margin:0;
+    padding-left:16px;
+    border-left:1px solid var(--accent);
+    color:rgba(240,234,220,.84);
+    font-size:14px;
+    line-height:1.75;
+}
+
+.intro-index {
+    flex:0 0 auto;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.1em;
+    color:var(--accent);
+}
+
+.hero-jump-rail {
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.hero-jump-pill {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 13px;
+    border:1px solid rgba(240,234,220,.2);
+    background:rgba(255,255,255,.03);
+    color:rgba(240,234,220,.85);
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    transition:.2s;
+}
+
+.hero-jump-pill span {color:var(--accent)}
+
+.hero-jump-pill:hover {
+    border-color:var(--accent);
+    background:rgba(255,143,172,.12);
+    color:#fff;
+    transform:translateY(-2px);
+}
+
+/* STICKY NAVIGATION */
+
+.production-subbar {
+    position:sticky;
+    top:var(--site-header-height,64px);
+    z-index:900;
+    background:rgba(17,13,14,.92);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    transition:top 220ms;
+}
+
+body.production-page.headers-hidden .production-subbar {
+    top:0;
+}
+
+.production-subbar-inner {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:12px var(--page-pad);
+    overflow-x:auto;
+    scrollbar-width:none;
+}
+
+.production-subbar-inner::-webkit-scrollbar {display:none}
+
+.production-subbar-links {
+    display:flex;
+    align-items:center;
+    gap:22px;
+    white-space:nowrap;
+}
+
+.production-subbar-link {
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    color:rgba(240,234,220,.56);
+    transition:color 180ms;
+}
+
+.production-subbar-link:hover,
+.production-subbar-link.is-active {
+    color:var(--accent);
+}
+
+.production-subbar-status {
+    flex:0 0 auto;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:rgba(240,234,220,.55);
+    white-space:nowrap;
+}
+
+.progress-track {
+    width:100%;
+    height:2px;
+    background:rgba(240,234,220,.08);
+}
+
+.progress-fill {
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,var(--accent),#ff1744);
+    transition:width 80ms linear;
+}
+
+/* SECTIONS */
+
+.production-section {
+    position:relative;
+    padding:clamp(44px,6vw,88px) var(--page-pad) clamp(58px,7vw,100px);
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:115px;
+}
+
+#general {
+    background:
+        radial-gradient(ellipse 55% 40% at 88% 14%,rgba(168,32,58,.16),transparent 62%),
+        #161213;
+}
+
+#lucy {
+    background:
+        radial-gradient(ellipse 52% 48% at 15% 32%,rgba(186,56,84,.2),transparent 62%),
+        #201417;
+}
+
+#bodhi {
+    background:
+        radial-gradient(ellipse 60% 52% at 82% 58%,rgba(168,32,58,.22),transparent 62%),
+        #120e0f;
+}
+
+#zane {
+    background:
+        radial-gradient(ellipse 56% 44% at 50% 10%,rgba(255,143,172,.11),transparent 60%),
+        #1b151a;
+}
+
+.section-heading {
+    margin:0 0 26px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.section-heading h2 {
+    margin:0;
+    color:#f0eadc;
+    font-family:var(--serif);
+    font-size:clamp(34px,5vw,66px);
+    font-weight:400;
+    line-height:1;
+    letter-spacing:-.055em;
+}
+
+.section-number {
+    margin-right:12px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    vertical-align:middle;
+    color:var(--accent);
+}
+
+.section-note {
+    flex:0 0 auto;
+    font-family:var(--mono);
+    font-size:9px;
+    line-height:1.5;
+    letter-spacing:.1em;
+    text-align:right;
+    text-transform:uppercase;
+    color:var(--accent);
+}
+
+/* POSTER FEATURE */
+
+.production-feature {
+    width:var(--media-width);
+    margin-left:var(--media-indent);
+    margin-bottom:30px;
+    display:grid;
+    grid-template-columns:minmax(190px,.72fr) minmax(0,1.28fr);
+    align-items:stretch;
+    gap:clamp(20px,3vw,42px);
+}
+
+.poster-frame {
+    position:relative;
+    display:block;
+    width:100%;
+    max-width:330px;
+    justify-self:center;
+    padding:9px;
+    border:1px solid rgba(240,234,220,.2);
+    background:#1d1618;
+    box-shadow:0 24px 60px rgba(0,0,0,.55);
+    transform:rotate(-1deg);
+    cursor:zoom-in;
+    transition:transform 300ms,border-color 250ms;
+}
+
+.poster-frame:hover {
+    transform:rotate(0) translateY(-4px);
+    border-color:var(--accent);
+}
+
+.poster-frame img {
+    display:block;
+    width:100%;
+    aspect-ratio:2/3;
+    object-fit:cover;
+    background:#0d0a0b;
+}
+
+.poster-caption {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 3px 3px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:rgba(240,234,220,.75);
+}
+
+.poster-caption strong {
+    color:var(--accent);
+    font-weight:500;
+}
+
+.feature-description {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-width:0;
+    padding:clamp(18px,3vw,38px);
+    border:1px solid rgba(240,234,220,.13);
+    background:rgba(12,8,10,.24);
+}
+
+.feature-kicker {
+    margin:0 0 16px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--accent);
+}
+
+.feature-description h3 {
+    margin:0 0 18px;
+    font-family:var(--serif);
+    font-size:clamp(26px,3.5vw,46px);
+    line-height:1.05;
+    font-weight:400;
+    letter-spacing:-.04em;
+}
+
+.feature-description p {
+    max-width:520px;
+    margin:0;
+    color:rgba(240,234,220,.65);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.feature-index {
+    margin-top:30px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.1em;
+    color:rgba(240,234,220,.5);
+}
+
+/* GALLERY */
+
+.gallery-block {
+    width:var(--media-width);
+    margin-left:var(--media-indent);
+    margin-top:34px;
+}
+
+.gallery-block + .gallery-block {
+    margin-top:54px;
+}
+
+.gallery-block-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:14px;
+}
+
+.gallery-block-heading h3 {
+    margin:0;
+    font-family:var(--mono);
+    font-size:10px;
+    font-weight:400;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--accent);
+}
+
+.gallery-block-heading span {
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.08em;
+    color:rgba(240,234,220,.45);
+}
+
+.gallery-toolbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:14px 0 18px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+}
+
+.gallery-label {
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.1em;
+    color:var(--muted);
+}
+
+.gallery-density {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+.gallery-btn {
+    padding:7px 12px;
+    border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.03);
+    color:rgba(240,234,220,.78);
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:background-color 180ms,color 180ms,border-color 180ms;
+}
+
+.gallery-btn:hover,
+.gallery-btn:focus-visible {
+    border-color:var(--accent);
+    color:#fff;
+    outline:none;
+}
+
+.gallery-btn.is-active {
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#151011;
+    font-weight:500;
+}
+
+/* IMAGE GRID */
+
+.production-grid {
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;
+}
+
+.production-grid.is-sheet8 {
+    grid-template-columns:repeat(8,minmax(0,1fr));
+    gap:12px;
+}
+
+.production-grid.is-sheet10 {
+    grid-template-columns:repeat(10,minmax(0,1fr));
+    gap:8px;
+}
+
+.production-image {
+    position:relative;
+    display:block;
+    width:100%;
+    min-width:0;
+    padding:6px;
+    border:1px solid rgba(240,234,220,.14);
+    background:#1f191a;
+    box-shadow:0 16px 38px rgba(0,0,0,.5);
+    cursor:zoom-in;
+    overflow:hidden;
+    transition:transform 300ms,box-shadow 300ms,border-color 240ms;
+}
+
+
+/* IMAGE COMING SOON PLACEHOLDER */
+
+.image-coming-soon {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:150px;
+    aspect-ratio:3/4;
+    padding:16px;
+    background:
+        radial-gradient(ellipse at 50% 45%,rgba(255,19,82,.09),transparent 65%),
+        #191315;
+    border:1px dashed rgba(240,234,220,.2);
+    color:rgba(240,234,220,.48);
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.13em;
+    text-align:center;
+    text-transform:uppercase;
+}
+
+.image-coming-soon::before {
+    content:"";
+    position:absolute;
+    top:12px;
+    left:12px;
+    width:7px;
+    height:7px;
+    border:1px solid var(--accent);
+    transform:rotate(45deg);
+}
+
+.poster-frame .image-coming-soon {
+    aspect-ratio:2/3;
+}
+
+.production-image .image-coming-soon {
+    aspect-ratio:3/4;
+}
+
+.poster-frame,
+.production-image {
+    overflow:hidden;
+}
+
+
+.production-image img {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:3/4;
+    object-fit:cover;
+    background:#0d0a0b;
+    transition:transform 420ms,filter 320ms;
+    filter:contrast(1.03) saturate(.95);
+}
+
+.plate-tag {
+    position:absolute;
+    top:11px;
+    left:11px;
+    z-index:2;
+    padding:3px 6px;
+    background:rgba(17,13,14,.84);
+    border:1px solid rgba(240,234,220,.22);
+    color:rgba(240,234,220,.86);
+    font-family:var(--mono);
+    font-size:8px;
+    letter-spacing:.08em;
+    pointer-events:none;
+}
+
+.production-grid.is-sheet8 .production-image,
+.production-grid.is-sheet10 .production-image {
+    padding:3px;
+}
+
+.production-grid.is-sheet8 .plate-tag,
+.production-grid.is-sheet10 .plate-tag {
+    top:5px;
+    left:5px;
+    padding:2px 3px;
+    font-size:7px;
+}
+
+@media(hover:hover) {
+    .production-image:hover,
+    .production-image:focus-visible {
+        transform:translateY(-5px) rotate(0);
+        border-color:var(--accent);
+        box-shadow:0 26px 56px rgba(0,0,0,.72),0 0 0 1px rgba(255,143,172,.28);
+        outline:none;
+    }
+
+    .production-image:hover img,
+    .production-image:focus-visible img {
+        transform:scale(1.035);
+        filter:contrast(1.05) saturate(1.06);
+    }
+
+    .production-image:hover .plate-tag,
+    .production-image:focus-visible .plate-tag {
+        background:var(--accent);
+        border-color:var(--accent);
+        color:#151011;
+    }
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+    position:fixed;
+    inset:0;
+    z-index:1200;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:36px 64px;
+    background:rgba(10,8,9,.94);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    cursor:zoom-out;
+}
+
+.lightbox.is-open {display:flex}
+
+.lightbox img {
+    display:block;
+    max-width:100%;
+    max-height:calc(100vh - 100px);
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    border:1px solid rgba(240,234,220,.18);
+    box-shadow:0 32px 80px rgba(0,0,0,.85);
+}
+
+.lightbox-close {
+    position:absolute;
+    top:18px;
+    right:22px;
+    width:42px;
+    height:42px;
+    padding:0;
+    border:1px solid rgba(240,234,220,.22);
+    background:rgba(17,13,14,.72);
+    color:#f0eadc;
+    font-family:var(--mono);
+    font-size:22px;
+    cursor:pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+    border-color:var(--accent);
+    color:var(--accent);
+}
+
+.lightbox-nav {
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:48px;
+    height:58px;
+    padding:0;
+    border:1px solid rgba(240,234,220,.16);
+    background:rgba(17,13,14,.65);
+    color:#f0eadc;
+    font-family:var(--mono);
+    font-size:32px;
+    line-height:1;
+    cursor:pointer;
+}
+
+.lightbox-prev {left:18px}
+.lightbox-next {right:18px}
+
+.lightbox-caption-bar {
+    position:absolute;
+    bottom:16px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:7px 14px;
+    background:rgba(17,13,14,.82);
+    border:1px solid rgba(240,234,220,.16);
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    white-space:nowrap;
+}
+
+.lightbox-label {color:rgba(240,234,220,.78)}
+.lightbox-counter {color:var(--accent)}
+
+/* TABLET */
+
+@media(max-width:1000px) {
+    body.production-page {
+        --media-indent:0%;
+        --media-width:100%;
+    }
+
+    .production-grid,
+    .production-grid.is-sheet8,
+    .production-grid.is-sheet10 {
+        grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+    body.production-page {
+        --page-pad:15px;
+        --media-indent:0%;
+        --media-width:100%;
+    }
+
+    .page-intro {
+        padding-top:38px;
+        padding-bottom:42px;
+    }
+
+    .page-intro h1 {
+        font-size:clamp(50px,14vw,86px);
+    }
+
+    .intro-bottom {
+        align-items:flex-start;
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .production-subbar-status {display:none}
+    .production-subbar-links {gap:17px}
+
+    .section-heading {
+        align-items:flex-start;
+        flex-direction:column;
+        gap:8px;
+        margin-bottom:20px;
+    }
+
+    .section-heading h2 {
+        font-size:clamp(34px,9vw,48px);
+    }
+
+    .section-note {text-align:left}
+
+    .production-feature {
+        grid-template-columns:minmax(0,1fr);
+        gap:22px;
+    }
+
+    .poster-frame {
+        width:min(72%,260px);
+    }
+
+    .feature-description {
+        min-height:180px;
+    }
+
+    .gallery-block-heading {
+        align-items:flex-start;
+        flex-direction:column;
+        gap:6px;
+    }
+
+    .gallery-toolbar {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .gallery-density {width:100%}
+
+    .gallery-btn {
+        flex:1;
+        text-align:center;
+        padding:8px;
+    }
+
+    .production-grid,
+    .production-grid.is-sheet8,
+    .production-grid.is-sheet10 {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    .lightbox {padding:16px}
+
+    .lightbox-nav {
+        width:36px;
+        height:46px;
+        font-size:26px;
+    }
+
+    .lightbox-prev {left:6px}
+    .lightbox-next {right:6px}
+
+    .lightbox-caption-bar {
+        max-width:calc(100% - 24px);
+        overflow:hidden;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *:before,
+    *:after {
+        scroll-behavior:auto!important;
+        transition:none!important;
+    }
+}
+</style>
+</head>
+
+<body class="production-page">
+<main>
+
+<section class="page-intro" id="productionHero">
+    <div class="hero-layout">
+        <p class="eyebrow">DANCE DIVISION / PRODUCTION DESIGN / 2026</p>
+        <h1>Production <em>Design.</em></h1>
+
+        <div class="intro-bottom">
+            <p class="intro-description">
+                Spaces, interiors, objects, and environments that shape the
+                world of Dance Division. A visual archive of production design,
+                character spaces, and the details that bring each setting to life.
+            </p>
+            <span class="intro-index">PRODUCTION DESIGN / 01—04</span>
+        </div>
+
+        <nav class="hero-jump-rail" aria-label="Jump to production design section">
+            <a class="hero-jump-pill" href="#general"><span>01</span> General</a>
+            <a class="hero-jump-pill" href="#lucy"><span>02</span> Lucy's Room</a>
+            <a class="hero-jump-pill" href="#bodhi"><span>03</span> Bodhi's Place</a>
+            <a class="hero-jump-pill" href="#zane"><span>04</span> Zane's Office</a>
+        </nav>
+    </div>
+</section>
+
+<nav class="production-subbar" aria-label="Production design chapters">
+    <div class="production-subbar-inner">
+        <div class="production-subbar-links">
+            <a class="production-subbar-link is-active" href="#general" data-section="general">01 / General</a>
+            <a class="production-subbar-link" href="#lucy" data-section="lucy">02 / Lucy's Room</a>
+            <a class="production-subbar-link" href="#bodhi" data-section="bodhi">03 / Bodhi's Place</a>
+            <a class="production-subbar-link" href="#zane" data-section="zane">04 / Zane's Office</a>
+        </div>
+        <span class="production-subbar-status" id="subbarStatus">01 — GENERAL</span>
+    </div>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</nav>
+
+<!-- 01 GENERAL -->
+
+<section class="production-section" id="general">
+    <div class="section-heading">
+        <h2><span class="section-number">01 —</span>GENERAL</h2>
+        <span class="section-note">OVERALL WORLD / VISUAL REFERENCES</span>
+    </div>
+
+    <div class="production-feature">
+        <button class="poster-frame poster-open" type="button" data-section-key="general">
+            <img src="" alt="General production design poster" loading="lazy">
+            <span class="poster-caption">
+                <span>GENERAL / POSTER</span>
+                <strong>OPEN ↗</strong>
+            </span>
+        </button>
+
+        <div class="feature-description">
+            <p class="feature-kicker">PRODUCTION DESIGN / 01</p>
+            <h3>The world of Dance Division.</h3>
+            <p>
+                General production design references, environmental studies,
+                shared visual language, objects, textures, color, and details
+                that establish the overall world of the series.
+            </p>
+            <div class="feature-index">GENERAL REFERENCES / ARCHIVE</div>
+        </div>
+    </div>
+
+    <div class="gallery-block">
+        <div class="gallery-block-heading">
+            <h3>General References</h3>
+            <span>01 / IMAGE ARCHIVE</span>
+        </div>
+        <div class="gallery-toolbar">
+            <span class="gallery-label">GENERAL / IMAGE ARCHIVE</span>
+            <div class="gallery-density" role="group" aria-label="General gallery display">
+                <button class="gallery-btn" data-density="editorial" aria-pressed="false">4-UP PLATES</button>
+                <button class="gallery-btn" data-density="sheet8" aria-pressed="false">8-UP SHEET</button>
+                <button class="gallery-btn is-active" data-density="sheet10" aria-pressed="true">10-UP SHEET</button>
+            </div>
+        </div>
+        <div class="production-grid is-sheet10" id="generalGrid"></div>
+    </div>
+</section>
+
+<!-- 02 LUCY'S ROOM -->
+
+<section class="production-section" id="lucy">
+    <div class="section-heading">
+        <h2><span class="section-number">02 —</span>LUCY'S ROOM</h2>
+        <span class="section-note">CHARACTER SPACE / INTERIOR</span>
+    </div>
+
+    <div class="production-feature">
+        <button class="poster-frame poster-open" type="button" data-section-key="lucys-room">
+            <img src="" alt="Lucy's Room production design poster" loading="lazy">
+            <span class="poster-caption">
+                <span>LUCY / POSTER</span>
+                <strong>OPEN ↗</strong>
+            </span>
+        </button>
+
+        <div class="feature-description">
+            <p class="feature-kicker">PRODUCTION DESIGN / 02</p>
+            <h3>Lucy's Room.</h3>
+            <p>
+                The private world of Lucy. Interior references, furnishings,
+                personal objects, artwork, color, and the accumulated details
+                that give the room its character.
+            </p>
+            <div class="feature-index">LUCY'S ROOM / INTERIOR ARCHIVE</div>
+        </div>
+    </div>
+
+    <div class="gallery-block">
+        <div class="gallery-block-heading">
+            <h3>Design References</h3>
+            <span>02A / INTERIOR DETAILS</span>
+        </div>
+        <div class="gallery-toolbar">
+            <span class="gallery-label">LUCY'S ROOM / DESIGN REFERENCES</span>
+            <div class="gallery-density" role="group" aria-label="Lucy's Room design gallery display">
+                <button class="gallery-btn" data-density="editorial" aria-pressed="false">4-UP PLATES</button>
+                <button class="gallery-btn" data-density="sheet8" aria-pressed="false">8-UP SHEET</button>
+                <button class="gallery-btn is-active" data-density="sheet10" aria-pressed="true">10-UP SHEET</button>
+            </div>
+        </div>
+        <div class="production-grid is-sheet10" id="lucyGrid"></div>
+    </div>
+
+    <div class="gallery-block">
+        <div class="gallery-block-heading">
+            <h3>Location Images</h3>
+            <span>02B / LOCATION ARCHIVE</span>
+        </div>
+        <div class="gallery-toolbar">
+            <span class="gallery-label">LUCY'S ROOM / LOCATION IMAGES</span>
+            <div class="gallery-density" role="group" aria-label="Lucy's Room location gallery display">
+                <button class="gallery-btn" data-density="editorial" aria-pressed="false">4-UP PLATES</button>
+                <button class="gallery-btn" data-density="sheet8" aria-pressed="false">8-UP SHEET</button>
+                <button class="gallery-btn is-active" data-density="sheet10" aria-pressed="true">10-UP SHEET</button>
+            </div>
+        </div>
+        <div class="production-grid is-sheet10" id="lucyLocationGrid"></div>
+    </div>
+</section>
+
+<!-- 03 BODHI'S PLACE -->
+
+<section class="production-section" id="bodhi">
+    <div class="section-heading">
+        <h2><span class="section-number">03 —</span>BODHI'S PLACE</h2>
+        <span class="section-note">CHARACTER SPACE / LOCATION</span>
+    </div>
+
+    <div class="production-feature">
+        <button class="poster-frame poster-open" type="button" data-section-key="bodhis-place">
+            <img src="" alt="Bodhi's Place production design poster" loading="lazy">
+            <span class="poster-caption">
+                <span>BODHI / POSTER</span>
+                <strong>OPEN ↗</strong>
+            </span>
+        </button>
+
+        <div class="feature-description">
+            <p class="feature-kicker">PRODUCTION DESIGN / 03</p>
+            <h3>Bodhi's Place.</h3>
+            <p>
+                The environment surrounding Bodhi. Location references,
+                architectural details, furniture, objects, atmosphere,
+                and the visual character of the space.
+            </p>
+            <div class="feature-index">BODHI'S PLACE / LOCATION ARCHIVE</div>
+        </div>
+    </div>
+
+    <div class="gallery-block">
+        <div class="gallery-block-heading">
+            <h3>Design References</h3>
+            <span>03A / INTERIOR DETAILS</span>
+        </div>
+        <div class="gallery-toolbar">
+            <span class="gallery-label">BODHI'S PLACE / DESIGN REFERENCES</span>
+            <div class="gallery-density" role="group" aria-label="Bodhi's Place design gallery display">
+                <button class="gallery-btn" data-density="editorial" aria-pressed="false">4-UP PLATES</button>
+                <button class="gallery-btn" data-density="sheet8" aria-pressed="false">8-UP SHEET</button>
+                <button class="gallery-btn is-active" data-density="sheet10" aria-pressed="true">10-UP SHEET</button>
+            </div>
+        </div>
+        <div class="production-grid is-sheet10" id="bodhiGrid"></div>
+    </div>
+
+    <div class="gallery-block">
+        <div class="gallery-block-heading">
+            <h3>Location Images</h3>
+            <span>03B / LOCATION ARCHIVE</span>
+        </div>
+        <div class="gallery-toolbar">
+            <span class="gallery-label">BODHI'S PLACE / LOCATION IMAGES</span>
+            <div class="gallery-density" role="group" aria-label="Bodhi's Place location gallery display">
+                <button class="gallery-btn" data-density="editorial" aria-pressed="false">4-UP PLATES</button>
+                <button class="gallery-btn" data-density="sheet8" aria-pressed="false">8-UP SHEET</button>
+                <button class="gallery-btn is-active" data-density="sheet10" aria-pressed="true">10-UP SHEET</button>
+            </div>
+        </div>
+        <div class="production-grid is-sheet10" id="bodhiLocationGrid"></div>
+    </div>
+</section>
+
+<!-- 04 ZANE'S OFFICE -->
+
+<section class="production-section" id="zane">
+    <div class="section-heading">
+        <h2><span class="section-number">04 —</span>ZANE'S OFFICE</h2>
+        <span class="section-note">CHARACTER SPACE / WORKPLACE</span>
+    </div>
+
+    <div class="production-feature">
+        <button class="poster-frame poster-open" type="button" data-section-key="zanes-office">
+            <img src="" alt="Zane's Office production design poster" loading="lazy">
+            <span class="poster-caption">
+                <span>ZANE / POSTER</span>
+                <strong>OPEN ↗</strong>
+            </span>
+        </button>
+
+        <div class="feature-description">
+            <p class="feature-kicker">PRODUCTION DESIGN / 04</p>
+            <h3>Zane's Office.</h3>
+            <p>
+                Zane's professional environment. Office furniture,
+                desk details, technology, artwork, paperwork, and
+                the objects that establish the space.
+            </p>
+            <div class="feature-index">ZANE'S OFFICE / INTERIOR ARCHIVE</div>
+        </div>
+    </div>
+
+    <div class="gallery-block">
+        <div class="gallery-block-heading">
+            <h3>Design References</h3>
+            <span>04A / INTERIOR DETAILS</span>
+        </div>
+        <div class="gallery-toolbar">
+            <span class="gallery-label">ZANE'S OFFICE / DESIGN REFERENCES</span>
+            <div class="gallery-density" role="group" aria-label="Zane's Office design gallery display">
+                <button class="gallery-btn" data-density="editorial" aria-pressed="false">4-UP PLATES</button>
+                <button class="gallery-btn" data-density="sheet8" aria-pressed="false">8-UP SHEET</button>
+                <button class="gallery-btn is-active" data-density="sheet10" aria-pressed="true">10-UP SHEET</button>
+            </div>
+        </div>
+        <div class="production-grid is-sheet10" id="zaneGrid"></div>
+    </div>
+
+    <div class="gallery-block">
+        <div class="gallery-block-heading">
+            <h3>Location Images</h3>
+            <span>04B / LOCATION ARCHIVE</span>
+        </div>
+        <div class="gallery-toolbar">
+            <span class="gallery-label">ZANE'S OFFICE / LOCATION IMAGES</span>
+            <div class="gallery-density" role="group" aria-label="Zane's Office location gallery display">
+                <button class="gallery-btn" data-density="editorial" aria-pressed="false">4-UP PLATES</button>
+                <button class="gallery-btn" data-density="sheet8" aria-pressed="false">8-UP SHEET</button>
+                <button class="gallery-btn is-active" data-density="sheet10" aria-pressed="true">10-UP SHEET</button>
+            </div>
+        </div>
+        <div class="production-grid is-sheet10" id="zaneLocationGrid"></div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <span>DANCE DIVISION</span>
+    <span>PRODUCTION DESIGN / 2026</span>
+</footer>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Production design image viewer">
+    <button class="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">‹</button>
+    <img src="" alt="" id="lightboxImage">
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">›</button>
+    <div class="lightbox-caption-bar">
+        <span class="lightbox-label" id="lightboxLabel"></span>
+        <span class="lightbox-counter" id="lightboxCounter" aria-live="polite"></span>
+    </div>
+</div>
+
+<script>
+(() => {
+    "use strict";
+
+    const JSON_FILE = "productiondesign.json";
+
+    const sectionMap = {
+        general: {
+            jsonId: "general",
+            prefix: "G",
+            designGrid: "generalGrid"
+        },
+        lucy: {
+            jsonId: "lucys-room",
+            prefix: "L",
+            designGrid: "lucyGrid",
+            locationGrid: "lucyLocationGrid"
+        },
+        bodhi: {
+            jsonId: "bodhis-place",
+            prefix: "B",
+            designGrid: "bodhiGrid",
+            locationGrid: "bodhiLocationGrid"
+        },
+        zane: {
+            jsonId: "zanes-office",
+            prefix: "Z",
+            designGrid: "zaneGrid",
+            locationGrid: "zaneLocationGrid"
+        }
+    };
+
+    /* GALLERY DENSITY CONTROLS */
+
+    document.querySelectorAll(".gallery-block").forEach(block => {
+        const grid = block.querySelector(".production-grid");
+        const buttons = Array.from(block.querySelectorAll(".gallery-btn"));
+
+        if (!grid) return;
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const density = button.dataset.density;
+
+                buttons.forEach(other => {
+                    const active = other === button;
+                    other.classList.toggle("is-active", active);
+                    other.setAttribute("aria-pressed", String(active));
+                });
+
+                grid.classList.remove("is-sheet8", "is-sheet10");
+
+                if (density === "sheet8") {
+                    grid.classList.add("is-sheet8");
+                }
+
+                if (density === "sheet10") {
+                    grid.classList.add("is-sheet10");
+                }
+            });
+        });
+    });
+
+    /* SECTION NAVIGATION AND PROGRESS */
+
+    const progressFill = document.getElementById("progressFill");
+    const subbarLinks = Array.from(
+        document.querySelectorAll(".production-subbar-link")
+    );
+    const subbarStatus = document.getElementById("subbarStatus");
+
+    const sections = [
+        {id:"general",label:"01 — GENERAL"},
+        {id:"lucy",label:"02 — LUCY'S ROOM"},
+        {id:"bodhi",label:"03 — BODHI'S PLACE"},
+        {id:"zane",label:"04 — ZANE'S OFFICE"}
+    ];
+
+    function updateProgress() {
+        const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const pct = scrollable > 0
+            ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100))
+            : 0;
+
+        if (progressFill) {
+            progressFill.style.width = `${pct}%`;
+        }
+
+        let current = sections[0];
+        const offset = window.scrollY + 180;
+
+        sections.forEach(entry => {
+            const element = document.getElementById(entry.id);
+            if (element && element.offsetTop <= offset) {
+                current = entry;
+            }
+        });
+
+        subbarLinks.forEach(link => {
+            link.classList.toggle(
+                "is-active",
+                link.dataset.section === current.id
+            );
+        });
+
+        if (subbarStatus) {
+            subbarStatus.textContent = current.label;
+        }
+    }
+
+    window.addEventListener("scroll", updateProgress, {passive:true});
+    window.addEventListener("resize", updateProgress);
+
+    /* LIGHTBOX */
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxLabel = document.getElementById("lightboxLabel");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+
+    const closeButton = lightbox.querySelector(".lightbox-close");
+    const prevButton = lightbox.querySelector(".lightbox-prev");
+    const nextButton = lightbox.querySelector(".lightbox-next");
+
+    let activeImages = [];
+    let currentIndex = 0;
+    let previousFocus = null;
+
+    function getImages() {
+        return Array.from(
+            document.querySelectorAll(".production-image, .poster-open")
+        ).filter(button => {
+            const img = button.querySelector("img");
+            return img && img.getAttribute("src");
+        });
+    }
+
+    function showImage(index) {
+        if (!activeImages.length) return;
+
+        currentIndex =
+            (index + activeImages.length) % activeImages.length;
+
+        const button = activeImages[currentIndex];
+        const img = button.querySelector("img");
+        const tag = button.querySelector(".plate-tag");
+        const gallery = button.closest(".gallery-block");
+
+        const sectionName =
+            button.closest(".production-section")
+                ?.querySelector(".section-heading h2")
+                ?.innerText || "PRODUCTION DESIGN";
+
+        const galleryName =
+            gallery?.querySelector(".gallery-block-heading h3")
+                ?.innerText || "POSTER";
+
+        lightboxImage.src = img.currentSrc || img.src;
+        lightboxImage.alt = img.alt;
+
+        lightboxLabel.textContent =
+            `${sectionName} / ${tag?.textContent || galleryName}`;
+
+        lightboxCounter.textContent =
+            `${String(currentIndex + 1).padStart(2,"0")} / ${String(activeImages.length).padStart(2,"0")}`;
+    }
+
+    function openLightbox(button) {
+        previousFocus = button;
+        activeImages = getImages();
+
+        const index = activeImages.indexOf(button);
+        if (index < 0) return;
+
+        showImage(index);
+
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        closeButton.focus();
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightboxImage.src = "";
+        document.body.style.overflow = "";
+        previousFocus?.focus();
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    prevButton.addEventListener("click", event => {
+        event.stopPropagation();
+        showImage(currentIndex - 1);
+    });
+
+    nextButton.addEventListener("click", event => {
+        event.stopPropagation();
+        showImage(currentIndex + 1);
+    });
+
+    lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (!lightbox.classList.contains("is-open")) return;
+
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowLeft") showImage(currentIndex - 1);
+        if (event.key === "ArrowRight") showImage(currentIndex + 1);
+    });
+
+    /* BUILD GALLERY IMAGES */
+
+function buildGallery(grid, images, prefix) {
+    if (!grid) return;
+
+    grid.replaceChildren();
+
+    function createPlaceholder(label = "IMAGE COMING SOON") {
+        const placeholder = document.createElement("div");
+        placeholder.className = "image-coming-soon";
+        placeholder.textContent = label;
+        return placeholder;
+    }
+
+    if (!Array.isArray(images)) return;
+
+    images.forEach((item, index) => {
+        const button = document.createElement("button");
+        button.className = "production-image";
+        button.type = "button";
+
+        const tag = document.createElement("span");
+        tag.className = "plate-tag";
+        tag.textContent = prefix + String(index + 1).padStart(2, "0");
+
+        button.appendChild(tag);
+
+        if (!item || !item.image) {
+            button.appendChild(createPlaceholder());
+            button.disabled = true;
+            button.style.cursor = "default";
+            grid.appendChild(button);
+            return;
+        }
+
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = item.title || `${prefix} reference ${index + 1}`;
+        image.loading = "lazy";
+
+        image.addEventListener("error", () => {
+            image.replaceWith(createPlaceholder());
+            button.disabled = true;
+            button.style.cursor = "default";
+        }, { once:true });
+
+        button.appendChild(image);
+
+        button.addEventListener("click", () => {
+            openLightbox(button);
+        });
+
+        grid.appendChild(button);
+    });
+}
+
+
+    /* LOAD JSON */
+
+    async function loadProductionDesign() {
+        try {
+            const response = await fetch(JSON_FILE, {cache:"no-cache"});
+
+            if (!response.ok) {
+                throw new Error(
+                    `Unable to load ${JSON_FILE}: HTTP ${response.status}`
+                );
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data.sections)) {
+                throw new Error("The JSON file must contain a sections array.");
+            }
+
+            Object.entries(sectionMap).forEach(([sectionId, config]) => {
+                const sectionData = data.sections.find(
+                    item => item.id === config.jsonId
+                );
+
+                const section = document.getElementById(sectionId);
+                const posterButton = section?.querySelector(".poster-open");
+
+                if (!section || !sectionData) {
+                    console.warn(`Missing JSON section: ${config.jsonId}`);
+                    return;
+                }
+
+                /* POSTER */
+
+                if (sectionData.poster && posterButton) {
+                    const posterImage = posterButton.querySelector("img");
+                    posterImage.src = sectionData.poster;
+                }
+
+                /* DESIGN / REFERENCE GALLERY */
+
+                const designGrid = document.getElementById(config.designGrid);
+
+                buildGallery(
+                    designGrid,
+                    sectionData.images || [],
+                    config.prefix
+                );
+
+                /* LOCATION GALLERY */
+
+                if (config.locationGrid) {
+                    const locationGrid =
+                        document.getElementById(config.locationGrid);
+
+                    buildGallery(
+                        locationGrid,
+                        sectionData.locationImages || [],
+                        config.prefix + "L"
+                    );
+                }
+
+                if (posterButton) {
+                    posterButton.addEventListener("click", () => {
+                        openLightbox(posterButton);
+                    });
+                }
+
+                console.info(
+                    `${config.jsonId}: loaded ${sectionData.images?.length || 0} design images and ${sectionData.locationImages?.length || 0} location images`
+                );
+            });
+
+            updateProgress();
+
+        } catch (error) {
+            console.error("Production Design loading error:", error);
+
+            document.querySelectorAll(".production-grid").forEach(grid => {
+                grid.innerHTML = `
+                    <p style="grid-column:1/-1;font:11px monospace;color:#ff1352;">
+                        Unable to load productiondesign.json. Check the filename,
+                        JSON formatting, and image paths.
+                    </p>
+                `;
+            });
+        }
+    }
+
+    updateProgress();
+    loadProductionDesign();
+
+})();
+</script>
+
+</body>
+</html>

@@ -28,8 +28,9 @@
             { number: "08", label: "JOURNAL", href: "journal.html" },
             { number: "09", label: "LOCATIONS", href: "locations.html" },
             { number: "10", label: "MUSIC", href: "music.html" },
-            { number: "11", label: "SCRIPT", href: "script.html" },
-            { number: "12", label: "SHOT BOOK", href: "shotbook.html" }
+            { number: "11", label: "PRODUCTION DESIGN", href: "productiondesign.html" },
+            { number: "12", label: "SCRIPT", href: "script.html" },
+            { number: "13", label: "SHOT BOOK", href: "shotbook.html" }
         ]
 
     };

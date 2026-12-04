@@ -1,0 +1,99 @@
+
+{
+  "sections": [
+    {
+      "id": "general",
+      "poster": "images/productiondesign/general-poster.jpg",
+      "images": [
+        {
+          "image": "images/productiondesign/general-1.jpg",
+          "title": "General Reference 001"
+        },
+        {
+          "image": "images/productiondesign/general-2.jpg",
+          "title": "General Reference 002"
+        },
+        {
+          "image": "images/productiondesign/general-3.jpg",
+          "title": "General Reference 003"
+        }
+      ]
+    },
+    {
+      "id": "lucys-room",
+      "poster": "images/prdesign-6.jpg",
+      "images": [
+        {
+          "image": "images/prddesign-2.jpg",
+          "title": "Lucy's Room Reference 001"
+        },
+        {
+          "image": "images/prddesign-4.jpg",
+          "title": "Lucy's Room Reference 002"
+        },
+        {
+          "image": "images/prddesign-1.jpg",
+          "title": "Lucy's Room Reference 002"
+        }
+      ],
+      "locationImages": [
+        {
+          "image": "images/productiondesign/lucy-location-001.jpg",
+          "title": "Lucy's Room Location 001"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-002.jpg",
+          "title": "Lucy's Room Location 002"
+        }
+      ]
+    },
+    {
+      "id": "bodhis-place",
+      "poster": "images/productiondesign/bodhi_kitchen.jpg",
+      "images": [
+        {
+          "image": "images/productiondesign/bodhi-001.jpg",
+          "title": "Bodhi's Place Reference 001"
+        },
+        {
+          "image": "images/productiondesign/bodhi-002.jpg",
+          "title": "Bodhi's Place Reference 002"
+        }
+      ],
+      "locationImages": [
+        {
+          "image": "images/productiondesign/bodhi_kitchen.jpg",
+          "title": "Bodhi's Place Location 001"
+        },
+        {
+          "image": "images/productiondesign/bodhi-location-002.jpg",
+          "title": "Bodhi's Place Location 002"
+        }
+      ]
+    },
+    {
+      "id": "zanes-office",
+      "poster": "images/productiondesign/zane-001.jpg",
+      "images": [
+        {
+          "image": "images/productiondesign/zane-002.jpg",
+          "title": "Zane's Office Reference 001"
+        },
+        {
+          "image": "images/productiondesign/zane-002.jpg",
+          "title": "Zane's Office Reference 002"
+        }
+      ],
+      "locationImages": [
+        {
+          "image": "images/productiondesign/zane-001.jpg",
+          "title": "Zane's Office Location 001"
+        },
+        {
+          "image": "images/productiondesign/zane-location-002.jpg",
+          "title": "Zane's Office Location 002"
+        }
+      ]
+    }
+  ]
+}
