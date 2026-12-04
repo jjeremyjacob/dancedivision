@@ -3662,23 +3662,32 @@ body::before {
 }
 
 .opening-side {
-    margin-top: 16px;
+    margin-top: 12px;
     border-color: rgba(240,234,220,.43);
+    padding-bottom: 32px;
 }
 
 .opening-meta {
     border-color: rgba(240,234,220,.18);
     font-size: 8px;
-    line-height: 1.5;
+    line-height: 2.3;
+    padding-top: 8px;
+    padding-bottom: 8px;
 }
 
-.opening-meta span { flex: 0 0 38%; }
-.opening-meta strong { color: #f0eadc; }
+.opening-meta span {
+    flex: 0 0 38%;
+}
+
+.opening-meta strong {
+    color: #f0eadc;
+}
 
 .opening-footer {
     border-color: rgba(240,234,220,.3);
     color: rgba(240,234,220,.78);
 }
+
 
 .chapter:not(.chapter-opening):not(.chapter-sound):not(.chapter-closing) {
     background-color: var(--paper);
