@@ -44,6 +44,42 @@
         {
           "image": "images/productiondesign/lucy-location-002.jpg",
           "title": "Lucy's Room Location 002"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-003.jpg",
+          "title": "Lucy's Room Location 003"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-004.jpg",
+          "title": "Lucy's Room Location 004"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-005.jpg",
+          "title": "Lucy's Room Location 005"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-006.jpg",
+          "title": "Lucy's Room Location 006"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-007.jpg",
+          "title": "Lucy's Room Location 007"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-008.jpg",
+          "title": "Lucy's Room Location 008"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-009.jpg",
+          "title": "Lucy's Room Location 009"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-010.jpg",
+          "title": "Lucy's Room Location 010"
+        },
+        {
+          "image": "images/productiondesign/lucy-location-011.jpg",
+          "title": "Lucy's Room Location 011"
         }
       ]
     },
@@ -58,16 +94,29 @@
         {
           "image": "images/productiondesign/bodhi-002.jpg",
           "title": "Bodhi's Place Reference 002"
+        },
+        {
+          "image": "images/productiondesign/bodhi-003.jpg",
+          "title": "Bodhi's Place Reference 003"
+        },
+        {
+          "image": "images/productiondesign/bodhi-004.jpg",
+          "title": "Bodhi's Place Reference 004"
+        },
+        {
+          "image": "images/productiondesign/bodhi-005.jpg",
+          "title": "Bodhi's Place Reference 005"
+        },
+        {
+          "image": "images/productiondesign/bodhi-006.jpg",
+          "title": "Bodhi's Place Reference 006"
         }
+        
       ],
       "locationImages": [
         {
           "image": "images/productiondesign/bodhi_kitchen.jpg",
           "title": "Bodhi's Place Location 001"
-        },
-        {
-          "image": "images/productiondesign/bodhi-location-002.jpg",
-          "title": "Bodhi's Place Location 002"
         }
       ]
     },
