@@ -14,7 +14,6 @@
 
     <title>DANCE DIVISION — Costumes</title>
 
-    <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -23,7 +22,6 @@
         rel="stylesheet"
     >
 
-    <!-- SITE STYLESHEETS -->
     <link rel="stylesheet" href="style.css">
     <script src="navigation.js" defer></script>
 
@@ -155,14 +153,70 @@
 
 
     /* ============================================================
+       DISPLAY CONTROLS
+    ============================================================ */
+
+    .display-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .display-label {
+        margin-right: 9px;
+        color: var(--muted);
+        font: 9px 'DM Mono', monospace;
+        letter-spacing: .07em;
+    }
+
+    .density-button {
+        padding: 7px 9px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font: 9px 'DM Mono', monospace;
+        letter-spacing: .045em;
+        cursor: pointer;
+        transition:
+            background 180ms ease,
+            color 180ms ease,
+            border-color 180ms ease;
+    }
+
+    .density-button:hover {
+        color: var(--ink);
+        border-color: var(--line);
+    }
+
+    .density-button.active {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+
+    /* ============================================================
        COSTUME GRID
     ============================================================ */
 
     .grid {
         display: grid;
-        grid-template-columns: repeat(8, minmax(0, 1fr));
-        gap: 26px 10px;
-        padding-top: 18px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 30px 12px;
+        padding-top: 20px;
+    }
+
+    .grid.is-compact {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 24px 10px;
+    }
+
+    .grid.is-sheet10 {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 18px 8px;
     }
 
     .card {
@@ -254,6 +308,77 @@
         margin-top: 7px;
         color: #5b5a54;
         font: 11px/1.65 'Manrope', sans-serif;
+    }
+
+    /* Compact card typography */
+
+    .grid.is-compact .card h3 {
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .grid.is-compact .meta {
+        flex-direction: column;
+        gap: 2px;
+        font-size: 8px;
+    }
+
+    .grid.is-compact .note {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .grid.is-compact .index {
+        top: 6px;
+        left: 6px;
+        padding: 4px 5px;
+        font-size: 8px;
+    }
+
+    .grid.is-compact .open {
+        right: 6px;
+        bottom: 6px;
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+    }
+
+    /* 10-up typography */
+
+    .grid.is-sheet10 .card h3 {
+        margin: 7px 0 3px;
+        font-size: 9px;
+        line-height: 1.3;
+    }
+
+    .grid.is-sheet10 .meta {
+        flex-direction: column;
+        gap: 1px;
+        font-size: 7px;
+        line-height: 1.4;
+        letter-spacing: .045em;
+    }
+
+    .grid.is-sheet10 .note {
+        margin-top: 4px;
+        font-size: 8px;
+        line-height: 1.45;
+        -webkit-line-clamp: 2;
+    }
+
+    .grid.is-sheet10 .index {
+        top: 5px;
+        left: 5px;
+        padding: 3px 4px;
+        font-size: 7px;
+    }
+
+    .grid.is-sheet10 .open {
+        right: 5px;
+        bottom: 5px;
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
     }
 
     .empty {
@@ -413,6 +538,14 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
         }
 
+        .grid.is-compact {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+
+        .grid.is-sheet10 {
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+
         .dialog {
             grid-template-columns: 1fr 1fr;
         }
@@ -461,9 +594,60 @@
             width: auto;
         }
 
-        .grid {
+        .display-controls {
+            gap: 3px;
+        }
+
+        .display-label {
+            width: 100%;
+            margin-bottom: 3px;
+        }
+
+        .density-button {
+            padding: 7px 8px;
+            font-size: 8px;
+        }
+
+        .grid,
+        .grid.is-compact,
+        .grid.is-sheet10 {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 22px 9px;
+        }
+
+        .grid.is-compact .card h3 {
+            font-size: 12px;
+        }
+
+        .grid.is-compact .meta,
+        .grid.is-sheet10 .meta {
+            flex-direction: row;
+            gap: 8px;
+            font-size: 8px;
+        }
+
+        .grid.is-sheet10 .card h3 {
+            font-size: 12px;
+            margin: 11px 0 4px;
+        }
+
+        .grid.is-sheet10 .note {
+            font-size: 10px;
+        }
+
+        .grid.is-sheet10 .index {
+            top: 10px;
+            left: 10px;
+            padding: 5px 7px;
+            font-size: 9px;
+        }
+
+        .grid.is-sheet10 .open {
+            right: 10px;
+            bottom: 10px;
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
         }
 
         .card h3 {
@@ -524,10 +708,6 @@
 
 <body>
 
-<!-- ============================================================
-     MAIN CONTENT
-============================================================ -->
-
 <main>
 
     <section class="hero">
@@ -584,6 +764,14 @@
                 OTHER
             </button>
 
+            <button class="filter" data-filter="we-are-who-we-are">
+                We Are Who We Are
+            </button>
+            
+                        <button class="filter" data-filter="big">
+                BIG
+            </button>
+
         </div>
 
         <div class="right">
@@ -603,6 +791,42 @@
         </div>
 
     </section>
+
+
+    <!-- DISPLAY DENSITY -->
+
+    <div class="display-controls" aria-label="Grid display options">
+
+        <span class="display-label">DISPLAY</span>
+
+        <button
+            class="density-button active"
+            type="button"
+            data-density="editorial"
+            aria-pressed="true"
+        >
+            4-UP PLATES
+        </button>
+
+        <button
+            class="density-button"
+            type="button"
+            data-density="compact"
+            aria-pressed="false"
+        >
+            6-UP SHEET
+        </button>
+
+        <button
+            class="density-button"
+            type="button"
+            data-density="sheet10"
+            aria-pressed="false"
+        >
+            10-UP SHEET
+        </button>
+
+    </div>
 
 
     <!-- COSTUME GRID -->
@@ -639,9 +863,7 @@
 </main>
 
 
-<!-- ============================================================
-     LIGHTBOX
-============================================================ -->
+<!-- LIGHTBOX -->
 
 <div
     class="overlay"
@@ -712,9 +934,7 @@
 </div>
 
 
-<!-- ============================================================
-     COSTUME ARCHIVE JAVASCRIPT
-============================================================ -->
+<!-- COSTUME ARCHIVE JAVASCRIPT -->
 
 <script>
 (() => {
@@ -730,6 +950,7 @@
 
     let filter = 'all';
     let current = null;
+    let density = 'editorial';
 
 
     /* UTILITIES */
@@ -752,6 +973,48 @@
             other: 'OTHER'
         }[value] || 'COSTUME';
     }
+
+
+    /* DISPLAY DENSITY */
+
+    function setDensity(value) {
+
+        const grid = $('grid');
+
+        density = value;
+
+        grid.classList.remove(
+            'is-compact',
+            'is-sheet10'
+        );
+
+        if (density === 'compact') {
+            grid.classList.add('is-compact');
+        }
+
+        if (density === 'sheet10') {
+            grid.classList.add('is-sheet10');
+        }
+
+        document.querySelectorAll('[data-density]').forEach(button => {
+
+            const active = button.dataset.density === density;
+
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+
+        });
+
+    }
+
+
+    document.querySelectorAll('[data-density]').forEach(button => {
+
+        button.addEventListener('click', () => {
+            setDensity(button.dataset.density);
+        });
+
+    });
 
 
     /* RENDER COSTUME GRID */

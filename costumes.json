@@ -1,3 +1,4 @@
+
 {
   "costumes": [
     {
@@ -384,12 +385,11 @@
       "designer": "",
       "palette": "",
       "notes": ""
-    }
-    ,
+    },
     {
-      "id": "costume-035",
+      "id": "costume-036",
       "image": "images/costumes-36.jpg",
-      "title": "Costume Reference 035",
+      "title": "Costume Reference 036",
       "character": "",
       "episode": "",
       "category": "character",
@@ -398,9 +398,9 @@
       "notes": ""
     },
     {
-      "id": "costume-035",
+      "id": "costume-037",
       "image": "images/costumes-37.jpg",
-      "title": "Costume Reference 035",
+      "title": "Costume Reference 037",
       "character": "",
       "episode": "",
       "category": "character",
@@ -409,15 +409,133 @@
       "notes": ""
     },
     {
-      "id": "costume-035",
+      "id": "costume-038",
       "image": "images/costumes-38.jpg",
-      "title": "Costume Reference 035",
+      "title": "Costume Reference 038",
       "character": "",
       "episode": "",
       "category": "character",
       "designer": "",
       "palette": "",
       "notes": ""
+    },
+    {
+      "id": "costume-2-01",
+      "image": "images/costumes_set2_1.png",
+      "title": "Costume Reference 2-01",
+      "character": "",
+      "episode": "",
+      "category": "character",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-02",
+      "image": "images/costumes_set2_2.png",
+      "title": "Costume Reference 2-02",
+      "character": "",
+      "episode": "",
+      "category": "character",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-03",
+      "image": "images/costumes_set2_3.png",
+      "title": "Costume Reference 2-03",
+      "character": "",
+      "episode": "",
+      "category": "character",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-04",
+      "image": "images/costumes_set2_4.png",
+      "title": "Costume Reference 2-04",
+      "character": "",
+      "episode": "",
+      "category": "character",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-05",
+      "image": "images/costumes_set2_5.png",
+      "title": "Costume Reference 2-05",
+      "character": "",
+      "episode": "",
+      "category": "character",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-06",
+      "image": "images/costumes_set2_6.png",
+      "title": "Costume Reference 2-06",
+      "character": "",
+      "episode": "",
+      "category": "character",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-07",
+      "image": "images/costumes_set2_7.png",
+      "title": "Costume Reference 2-07",
+      "character": "",
+      "episode": "",
+      "category": "character",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+        {
+      "id": "costume-2-08",
+      "image": "images/costumes_set2_8.jpg",
+      "title": "Costume Reference 2-07",
+      "character": "",
+      "episode": "",
+      "category": "big",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "wawwa-1",
+      "title": "We Are Who We Are — 01",
+      "image": "images/costumes_wawwa_1.jpg",
+      "category": "we-are-who-we-are"
+    },
+    {
+      "id": "wawwa-2",
+      "title": "We Are Who We Are — 02",
+      "image": "images/costumes_wawwa_2.jpg",
+      "category": "we-are-who-we-are"
+    },
+    {
+      "id": "wawwa-3",
+      "title": "We Are Who We Are — 03",
+      "image": "images/costumes_wawwa_3.jpg",
+      "category": "we-are-who-we-are"
+    },
+    {
+      "id": "wawwa-4",
+      "title": "We Are Who We Are — 04",
+      "image": "images/costumes_wawwa_4.jpg",
+      "category": "we-are-who-we-are"
+    },
+    {
+      "id": "wawwa-5",
+      "title": "We Are Who We Are — 05",
+      "image": "images/costumes_wawwa_5.jpg",
+      "category": "we-are-who-we-are"
     }
   ]
 }
