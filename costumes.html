@@ -3,712 +3,852 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f4f3ee">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f3ee">
+<meta name="description" content="DANCE DIVISION — Costume and wardrobe reference archive.">
 
-    <meta
-        name="description"
-        content="DANCE DIVISION — costume and wardrobe reference archive."
-    >
+<title>DANCE DIVISION — Costumes</title>
 
-    <title>DANCE DIVISION — Costumes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap"
-        rel="stylesheet"
-    >
+<link rel="stylesheet" href="style.css">
+<script src="navigation.js" defer></script>
 
-    <link rel="stylesheet" href="style.css">
-    <script src="navigation.js" defer></script>
+<style>
+:root {
+    --paper: #f4f3ee;
+    --ink: #171714;
+    --muted: #77766f;
+    --line: #d8d7d0;
+    --accent: #b84c35;
+}
 
-    <style>
-    /* ============================================================
-       VARIABLES & GLOBAL STYLES
-    ============================================================ */
+* {
+    box-sizing: border-box;
+}
 
-    :root {
-        --paper: #f4f3ee;
-        --ink: #171714;
-        --muted: #77766f;
-        --line: #d8d7d0;
-        --accent: #b84c35;
-    }
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+}
 
-    * {
-        box-sizing: border-box;
-    }
+main {
+    width: 100%;
+    padding: 0 4.2vw 80px;
+}
 
-    body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-    }
+.eyebrow,
+.micro,
+.meta,
+.footer,
+.count,
+.section-label,
+.character-number {
+    font: 10px/1.6 'DM Mono', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
 
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 330px);
+    gap: 40px;
+    align-items: end;
+    padding: 56px 0 38px;
+    border-bottom: 1px solid var(--ink);
+}
 
-    /* ============================================================
-       MAIN LAYOUT
-    ============================================================ */
+.eyebrow {
+    margin-bottom: 16px;
+    color: var(--muted);
+}
 
-    main {
-        width: 100%;
-        padding: 0 4.2vw 80px;
-    }
+.hero h1 {
+    margin: 0;
+    font: 400 clamp(58px, 10vw, 140px)/.82 'Playfair Display', Georgia, serif;
+    letter-spacing: -.075em;
+}
 
-    .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(220px, 330px);
-        gap: 40px;
-        align-items: end;
-        padding: 56px 0 38px;
-        border-bottom: 1px solid var(--ink);
-    }
+.copy {
+    max-width: 440px;
+    font: 12px/1.9 'Manrope', sans-serif;
+    color: #4e4d47;
+}
 
-    .eyebrow,
-    .micro,
-    .meta,
-    .footer,
-    .count {
-        font: 10px/1.6 'DM Mono', monospace;
-        letter-spacing: .08em;
-        text-transform: uppercase;
-    }
+.copy p {
+    margin: 0 0 12px;
+}
 
-    .eyebrow {
-        margin-bottom: 16px;
-        color: var(--muted);
-    }
+/* CHARACTER BREAKDOWN */
 
-    .hero h1 {
-        margin: 0;
-        font: 400 clamp(58px, 10vw, 140px)/.82 'Playfair Display', Georgia, serif;
-        letter-spacing: -.075em;
-    }
+.character-section {
+    padding-top: 52px;
+}
 
-    .copy {
-        max-width: 440px;
-        font: 12px/1.9 'Manrope', sans-serif;
-        color: #4e4d47;
-    }
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ink);
+}
 
-    .copy p {
-        margin: 0 0 12px;
-    }
+.section-heading h2 {
+    margin: 8px 0 0;
+    font: 400 clamp(38px, 6vw, 76px)/.95 'Playfair Display', Georgia, serif;
+    letter-spacing: -.055em;
+}
 
+.section-label {
+    color: var(--muted);
+}
 
-    /* ============================================================
-       TOOLBAR & FILTERS
-    ============================================================ */
+.character-block {
+    display: grid;
+    grid-template-columns: minmax(200px, .75fr) minmax(0, 2fr);
+    gap: 40px;
+    padding: 32px 0 38px;
+    border-bottom: 1px solid var(--line);
+}
 
-    .toolbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        padding: 22px 0 20px;
-        border-bottom: 1px solid var(--line);
-    }
+.character-info {
+    min-width: 0;
+}
 
-    .filters,
-    .right {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
+.character-number {
+    color: var(--muted);
+}
 
-    .filter {
-        padding: 10px 13px;
-        border: 1px solid var(--ink);
-        background: transparent;
-        color: var(--ink);
-        font: 10px 'DM Mono', monospace;
-        letter-spacing: .045em;
-        cursor: pointer;
-    }
+.character-info h3 {
+    margin: 9px 0 15px;
+    font: 400 clamp(32px, 4vw, 48px)/1 'Playfair Display', Georgia, serif;
+    letter-spacing: -.04em;
+}
 
-    .filter:hover,
-    .filter.active {
-        background: var(--ink);
-        color: var(--paper);
-    }
+.character-description {
+    max-width: 380px;
+    color: #4e4d47;
+    font: 12px/1.9 'Manrope', sans-serif;
+    white-space: pre-line;
+}
 
-    .search {
-        width: min(230px, 55vw);
-        padding: 10px 0;
-        border: 0;
-        border-bottom: 1px solid var(--ink);
-        background: transparent;
-        color: var(--ink);
-        font: 11px 'DM Mono', monospace;
-    }
+.character-image-count {
+    margin-top: 20px;
+    color: var(--muted);
+    font: 9px/1.6 'DM Mono', monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
 
-    .count {
-        color: var(--muted);
-        white-space: nowrap;
-    }
+.character-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    height: 360px;
+    max-height: 360px;
+    min-width: 0;
+    overflow: hidden;
+}
 
+.character-card {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    height: 360px;
+    max-width: none;
+    cursor: pointer;
+    outline-offset: 4px;
+}
 
-    /* ============================================================
-       DISPLAY CONTROLS
-    ============================================================ */
+.character-card .image-wrap {
+    position: relative;
+    flex: 0 0 315px;
+    width: 100%;
+    height: 315px;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    background: transparent;
+}
 
-    .display-controls {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 5px;
-        padding: 13px 0;
-        border-bottom: 1px solid var(--line);
-    }
+.character-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center;
+    transition: transform 250ms;
+}
 
-    .display-label {
-        margin-right: 9px;
-        color: var(--muted);
-        font: 9px 'DM Mono', monospace;
-        letter-spacing: .07em;
-    }
+.character-card h4 {
+    flex: 0 0 auto;
+    margin: 8px 0 3px;
+    font: 500 10px/1.4 'Manrope', sans-serif;
+    overflow-wrap: anywhere;
+}
 
-    .density-button {
-        padding: 7px 9px;
-        border: 1px solid transparent;
-        background: transparent;
-        color: var(--muted);
-        font: 9px 'DM Mono', monospace;
-        letter-spacing: .045em;
-        cursor: pointer;
-        transition:
-            background 180ms ease,
-            color 180ms ease,
-            border-color 180ms ease;
-    }
+.character-card .meta {
+    display: block;
+    flex: 0 0 auto;
+    font-size: 8px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
 
-    .density-button:hover {
-        color: var(--ink);
-        border-color: var(--line);
-    }
+.character-empty {
+    width: 100%;
+    padding: 22px;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    font: 10px/1.8 'DM Mono', monospace;
+    text-transform: uppercase;
+}
 
-    .density-button.active {
-        border-color: var(--ink);
-        background: var(--ink);
-        color: var(--paper);
-    }
+.character-card:hover img {
+    transform: scale(1.015);
+}
 
+/* TOOLBAR */
 
-    /* ============================================================
-       COSTUME GRID
-    ============================================================ */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0 20px;
+    border-bottom: 1px solid var(--line);
+}
 
+.filters,
+.right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter {
+    padding: 10px 13px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: .045em;
+    cursor: pointer;
+}
+
+.filter:hover,
+.filter.active {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.search {
+    width: min(230px, 55vw);
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font: 11px 'DM Mono', monospace;
+}
+
+.count {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* DISPLAY CONTROLS */
+
+.display-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.display-label {
+    margin-right: 9px;
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: .07em;
+}
+
+.density-button {
+    padding: 7px 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: .045em;
+    cursor: pointer;
+}
+
+.density-button:hover {
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.density-button.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* COSTUME GRID */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px 12px;
+    padding-top: 20px;
+}
+
+.grid.is-compact {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px 10px;
+}
+
+.grid.is-sheet10 {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 18px 8px;
+}
+
+.card {
+    min-width: 0;
+    cursor: pointer;
+    outline-offset: 4px;
+}
+
+.image-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #e6e4dc;
+    aspect-ratio: 9 / 16;
+}
+
+.image-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 250ms;
+}
+
+.image-wrap.image-missing::after {
+    content: 'IMAGE NOT FOUND';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 7px 5px;
+    background: var(--paper);
+    color: var(--accent);
+    font: 8px 'DM Mono', monospace;
+    text-align: center;
+    letter-spacing: .05em;
+    overflow-wrap: anywhere;
+}
+
+.card:hover img {
+    transform: scale(1.025);
+}
+
+.index {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 7px;
+    background: var(--paper);
+    font: 9px 'DM Mono', monospace;
+}
+
+.open {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    font: 18px 'DM Mono', monospace;
+    opacity: 0;
+}
+
+.card:hover .open,
+.card:focus-visible .open,
+.character-card:hover .open,
+.character-card:focus-visible .open {
+    opacity: 1;
+}
+
+.card h3 {
+    margin: 11px 0 4px;
+    font: 500 13px/1.35 'Manrope', sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.note {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 7px;
+    color: #5b5a54;
+    font: 11px/1.65 'Manrope', sans-serif;
+}
+
+.grid.is-compact .card h3 {
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.grid.is-compact .meta {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 8px;
+}
+
+.grid.is-compact .note {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.grid.is-compact .index {
+    top: 6px;
+    left: 6px;
+    padding: 4px 5px;
+    font-size: 8px;
+}
+
+.grid.is-compact .open {
+    right: 6px;
+    bottom: 6px;
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+}
+
+.grid.is-sheet10 .card h3 {
+    margin: 7px 0 3px;
+    font-size: 9px;
+    line-height: 1.3;
+}
+
+.grid.is-sheet10 .meta {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 7px;
+    line-height: 1.4;
+    letter-spacing: .045em;
+}
+
+.grid.is-sheet10 .note {
+    margin-top: 4px;
+    font-size: 8px;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+}
+
+.grid.is-sheet10 .index {
+    top: 5px;
+    left: 5px;
+    padding: 3px 4px;
+    font-size: 7px;
+}
+
+.grid.is-sheet10 .open {
+    right: 5px;
+    bottom: 5px;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+}
+
+.empty {
+    padding: 70px 0;
+    color: var(--muted);
+    font: 11px/1.8 'DM Mono', monospace;
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 60px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+    color: var(--muted);
+}
+
+/* LIGHTBOX */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(23, 23, 20, .78);
+}
+
+.overlay.is-open {
+    display: flex;
+}
+
+.dialog {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+    width: min(1080px, 100%);
+    max-height: 92vh;
+    overflow: auto;
+    background: var(--paper);
+}
+
+.dialog-image {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    background: #e6e4dc;
+}
+
+.dialog-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 92vh;
+    object-fit: contain;
+}
+
+.nav-lightbox {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #aaa;
+    background: rgba(244, 243, 238, .92);
+    font: 20px 'DM Mono', monospace;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.nav-lightbox:disabled {
+    opacity: .3;
+}
+
+.prev {
+    left: 14px;
+}
+
+.next {
+    right: 14px;
+}
+
+.dialog-content {
+    min-width: 0;
+    padding: 34px 32px;
+}
+
+.dialog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.micro {
+    color: var(--muted);
+}
+
+.close {
+    border: 0;
+    background: none;
+    font: 30px Arial;
+    cursor: pointer;
+}
+
+.dialog-title {
+    margin: 0 0 26px;
+    font: 400 clamp(32px, 4vw, 50px)/.98 'Playfair Display', Georgia, serif;
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 16px;
+}
+
+.detail.full {
+    grid-column: 1 / -1;
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: .08em;
+}
+
+.detail-value {
+    font: 12px/1.7 'Manrope', sans-serif;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1250px) {
     .grid {
-        display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 30px 12px;
-        padding-top: 20px;
     }
 
     .grid.is-compact {
         grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 24px 10px;
     }
 
     .grid.is-sheet10 {
-        grid-template-columns: repeat(10, minmax(0, 1fr));
-        gap: 18px 8px;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
     }
 
-    .card {
-        min-width: 0;
-        cursor: pointer;
-        outline-offset: 4px;
+    .dialog {
+        grid-template-columns: 1fr 1fr;
     }
 
-    .image-wrap {
-        position: relative;
-        overflow: hidden;
-        background: #e6e4dc;
-        aspect-ratio: 9 / 16;
+    .dialog-content {
+        padding: 26px 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    main {
+        padding: 0 16px 48px;
     }
 
-    .image-wrap img {
-        display: block;
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 38px 0 26px;
+    }
+
+    .hero h1 {
+        font-size: clamp(64px, 18vw, 100px);
+    }
+
+    .character-section {
+        padding-top: 38px;
+    }
+
+    .character-block {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 26px 0 30px;
+    }
+
+    .character-info h3 {
+        font-size: 38px;
+    }
+
+    .character-grid {
+        gap: 6px;
+        height: 360px;
+        max-height: 360px;
+    }
+
+    .character-card {
+        height: 360px;
+    }
+
+    .character-card .image-wrap {
+        flex-basis: 315px;
+        height: 315px;
+    }
+
+    .character-card h4 {
+        font-size: 8px;
+    }
+
+    .character-card .meta {
+        font-size: 7px;
+    }
+
+    .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filters,
+    .right {
         width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 250ms;
     }
 
-    .image-wrap.image-missing::after {
-        content: 'IMAGE NOT FOUND';
-        position: absolute;
-        left: 8px;
-        right: 8px;
-        bottom: 8px;
-        padding: 7px 5px;
-        background: var(--paper);
-        color: var(--accent);
-        font: 8px 'DM Mono', monospace;
-        text-align: center;
-        letter-spacing: .05em;
-        overflow-wrap: anywhere;
+    .right {
+        justify-content: space-between;
     }
 
-    .card:hover img {
-        transform: scale(1.025);
+    .search {
+        flex: 1;
+        width: auto;
     }
 
-    .index {
-        position: absolute;
+    .display-controls {
+        gap: 3px;
+    }
+
+    .display-label {
+        width: 100%;
+        margin-bottom: 3px;
+    }
+
+    .density-button {
+        padding: 7px 8px;
+        font-size: 8px;
+    }
+
+    .grid,
+    .grid.is-compact,
+    .grid.is-sheet10 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 9px;
+    }
+
+    .grid.is-compact .card h3 {
+        font-size: 12px;
+    }
+
+    .grid.is-compact .meta,
+    .grid.is-sheet10 .meta {
+        flex-direction: row;
+        gap: 8px;
+        font-size: 8px;
+    }
+
+    .grid.is-sheet10 .card h3 {
+        font-size: 12px;
+        margin: 11px 0 4px;
+    }
+
+    .grid.is-sheet10 .note {
+        font-size: 10px;
+    }
+
+    .grid.is-sheet10 .index {
         top: 10px;
         left: 10px;
         padding: 5px 7px;
-        background: var(--paper);
-        font: 9px 'DM Mono', monospace;
+        font-size: 9px;
     }
 
-    .open {
-        position: absolute;
+    .grid.is-sheet10 .open {
         right: 10px;
         bottom: 10px;
         width: 30px;
         height: 30px;
-        display: grid;
-        place-items: center;
-        background: var(--paper);
-        font: 18px 'DM Mono', monospace;
-        opacity: 0;
-    }
-
-    .card:hover .open,
-    .card:focus-visible .open {
-        opacity: 1;
+        font-size: 18px;
     }
 
     .card h3 {
-        margin: 11px 0 4px;
-        font: 500 13px/1.35 'Manrope', sans-serif;
-        overflow-wrap: anywhere;
-    }
-
-    .meta {
-        display: flex;
-        justify-content: space-between;
-        gap: 8px;
-        color: var(--muted);
-        font-size: 9px;
-    }
-
-    .note {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        margin-top: 7px;
-        color: #5b5a54;
-        font: 11px/1.65 'Manrope', sans-serif;
-    }
-
-    /* Compact card typography */
-
-    .grid.is-compact .card h3 {
-        font-size: 11px;
-        line-height: 1.3;
-    }
-
-    .grid.is-compact .meta {
-        flex-direction: column;
-        gap: 2px;
-        font-size: 8px;
-    }
-
-    .grid.is-compact .note {
-        font-size: 10px;
-        line-height: 1.5;
-    }
-
-    .grid.is-compact .index {
-        top: 6px;
-        left: 6px;
-        padding: 4px 5px;
-        font-size: 8px;
-    }
-
-    .grid.is-compact .open {
-        right: 6px;
-        bottom: 6px;
-        width: 24px;
-        height: 24px;
-        font-size: 14px;
-    }
-
-    /* 10-up typography */
-
-    .grid.is-sheet10 .card h3 {
-        margin: 7px 0 3px;
-        font-size: 9px;
-        line-height: 1.3;
-    }
-
-    .grid.is-sheet10 .meta {
-        flex-direction: column;
-        gap: 1px;
-        font-size: 7px;
-        line-height: 1.4;
-        letter-spacing: .045em;
-    }
-
-    .grid.is-sheet10 .note {
-        margin-top: 4px;
-        font-size: 8px;
-        line-height: 1.45;
-        -webkit-line-clamp: 2;
-    }
-
-    .grid.is-sheet10 .index {
-        top: 5px;
-        left: 5px;
-        padding: 3px 4px;
-        font-size: 7px;
-    }
-
-    .grid.is-sheet10 .open {
-        right: 5px;
-        bottom: 5px;
-        width: 20px;
-        height: 20px;
         font-size: 12px;
     }
 
-    .empty {
-        padding: 70px 0;
-        color: var(--muted);
-        font: 11px/1.8 'DM Mono', monospace;
+    .open {
+        opacity: 1;
     }
-
-
-    /* ============================================================
-       FOOTER
-    ============================================================ */
 
     .footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        margin-top: 60px;
-        padding-top: 14px;
-        border-top: 1px solid var(--ink);
-        color: var(--muted);
-    }
-
-
-    /* ============================================================
-       LIGHTBOX
-    ============================================================ */
-
-    .overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 20000;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        background: rgba(23, 23, 20, .78);
-    }
-
-    .overlay.is-open {
-        display: flex;
+        flex-direction: column;
+        gap: 5px;
     }
 
     .dialog {
-        display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
-        width: min(1080px, 100%);
-        max-height: 92vh;
-        overflow: auto;
-        background: var(--paper);
+        display: block;
+        max-height: 94vh;
     }
 
     .dialog-image {
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 420px;
-        background: #e6e4dc;
+        height: 36vh;
+        min-height: 180px;
     }
 
     .dialog-image img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        max-height: 92vh;
-        object-fit: contain;
-    }
-
-    .nav-lightbox {
-        position: absolute;
-        top: 50%;
-        z-index: 2;
-        width: 42px;
-        height: 42px;
-        border: 1px solid #aaa;
-        background: rgba(244, 243, 238, .92);
-        font: 20px 'DM Mono', monospace;
-        cursor: pointer;
-        transform: translateY(-50%);
-    }
-
-    .nav-lightbox:disabled {
-        opacity: .3;
-    }
-
-    .prev {
-        left: 14px;
-    }
-
-    .next {
-        right: 14px;
+        max-height: 36vh;
     }
 
     .dialog-content {
-        min-width: 0;
-        padding: 34px 32px;
-    }
-
-    .dialog-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 24px;
-    }
-
-    .micro {
-        color: var(--muted);
-    }
-
-    .close {
-        border: 0;
-        background: none;
-        font: 30px Arial;
-        cursor: pointer;
+        padding: 22px 18px;
     }
 
     .dialog-title {
-        margin: 0 0 26px;
-        font: 400 clamp(32px, 4vw, 50px)/.98 'Playfair Display', Georgia, serif;
-        letter-spacing: -.045em;
-        overflow-wrap: anywhere;
+        font-size: 38px;
     }
 
     .details {
-        display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 18px 16px;
     }
+}
 
-    .detail.full {
-        grid-column: 1 / -1;
+/* REMOVE IMAGE SHADOWS AND DROP-SHADOWS */
+
+img,
+.image-wrap,
+.image-wrap img,
+.character-card,
+.character-card img,
+.card,
+.card img,
+.dialog-image,
+.dialog-image img {
+    box-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
-
-    .detail-label {
-        display: block;
-        margin-bottom: 5px;
-        color: var(--muted);
-        font: 9px 'DM Mono', monospace;
-        letter-spacing: .08em;
-    }
-
-    .detail-value {
-        font: 12px/1.7 'Manrope', sans-serif;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-    }
-
-
-    /* ============================================================
-       TABLET
-    ============================================================ */
-
-    @media (max-width: 1250px) {
-        .grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-
-        .grid.is-compact {
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-        }
-
-        .grid.is-sheet10 {
-            grid-template-columns: repeat(8, minmax(0, 1fr));
-        }
-
-        .dialog {
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .dialog-content {
-            padding: 26px 22px;
-        }
-    }
-
-
-    /* ============================================================
-       MOBILE
-    ============================================================ */
-
-    @media (max-width: 700px) {
-        main {
-            padding: 0 16px 48px;
-        }
-
-        .hero {
-            grid-template-columns: 1fr;
-            gap: 24px;
-            padding: 38px 0 26px;
-        }
-
-        .hero h1 {
-            font-size: clamp(64px, 18vw, 100px);
-        }
-
-        .toolbar {
-            align-items: flex-start;
-            flex-direction: column;
-        }
-
-        .filters,
-        .right {
-            width: 100%;
-        }
-
-        .right {
-            justify-content: space-between;
-        }
-
-        .search {
-            flex: 1;
-            width: auto;
-        }
-
-        .display-controls {
-            gap: 3px;
-        }
-
-        .display-label {
-            width: 100%;
-            margin-bottom: 3px;
-        }
-
-        .density-button {
-            padding: 7px 8px;
-            font-size: 8px;
-        }
-
-        .grid,
-        .grid.is-compact,
-        .grid.is-sheet10 {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px 9px;
-        }
-
-        .grid.is-compact .card h3 {
-            font-size: 12px;
-        }
-
-        .grid.is-compact .meta,
-        .grid.is-sheet10 .meta {
-            flex-direction: row;
-            gap: 8px;
-            font-size: 8px;
-        }
-
-        .grid.is-sheet10 .card h3 {
-            font-size: 12px;
-            margin: 11px 0 4px;
-        }
-
-        .grid.is-sheet10 .note {
-            font-size: 10px;
-        }
-
-        .grid.is-sheet10 .index {
-            top: 10px;
-            left: 10px;
-            padding: 5px 7px;
-            font-size: 9px;
-        }
-
-        .grid.is-sheet10 .open {
-            right: 10px;
-            bottom: 10px;
-            width: 30px;
-            height: 30px;
-            font-size: 18px;
-        }
-
-        .card h3 {
-            font-size: 12px;
-        }
-
-        .open {
-            opacity: 1;
-        }
-
-        .footer {
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .dialog {
-            display: block;
-            max-height: 94vh;
-        }
-
-        .dialog-image {
-            height: 36vh;
-            min-height: 180px;
-        }
-
-        .dialog-image img {
-            max-height: 36vh;
-        }
-
-        .dialog-content {
-            padding: 22px 18px;
-        }
-
-        .dialog-title {
-            font-size: 38px;
-        }
-
-        .details {
-            grid-template-columns: 1fr 1fr;
-        }
-    }
-
-
-    /* ============================================================
-       REDUCED MOTION
-    ============================================================ */
-
-    @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-            transition: none !important;
-            scroll-behavior: auto !important;
-        }
-    }
-    </style>
+}
+</style>
 </head>
 
 <body>
 
 <main>
+
+    <!-- INTRODUCTION -->
 
     <section class="hero">
 
@@ -724,53 +864,57 @@
         </div>
 
         <div class="copy">
-
-            <h3>
-                Costume Notes for characters’ wardrobes,
-                silhouettes, textures, and transformations.
-            </h3>
+            <h3>Costume notes for character wardrobes, silhouettes, textures, and transformations.</h3>
 
             <p>
-                Costumes should feel worn in, used, thrifted.<br><br>
-                Interior Clothing: Essentials: Thin, light, neutral colors showing skin and suggesting physicality and giving intimacy with characters. These are mainly rehearsal clothes with layers that bridge interior/exterior for scenes inside that aren't rehearsal scenes. Hightened styling of the same clothes for dance numbers.<br><br>
-                Exterior: Big, bulky, oversized, texture and controlled color: Dramatic silhouettes in cold exterior situations, ensuring warmth and contrasting visibility against brown/white(snow).<br><br>
-                Jonah and Production/Camera Crew wear mainly black clothing to contrast with the main cast. The black clothing is also a visual cue for the audience to identify them as a behind-the-scenes group. Use variation with: blue denim jeans, dark colored shirts/layers. For exteriors a wider allowance.
-            </p>
+                Costumes should feel worn in, used, and thrifted.
 
+                Interior clothing should feel light, neutral, and close to the body. Rehearsal clothes and layered essentials should suggest physicality and intimacy. Dance numbers can heighten the styling of these same clothes.
+
+                Exterior clothing should be big, bulky, oversized, and textured, with controlled color and dramatic silhouettes. Clothing should suggest warmth and contrast against brown landscapes and snow.
+
+                Production and camera crew wear mainly black to distinguish them from the cast and remain visually unobtrusive. Blue denim, dark shirts, layers, turtlenecks, and stripes provide variation.
+            </p>
         </div>
 
     </section>
 
 
-    <!-- TOOLBAR -->
+    <!-- CHARACTER BREAKDOWN -->
+
+    <section class="character-section" id="characterBreakdowns">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-label">WARDROBE / CHARACTER STUDIES</div>
+                <h2>Character Breakdown</h2>
+            </div>
+
+            <div class="section-label">COSTUME REFERENCES</div>
+        </div>
+
+        <div id="characterSections"></div>
+
+    </section>
+
+
+    <!-- COSTUME ARCHIVE -->
 
     <section class="toolbar" aria-label="Costume controls">
 
         <div class="filters">
 
-            <button class="filter active" data-filter="all">
-                ALL COSTUMES
-            </button>
-
-            <button class="filter" data-filter="character">
-                CHARACTER
-            </button>
-
-            <button class="filter" data-filter="dancewear">
-                DANCEWEAR
-            </button>
-
-            <button class="filter" data-filter="other">
-                OTHER
-            </button>
-
-            <button class="filter" data-filter="we-are-who-we-are">
-                We Are Who We Are
-            </button>
-            
-                        <button class="filter" data-filter="big">
-                BIG
-            </button>
+            <button class="filter active" data-filter="all">ALL COSTUMES</button>
+            <button class="filter" data-filter="lucy">LUCY</button>
+            <button class="filter" data-filter="frankie">FRANKIE</button>
+            <button class="filter" data-filter="jude">JUDE</button>
+            <button class="filter" data-filter="jonah">JONAH</button>
+            <button class="filter" data-filter="zane">ZANE</button>
+            <button class="filter" data-filter="kim">KIM</button>
+            <button class="filter" data-filter="bodhi">BODHI</button>
+            <button class="filter" data-filter="dancewear">DANCEWEAR</button>
+            <button class="filter" data-filter="we-are-who-we-are">WE ARE WHO WE ARE</button>
+            <button class="filter" data-filter="big">BIG</button>
 
         </div>
 
@@ -784,9 +928,7 @@
                 aria-label="Search costumes"
             >
 
-            <span class="count" id="count">
-                1 COSTUME
-            </span>
+            <span class="count" id="count">0 COSTUMES</span>
 
         </div>
 
@@ -799,46 +941,22 @@
 
         <span class="display-label">DISPLAY</span>
 
-        <button
-            class="density-button active"
-            type="button"
-            data-density="editorial"
-            aria-pressed="true"
-        >
+        <button class="density-button" type="button" data-density="editorial" aria-pressed="false">
             4-UP PLATES
         </button>
 
-        <button
-            class="density-button"
-            type="button"
-            data-density="compact"
-            aria-pressed="false"
-        >
+        <button class="density-button" type="button" data-density="compact" aria-pressed="false">
             6-UP SHEET
         </button>
 
-        <button
-            class="density-button"
-            type="button"
-            data-density="sheet10"
-            aria-pressed="false"
-        >
+        <button class="density-button active" type="button" data-density="sheet10" aria-pressed="true">
             10-UP SHEET
         </button>
 
     </div>
 
 
-    <!-- COSTUME GRID -->
-
-    <section
-        class="grid"
-        id="grid"
-        aria-label="Costume references"
-    ></section>
-
-
-    <!-- EMPTY STATE -->
+    <section class="grid is-sheet10" id="grid" aria-label="Costume references"></section>
 
     <div class="empty" id="empty" hidden>
         NO COSTUMES MATCH THIS SEARCH.<br>
@@ -851,7 +969,6 @@
     <footer class="footer">
 
         <span>DANCE DIVISION / COSTUMES</span>
-
         <span>WARDROBE ARCHIVE / 2026</span>
 
         <a href="index.html" style="color:inherit;text-decoration:none">
@@ -865,41 +982,17 @@
 
 <!-- LIGHTBOX -->
 
-<div
-    class="overlay"
-    id="overlay"
-    aria-hidden="true"
->
+<div class="overlay" id="overlay" aria-hidden="true">
 
-    <section
-        class="dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="dialogTitle"
-    >
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
 
         <div class="dialog-image">
 
-            <button
-                class="nav-lightbox prev"
-                id="prev"
-                aria-label="Previous costume"
-            >
-                ←
-            </button>
+            <button class="nav-lightbox prev" id="prev" aria-label="Previous costume">←</button>
 
-            <img
-                id="dialogImage"
-                alt="Selected costume reference"
-            >
+            <img id="dialogImage" alt="Selected costume reference">
 
-            <button
-                class="nav-lightbox next"
-                id="next"
-                aria-label="Next costume"
-            >
-                →
-            </button>
+            <button class="nav-lightbox next" id="next" aria-label="Next costume">→</button>
 
         </div>
 
@@ -907,23 +1000,13 @@
 
             <div class="dialog-top">
 
-                <span class="micro" id="dialogNumber">
-                    COSTUME 001
-                </span>
+                <span class="micro" id="dialogNumber">COSTUME 001</span>
 
-                <button
-                    class="close"
-                    id="close"
-                    aria-label="Close"
-                >
-                    ×
-                </button>
+                <button class="close" id="close" aria-label="Close">×</button>
 
             </div>
 
-            <h2 class="dialog-title" id="dialogTitle">
-                Costume Reference
-            </h2>
+            <h2 class="dialog-title" id="dialogTitle">Costume Reference</h2>
 
             <div class="details" id="details"></div>
 
@@ -934,23 +1017,63 @@
 </div>
 
 
-<!-- COSTUME ARCHIVE JAVASCRIPT -->
-
 <script>
 (() => {
 
     'use strict';
 
-    /* ELEMENTS & STATE */
-
     const $ = id => document.getElementById(id);
 
     let costumes = [];
     let filtered = [];
+    let lightboxItems = [];
 
     let filter = 'all';
-    let current = null;
-    let density = 'editorial';
+    let currentIndex = 0;
+    let density = 'sheet10';
+
+    const MAX_CHARACTER_IMAGES = 5;
+
+
+    /* CHARACTER PROFILES */
+
+    const characters = [
+        {
+            id: 'lucy',
+            name: 'Lucy',
+            description: 'Very concerned and interested in trying to be cool. She play-acts at everything while also being conflicted. She is refusing her essence and clinging to fantasy.'
+        },
+        {
+            id: 'frankie',
+            name: 'Frankie',
+            description: 'Unconcerned with fashion trends, but playful, comfortable, and cohesive.'
+        },
+        {
+            id: 'jonah',
+            name: 'Jonah',
+            description: 'Attempting to assert authority. Godard and French New Wave references. Jonah is acting like an idea of what it means to make a movie — a kind of Nouvelle Vague self-image.'
+        },
+        {
+            id: 'jude',
+            name: 'Jude',
+            description: 'Sexy, but carelessly so — “Oh, I’m taking off my shirt, no big deal.” A slightly sporty aspect, but secretly very poetic and sensitive.'
+        },
+        {
+            id: 'zane',
+            name: 'Zane',
+            description: 'Wardrobe direction to be developed.'
+        },
+        {
+            id: 'kim',
+            name: 'Kim',
+            description: 'Dresses especially young.Starts out a mess and a clueless dresser, but begins copying Frankie and Lucy. We should see her looking at them and touching their clothes. Her style becomes eclectic and odd — our humorous character — while maintaining an elevated quality, even at the beginning.'
+        },
+        {
+            id: 'bodhi',
+            name: 'Bodhi',
+            description: 'Cool, effortlessly grounded, and a musician. Good Will chic: spending little time on clothes but instinctively knowing what works.'
+        }
+    ];
 
 
     /* UTILITIES */
@@ -966,12 +1089,89 @@
     }
 
 
+    function imageId(costume) {
+        const path = String(costume.image || '');
+        const filename = path.split('/').pop() || '';
+        return filename.replace(/\.[^.]+$/, '');
+    }
+
+
+    function imageTitle(costume) {
+        return imageId(costume).replace(/_/g, ' ').toUpperCase();
+    }
+
+
+    function categories(value) {
+        if (Array.isArray(value)) return value;
+        if (value && typeof value === 'object') return Object.values(value);
+        return value ? [value] : [];
+    }
+
+
     function cat(value) {
-        return {
-            character: 'CHARACTER',
-            dancewear: 'DANCEWEAR',
-            other: 'OTHER'
-        }[value] || 'COSTUME';
+        return categories(value)
+            .map(item => String(item).trim())
+            .filter(Boolean)
+            .map(item => {
+                const labels = {
+                    character: 'CHARACTER',
+                    dancewear: 'DANCEWEAR',
+                    other: 'OTHER'
+                };
+
+                return labels[item.toLowerCase()] || item.replace(/-/g, ' ').toUpperCase();
+            })
+            .join(', ');
+    }
+
+
+    function categoryMatches(value, selected) {
+        return categories(value).some(
+            item => String(item).toLowerCase() === selected.toLowerCase()
+        );
+    }
+
+
+    function belongsToCharacter(costume, characterId) {
+
+        const assignedCharacter = categories(costume.character)
+            .map(item => String(item).trim().toLowerCase());
+
+        if (assignedCharacter.includes(characterId)) {
+            return true;
+        }
+
+        return categories(costume.category).some(
+            item => String(item).trim().toLowerCase() === characterId
+        );
+    }
+
+
+    /*
+     * Attach image errors programmatically.
+     * This works inside the private script scope and does not rely
+     * on inline HTML event handlers.
+     */
+
+    function attachImageErrors(container) {
+
+        container.querySelectorAll('img').forEach(img => {
+
+            img.addEventListener('error', () => {
+
+                const wrapper = img.closest('.image-wrap');
+
+                if (wrapper) {
+                    wrapper.classList.add('image-missing');
+                }
+
+                img.style.opacity = '.12';
+                img.alt = 'Image not found: ' + img.getAttribute('src');
+
+            }, { once: true });
+
+        });
+
     }
 
 
@@ -983,10 +1183,7 @@
 
         density = value;
 
-        grid.classList.remove(
-            'is-compact',
-            'is-sheet10'
-        );
+        grid.classList.remove('is-compact', 'is-sheet10');
 
         if (density === 'compact') {
             grid.classList.add('is-compact');
@@ -1009,107 +1206,219 @@
 
 
     document.querySelectorAll('[data-density]').forEach(button => {
-
         button.addEventListener('click', () => {
             setDensity(button.dataset.density);
         });
-
     });
 
 
-    /* RENDER COSTUME GRID */
+    /* CHARACTER BREAKDOWN RENDERING */
+
+    function renderCharacters() {
+
+        $('characterSections').innerHTML = characters.map((character, index) => {
+
+            const assigned = costumes.filter(costume =>
+                belongsToCharacter(costume, character.id)
+            );
+
+            /*
+             * Display no more than five images in the character row.
+             * The lightbox still receives the complete assigned collection.
+             */
+
+            const visibleImages = assigned.slice(0, MAX_CHARACTER_IMAGES);
+
+            const images = visibleImages.map(costume => {
+
+                const costumeIndex = costumes.indexOf(costume);
+                const title = imageTitle(costume);
+
+                return `
+                    <article
+                        class="character-card"
+                        tabindex="0"
+                        role="button"
+                        data-costume-index="${costumeIndex}"
+                        aria-label="View ${esc(title)}"
+                    >
+
+                        <div class="image-wrap">
+
+                            <img
+                                src="${esc(costume.image)}"
+                                alt="${esc(title)}"
+                                loading="lazy"
+                            >
+
+                            <span class="open">↗</span>
+
+                        </div>
+
+                        <h4>${esc(title)}</h4>
+
+                        <div class="meta">
+                            ${esc(cat(costume.category))}
+                        </div>
+
+                    </article>
+                `;
+
+            }).join('');
+
+
+            const countLabel = assigned.length > MAX_CHARACTER_IMAGES
+                ? `SHOWING ${MAX_CHARACTER_IMAGES} OF ${assigned.length} ASSIGNED IMAGES`
+                : `${assigned.length} ASSIGNED COSTUME ${assigned.length === 1 ? 'IMAGE' : 'IMAGES'}`;
+
+
+            return `
+                <article class="character-block" id="character-${esc(character.id)}">
+
+                    <div class="character-info">
+
+                        <div class="character-number">
+                            CHARACTER ${String(index + 1).padStart(2, '0')}
+                        </div>
+
+                        <h3>${esc(character.name)}</h3>
+
+                        <div class="character-description">
+                            ${esc(character.description)}
+                        </div>
+
+                        <div class="character-image-count">
+                            ${countLabel}
+                        </div>
+
+                    </div>
+
+                    <div class="character-grid">
+
+                        ${
+                            images ||
+                            `<div class="character-empty">NO COSTUME IMAGES ASSIGNED TO ${esc(character.name.toUpperCase())} YET.</div>`
+                        }
+
+                    </div>
+
+                </article>
+            `;
+
+        }).join('');
+
+
+        $('characterSections').querySelectorAll('.character-card').forEach(card => {
+
+            const open = () => {
+
+                const index = Number(card.dataset.costumeIndex);
+                const costume = costumes[index];
+
+                const characterId = card.closest('.character-block')
+                    .id.replace('character-', '');
+
+                const group = costumes.filter(item =>
+                    belongsToCharacter(item, characterId)
+                );
+
+                show(costume, group);
+
+            };
+
+            card.addEventListener('click', open);
+
+            card.addEventListener('keydown', e => {
+
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    open();
+                }
+
+            });
+
+        });
+
+        attachImageErrors($('characterSections'));
+
+    }
+
+
+    /* COSTUME ARCHIVE GRID */
 
     function render() {
 
         const query = $('search').value.trim().toLowerCase();
 
-        filtered = costumes.filter(c => {
+        filtered = costumes.filter(costume => {
 
             const matchesFilter =
                 filter === 'all' ||
-                c.category === filter;
+                categoryMatches(costume.category, filter) ||
+                belongsToCharacter(costume, filter);
 
             const searchable = [
-                c.title,
-                c.character,
-                c.episode,
-                c.category,
-                c.designer,
-                c.palette,
-                c.notes,
-                c.image
-            ].join(' ').toLowerCase();
+                imageTitle(costume),
+                costume.character,
+                cat(costume.category),
+                costume.notes,
+                costume.image
+            ].flat().join(' ').toLowerCase();
 
-            const matchesSearch = searchable.includes(query);
-
-            return matchesFilter && matchesSearch;
+            return matchesFilter && searchable.includes(query);
 
         });
 
 
-        $('grid').innerHTML = filtered.map(c => {
+        $('grid').innerHTML = filtered.map(costume => {
 
-            const index = costumes.findIndex(
-                x => x.id === c.id
-            ) + 1;
+            const index = costumes.indexOf(costume) + 1;
+            const title = imageTitle(costume);
 
             return `
-
                 <article
                     class="card"
                     tabindex="0"
                     role="button"
-                    data-id="${esc(c.id)}"
-                    aria-label="View ${esc(c.title)}"
+                    data-costume-index="${costumes.indexOf(costume)}"
+                    aria-label="View ${esc(title)}"
                 >
 
                     <div class="image-wrap">
 
                         <img
-                            src="${esc(c.image)}"
-                            alt="${esc(c.title)}"
+                            src="${esc(costume.image)}"
+                            alt="${esc(title)}"
                             loading="lazy"
-                            onerror="
-                                this.style.opacity='.12';
-                                this.closest('.image-wrap').classList.add('image-missing');
-                                this.alt='Image not found: '+this.getAttribute('src')
-                            "
                         >
 
                         <span class="index">
                             ${String(index).padStart(3, '0')}
                         </span>
 
-                        <span class="open">
-                            ↗
-                        </span>
+                        <span class="open">↗</span>
 
                     </div>
 
-                    <h3>
-                        ${esc(c.title || 'Untitled costume')}
-                    </h3>
+                    <h3>${esc(title)}</h3>
 
                     <div class="meta">
 
-                        <span>
-                            ${esc(cat(c.category))}
-                        </span>
+                        <span>${esc(cat(costume.category))}</span>
 
                         <span>
-                            ${esc(c.character || c.episode || 'NO CHARACTER ASSIGNED')}
+                            ${esc(categories(costume.character).join(', ') || 'NO CHARACTER ASSIGNED')}
                         </span>
 
                     </div>
 
                     ${
-                        c.notes
-                            ? `<p class="note">${esc(c.notes)}</p>`
+                        costume.notes
+                            ? `<p class="note">${esc(costume.notes)}</p>`
                             : ''
                     }
 
                 </article>
-
             `;
 
         }).join('');
@@ -1121,15 +1430,16 @@
         $('empty').hidden = filtered.length > 0;
 
 
-        /* CARD INTERACTIONS */
+        $('grid').querySelectorAll('.card').forEach(card => {
 
-        $('grid').querySelectorAll('.card').forEach(el => {
+            const open = () => {
+                const index = Number(card.dataset.costumeIndex);
+                show(costumes[index], filtered);
+            };
 
-            const open = () => show(el.dataset.id);
+            card.addEventListener('click', open);
 
-            el.addEventListener('click', open);
-
-            el.addEventListener('keydown', e => {
+            card.addEventListener('keydown', e => {
 
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
@@ -1140,51 +1450,42 @@
 
         });
 
+        attachImageErrors($('grid'));
+
     }
 
 
-    /* UPDATE LIGHTBOX CONTENT */
+    /* LIGHTBOX */
 
     function update() {
 
-        const index = filtered.findIndex(
-            c => c.id === current
-        );
+        if (!lightboxItems.length || currentIndex < 0 || currentIndex >= lightboxItems.length) {
+            return;
+        }
 
-        if (index < 0) return;
-
-        const c = filtered[index];
-
+        const costume = lightboxItems[currentIndex];
+        const title = imageTitle(costume);
 
         $('dialogNumber').textContent =
             'COSTUME ' +
-            String(
-                costumes.findIndex(x => x.id === c.id) + 1
-            ).padStart(3, '0');
+            String(costumes.indexOf(costume) + 1).padStart(3, '0');
 
-        $('dialogImage').src = c.image || '';
-        $('dialogImage').alt = c.title || 'Costume reference';
+        $('dialogImage').src = costume.image || '';
+        $('dialogImage').alt = title;
 
-        $('dialogTitle').textContent =
-            c.title || 'Untitled costume';
+        $('dialogTitle').textContent = title;
 
 
         const rows = [
-            ['CHARACTER', c.character],
-            ['EPISODE / SCENE', c.episode],
-            ['CATEGORY', cat(c.category)],
-            ['DESIGNER', c.designer],
-            ['COLOR PALETTE / TEXTURE', c.palette],
-            ['COSTUME NOTES', c.notes]
+            ['CHARACTER', categories(costume.character).join(', ')],
+            ['CATEGORY', cat(costume.category)],
+            ['COSTUME NOTES', costume.notes]
         ];
 
 
         $('details').innerHTML = rows
-
             .filter(row => String(row[1] || '').trim())
-
             .map(row => `
-
                 <div class="detail ${row[0] === 'COSTUME NOTES' ? 'full' : ''}">
 
                     <span class="detail-label">
@@ -1196,11 +1497,8 @@
                     </div>
 
                 </div>
-
             `)
-
             .join('')
-
             || `
                 <div class="detail full">
                     <div class="detail-value">
@@ -1210,17 +1508,26 @@
             `;
 
 
-        $('prev').disabled = index === 0;
-        $('next').disabled = index === filtered.length - 1;
+        $('prev').disabled = currentIndex === 0;
+        $('next').disabled = currentIndex === lightboxItems.length - 1;
 
     }
 
 
-    /* OPEN LIGHTBOX */
+    function show(costume, collection) {
 
-    function show(id) {
+        if (!costume || !collection || !collection.length) return;
 
-        current = id;
+        lightboxItems = collection;
+
+        /*
+         * Find the actual object in the selected collection.
+         * This avoids relying on image filenames, which may repeat.
+         */
+
+        currentIndex = lightboxItems.indexOf(costume);
+
+        if (currentIndex < 0) return;
 
         update();
 
@@ -1232,8 +1539,6 @@
     }
 
 
-    /* CLOSE LIGHTBOX */
-
     function close() {
 
         $('overlay').classList.remove('is-open');
@@ -1243,55 +1548,40 @@
 
         $('dialogImage').src = '';
 
-        current = null;
+        currentIndex = 0;
+        lightboxItems = [];
 
     }
 
-
-    /* LIGHTBOX NAVIGATION */
 
     function move(direction) {
 
-        const index = filtered.findIndex(
-            c => c.id === current
-        );
+        const nextIndex = currentIndex + direction;
 
-        const costume = filtered[index + direction];
-
-        if (costume) {
-            current = costume.id;
-            update();
+        if (nextIndex < 0 || nextIndex >= lightboxItems.length) {
+            return;
         }
+
+        currentIndex = nextIndex;
+        update();
 
     }
 
 
-    /* LIGHTBOX BUTTONS */
-
     $('close').addEventListener('click', close);
-
     $('prev').addEventListener('click', () => move(-1));
-
     $('next').addEventListener('click', () => move(1));
 
 
-    /* CLOSE WHEN CLICKING OUTSIDE DIALOG */
-
     $('overlay').addEventListener('click', e => {
-
-        if (e.target === $('overlay')) {
-            close();
-        }
-
+        if (e.target === $('overlay')) close();
     });
 
 
-    /* SEARCH */
+    /* SEARCH & FILTERS */
 
     $('search').addEventListener('input', render);
 
-
-    /* CATEGORY FILTERS */
 
     document.querySelectorAll('[data-filter]').forEach(button => {
 
@@ -1300,12 +1590,7 @@
             filter = button.dataset.filter;
 
             document.querySelectorAll('[data-filter]').forEach(item => {
-
-                item.classList.toggle(
-                    'active',
-                    item === button
-                );
-
+                item.classList.toggle('active', item === button);
             });
 
             render();
@@ -1315,133 +1600,132 @@
     });
 
 
-    /* KEYBOARD CONTROLS */
+    /* KEYBOARD */
 
     document.addEventListener('keydown', e => {
+
+        if (!$('overlay').classList.contains('is-open')) return;
 
         if (e.key === 'Escape') {
             close();
         }
 
-        if ($('overlay').classList.contains('is-open')) {
+        if (e.key === 'ArrowLeft') {
+            move(-1);
+        }
 
-            if (e.key === 'ArrowLeft') {
-                move(-1);
-            }
-
-            if (e.key === 'ArrowRight') {
-                move(1);
-            }
-
+        if (e.key === 'ArrowRight') {
+            move(1);
         }
 
     });
 
 
-    /* TOUCH / SWIPE NAVIGATION */
+    /* TOUCH / SWIPE */
 
     let startX = 0;
+    let startY = 0;
 
     $('overlay').addEventListener('touchstart', e => {
         startX = e.changedTouches[0].clientX;
+        startY = e.changedTouches[0].clientY;
     }, { passive: true });
 
     $('overlay').addEventListener('touchend', e => {
 
-        const distance =
-            e.changedTouches[0].clientX - startX;
+        const distanceX = e.changedTouches[0].clientX - startX;
+        const distanceY = e.changedTouches[0].clientY - startY;
 
-        if (Math.abs(distance) > 50) {
-            move(distance < 0 ? 1 : -1);
+        if (Math.abs(distanceX) > 50 && Math.abs(distanceX) > Math.abs(distanceY)) {
+            move(distanceX < 0 ? 1 : -1);
         }
 
     }, { passive: true });
 
 
-    /* MOUSE WHEEL NAVIGATION */
+    /* MOUSE WHEEL */
 
-    let lock = false;
+    let wheelLock = false;
 
     $('overlay').addEventListener('wheel', e => {
 
         if (
             !$('overlay').classList.contains('is-open') ||
-            lock
+            wheelLock
         ) {
             return;
         }
 
         e.preventDefault();
 
-        lock = true;
+        wheelLock = true;
 
         move(e.deltaY > 0 ? 1 : -1);
 
         setTimeout(() => {
-            lock = false;
+            wheelLock = false;
         }, 300);
 
     }, { passive: false });
 
 
-    /* LOAD COSTUME DATA */
+    /* LOAD JSON */
 
     fetch('./costumes.json', {
         cache: 'no-store'
     })
 
-        .then(response => {
+    .then(response => {
 
-            if (!response.ok) {
-                throw new Error(
-                    'costumes.json could not be loaded (HTTP ' +
-                    response.status +
-                    '). Check that it is beside costumes.html.'
-                );
-            }
-
-            return response.json();
-
-        })
-
-        .then(data => {
-
-            if (!Array.isArray(data.costumes)) {
-                throw new Error(
-                    'costumes.json must contain a costumes array.'
-                );
-            }
-
-            costumes = data.costumes;
-
-            render();
-
-            console.info(
-                'Costume archive loaded:',
-                costumes.length,
-                'references.'
+        if (!response.ok) {
+            throw new Error(
+                'costumes.json could not be loaded (HTTP ' +
+                response.status +
+                '). Check that it is beside costumes.html.'
             );
+        }
 
-        })
+        return response.json();
 
-        .catch(error => {
+    })
 
-            console.error(
-                'Costume archive loading failed:',
-                error
+    .then(data => {
+
+        if (!Array.isArray(data.costumes)) {
+            throw new Error(
+                'costumes.json must contain a costumes array.'
             );
+        }
 
-            costumes = [];
+        costumes = data.costumes.filter(costume => costume.image);
 
-            render();
+        setDensity('sheet10');
 
-            $('empty').hidden = false;
+        renderCharacters();
+        render();
 
-            $('empty').textContent =
-                'COSTUME ARCHIVE COULD NOT LOAD: ' +
-                error.message;
+        console.info(
+            'Costume archive loaded:',
+            costumes.length,
+            'references.'
+        );
 
-        });
+    })
+
+    .catch(error => {
+
+        console.error('Costume archive loading failed:', error);
+
+        costumes = [];
+
+        $('characterSections').innerHTML = '';
+        render();
+
+        $('empty').hidden = false;
+        $('empty').textContent =
+            'COSTUME ARCHIVE COULD NOT LOAD: ' + error.message;
+
+    });
 
 })();
 </script>

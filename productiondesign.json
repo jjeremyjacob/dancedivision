@@ -7,15 +7,38 @@
       "images": [
         {
           "image": "images/productiondesign/general-1.jpg",
-          "title": "General Reference 001"
+          "title": "General Reference 001",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/general-2.jpg",
-          "title": "General Reference 002"
+          "title": "General Reference 002",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/general-3.jpg",
-          "title": "General Reference 003"
+          "title": "General Reference 003",
+          "notes": ""
+        },
+        {
+          "image": "images/productiondesign/general-4.jpg",
+          "title": "General Reference 004",
+          "notes": ""
+        },
+        {
+          "image": "images/productiondesign/general-5.jpg",
+          "title": "General Reference 005",
+          "notes": ""
+        },
+        {
+          "image": "images/productiondesign/general-6.jpg",
+          "title": "General Reference 006",
+          "notes": ""
+        },
+        {
+          "image": "images/productiondesign/general-7.jpg",
+          "title": "General Reference 007",
+          "notes": ""
         }
       ]
     },
@@ -25,63 +48,81 @@
       "images": [
         {
           "image": "images/prddesign-2.jpg",
-          "title": "Lucy's Room Reference 001"
+          "title": "Lucy's Room Reference 001",
+          "notes": ""
         },
         {
           "image": "images/prddesign-4.jpg",
-          "title": "Lucy's Room Reference 002"
+          "title": "Lucy's Room Reference 002",
+          "notes": ""
         },
         {
           "image": "images/prddesign-1.jpg",
-          "title": "Lucy's Room Reference 002"
-        }
-      ],
-      "locationImages": [
+          "title": "Lucy's Room Reference 003",
+          "notes": ""
+        },
         {
           "image": "images/productiondesign/lucy-location-001.jpg",
-          "title": "Lucy's Room Location 001"
+          "title": "Lucy's Room Location 001",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/lucy-location-002.jpg",
-          "title": "Lucy's Room Location 002"
+          "title": "Lucy's Room Location 002",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/lucy-location-003.jpg",
-          "title": "Lucy's Room Location 003"
+          "title": "Lucy's Room Location 003",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/lucy-location-004.jpg",
-          "title": "Lucy's Room Location 004"
+          "title": "Lucy's Room Location 004",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/lucy-location-005.jpg",
-          "title": "Lucy's Room Location 005"
+          "title": "Lucy's Room Location 005",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/lucy-location-006.jpg",
-          "title": "Lucy's Room Location 006"
+          "title": "Lucy's Room Location 006",
+          "notes": "Red bedding"
         },
         {
           "image": "images/productiondesign/lucy-location-007.jpg",
-          "title": "Lucy's Room Location 007"
+          "title": "Lucy's Room Location 007",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/lucy-location-008.jpg",
-          "title": "Lucy's Room Location 008"
+          "title": "Lucy's Room Location 008",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/lucy-location-009.jpg",
-          "title": "Lucy's Room Location 009"
+          "title": "Lucy's Room Location 009",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/lucy-location-010.jpg",
-          "title": "Lucy's Room Location 010"
+          "title": "Lucy's Room Location 010",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/lucy-location-011.jpg",
-          "title": "Lucy's Room Location 011"
+          "title": "Lucy's Room Location 011",
+          "notes": ""
+        },
+        {
+          "image": "images/productiondesign/lucy-location-012.jpg",
+          "title": "Lucy's Room Location 012",
+          "notes": ""
         }
-      ]
+      ],
+      "locationImages": []
     },
     {
       "id": "bodhis-place",
@@ -89,34 +130,40 @@
       "images": [
         {
           "image": "images/productiondesign/bodhi-001.jpg",
-          "title": "Bodhi's Place Reference 001"
+          "title": "Bodhi's Place Reference 001",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/bodhi-002.jpg",
-          "title": "Bodhi's Place Reference 002"
+          "title": "Bodhi's Place Reference 002",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/bodhi-003.jpg",
-          "title": "Bodhi's Place Reference 003"
+          "title": "Bodhi's Place Reference 003",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/bodhi-004.jpg",
-          "title": "Bodhi's Place Reference 004"
+          "title": "Bodhi's Place Reference 004",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/bodhi-005.jpg",
-          "title": "Bodhi's Place Reference 005"
+          "title": "Bodhi's Place Reference 005",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/bodhi-006.jpg",
-          "title": "Bodhi's Place Reference 006"
+          "title": "Bodhi's Place Reference 006",
+          "notes": ""
         }
-        
       ],
       "locationImages": [
         {
           "image": "images/productiondesign/bodhi_kitchen.jpg",
-          "title": "Bodhi's Place Location 001"
+          "title": "Bodhi's Place Location 001",
+          "notes": ""
         }
       ]
     },
@@ -126,21 +173,41 @@
       "images": [
         {
           "image": "images/productiondesign/zane-002.jpg",
-          "title": "Zane's Office Reference 001"
+          "title": "Zane's Office Reference 001",
+          "notes": ""
         },
         {
-          "image": "images/productiondesign/zane-002.jpg",
-          "title": "Zane's Office Reference 002"
+          "image": "images/productiondesign/zane-003.jpg",
+          "title": "Zane's Office Reference 002",
+          "notes": ""
         }
       ],
       "locationImages": [
         {
           "image": "images/productiondesign/zane-001.jpg",
-          "title": "Zane's Office Location 001"
+          "title": "Zane's Office Location 001",
+          "notes": ""
         },
         {
           "image": "images/productiondesign/zane-location-002.jpg",
-          "title": "Zane's Office Location 002"
+          "title": "Zane's Office Location 002",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "theater-production",
+      "poster": "images/productiondesign/theater-production-01.jpg",
+      "images": [
+        {
+          "image": "images/productiondesign/theater-production-01.jpg",
+          "title": "Theater Production Reference 001",
+          "notes": ""
+        },
+        {
+          "image": "images/productiondesign/theater-production-02.jpg",
+          "title": "Theater Production Reference 002",
+          "notes": ""
         }
       ]
     }

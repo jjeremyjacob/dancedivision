@@ -2,6 +2,539 @@
 {
   "costumes": [
     {
+      "id": "costume-2-04",
+      "image": "images/costumes_set2_4.png",
+      "title": "Costume Reference 2-04",
+      "character": "Lucy",
+      "episode": "",
+      "category": "lucy",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-05",
+      "image": "images/costumes_set2_5.png",
+      "title": "Costume Reference 2-05",
+      "character": "Lucy",
+      "episode": "",
+      "category": "lucy",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-07",
+      "image": "images/costumes_set2_7.png",
+      "title": "Costume Reference 2-07",
+      "character": "Lucy",
+      "episode": "",
+      "category": [
+        "lucy",
+        "dancewear"
+      ],
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "lucy-01",
+      "title": "Costume Reference lucy-01",
+      "image": "images/lucy-01.jpg",
+      "character": "Lucy",
+      "episode": "",
+      "category": "lucy",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+     {
+      "id": "lucy-02",
+      "title": "Costume Reference lucy-02",
+      "image": "images/lucy-02.jpg",
+      "character": [
+        "lucy",
+        "dancewear"
+      ],
+      "episode": "",
+      "category": "lucy",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-035",
+      "image": "images/costumes-35.jpg",
+      "title": "Costume Reference 035",
+      "character": "Frankie",
+      "episode": "",
+      "category": "frankie",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "wawwa-4",
+      "title": "We Are Who We Are — 04",
+      "image": "images/costumes_wawwa_4.jpg",
+      "character": "Frankie",
+      "episode": "",
+      "category": [
+        "we-are-who-we-are",
+        "frankie"
+      ],
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "frankie-01",
+      "title": "Costume Reference frankie-01",
+      "image": "images/frankie-01.jpg",
+      "character": "Frankie",
+      "episode": "",
+      "category": "frankie",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "frankie-02",
+      "title": "Costume Reference frankie-02",
+      "image": "images/frankie-02.jpg",
+      "character": "Frankie",
+      "episode": "",
+      "category": "frankie",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "frankie-03",
+      "title": "Costume Reference frankie-03",
+      "image": "images/frankie-03.jpg",
+      "character": "Frankie",
+      "episode": "",
+      "category": "frankie",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "frankie-04",
+      "title": "Costume Reference frankie-04",
+      "image": "images/frankie-04.jpg",
+      "character": "Frankie",
+      "episode": "",
+      "category": "frankie",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "frankie-06",
+      "title": "Costume Reference frankie-06",
+      "image": "images/frankie-06.jpg",
+      "character": "Frankie",
+      "episode": "",
+      "category": "frankie",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "frankie-07",
+      "title": "Costume Reference frankie-07",
+      "image": "images/frankie-07.jpg",
+      "character": "Frankie",
+      "episode": "",
+      "category": "frankie",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "frankie-08",
+      "title": "Costume Reference frankie-08",
+      "image": "images/frankie-08.jpg",
+      "character": "Frankie",
+      "episode": "",
+      "category": "frankie",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-017",
+      "image": "images/costumes-17.jpg",
+      "title": "Costume Reference 017",
+      "character": "Jonah",
+      "episode": "",
+      "category": "jonah",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-01",
+      "image": "images/costumes_set2_1.png",
+      "title": "Costume Reference 2-01",
+      "character": "Jonah",
+      "episode": "",
+      "category": "jonah",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "jonah-01",
+      "title": "Costume Reference jonah-01",
+      "image": "images/jonah-01.jpg",
+      "character": "Jonah",
+      "episode": "",
+      "category": "jonah",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "jonah-02",
+      "title": "Costume Reference jonah-02",
+      "image": "images/jonah-02.jpg",
+      "character": "Jonah",
+      "episode": "",
+      "category": "jonah",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "jonah-03",
+      "title": "Costume Reference jonah-03",
+      "image": "images/jonah-03.jpg",
+      "character": "Jonah",
+      "episode": "",
+      "category": "jonah",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "jonah-04",
+      "title": "Costume Reference jonah-04",
+      "image": "images/jonah-04.jpg",
+      "character": "Jonah",
+      "episode": "",
+      "category": "jonah",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-013",
+      "image": "images/costumes-13.jpg",
+      "title": "Costume Reference 013",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-019",
+      "image": "images/costumes-19.jpg",
+      "title": "Costume Reference 019",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-03",
+      "image": "images/costumes_set2_3.png",
+      "title": "Costume Reference 2-03",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-06",
+      "image": "images/costumes_set2_6.png",
+      "title": "Costume Reference 2-06",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-09",
+      "title": "Costume Reference 2-09",
+      "image": "images/costumes_set2_9.jpg",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "jude-01",
+      "title": "Costume Reference jude-01",
+      "image": "images/jude-01.jpg",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "jude-02",
+      "title": "Costume Reference jude-02",
+      "image": "images/jude-02.jpg",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "jude-03",
+      "title": "Costume Reference jude-03",
+      "image": "images/jude-03.jpg",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "jude-04",
+      "title": "Costume Reference jude-04",
+      "image": "images/jude-04.jpg",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "jude-05",
+      "title": "Costume Reference jude-05",
+      "image": "images/jude-05.jpg",
+      "character": "Jude",
+      "episode": "",
+      "category": "jude",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-016",
+      "image": "images/costumes-16.jpg",
+      "title": "Costume Reference 016",
+      "character": "Bodhi",
+      "episode": "",
+      "category": "bodhi",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-020",
+      "image": "images/costumes-20.jpg",
+      "title": "Costume Reference 020",
+      "character": "Bodhi",
+      "episode": "",
+      "category": "bodhi",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costume-2-02",
+      "image": "images/costumes_set2_2.png",
+      "title": "Costume Reference 2-02",
+      "character": "Bodhi",
+      "episode": "",
+      "category": "bodhi",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "wawwa-1",
+      "title": "We Are Who We Are — 01",
+      "image": "images/costumes_wawwa_1.jpg",
+      "character": "Bodhi",
+      "episode": "",
+      "category": [
+        "we-are-who-we-are",
+        "bodhi"
+      ],
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "wawwa-3",
+      "title": "We Are Who We Are — 03",
+      "image": "images/costumes_wawwa_3.jpg",
+      "character": "Bodhi",
+      "episode": "",
+      "category": [
+        "we-are-who-we-are",
+        "bodhi"
+      ],
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "bodhi-01",
+      "title": "Costume Reference bodhi-01",
+      "image": "images/bodhi-01.jpg",
+      "character": "Bodhi",
+      "episode": "",
+      "category": "bodhi",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+        {
+      "id": "bodhi-05",
+      "title": "Costume Reference bodhi-05",
+      "image": "images/bodhi-05.jpg",
+      "character": "Bodhi",
+      "episode": "",
+      "category": "bodhi",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "kim-01",
+      "title": "Costume Reference kim-01",
+      "image": "images/kim-01.jpg",
+      "character": "Kim",
+      "episode": "",
+      "category": "kim",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "kim-02",
+      "title": "Costume Reference kim-02",
+      "image": "images/kim-02.jpg",
+      "character": "Kim",
+      "episode": "",
+      "category": "kim",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },  
+    {
+      "id": "kim-03",
+      "title": "Costume Reference kim-03",
+      "image": "images/kim-03.jpg",
+      "character": "Kim",
+      "episode": "",
+      "category": "kim",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "kim-04",
+      "title": "Costume Reference kim-04",
+      "image": "images/kim-04.jpg",
+      "character": "Kim",
+      "episode": "",
+      "category": "kim",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "kim-05",
+      "title": "Costume Reference kim-05",
+      "image": "images/kim-05.jpg",
+      "character": "Kim",
+      "episode": "",
+      "category": "kim",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+
+    {
+      "id": "kim-06",
+      "title": "Costume Reference kim-06",
+      "image": "images/kim-06.jpg",
+      "character": "Kim",
+      "episode": "",
+      "category": "kim",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "zane-01",
+      "title": "Costume Reference zane-01",
+      "image": "images/zane-01.jpg",
+      "character": "Zane",
+      "episode": "",
+      "category": "zane",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+     {
+      "id": "zane-02",
+      "title": "Costume Reference zane-02",
+      "image": "images/zane-02.jpg",
+      "character": "Zane",
+      "episode": "",
+      "category": "zane",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "zane-03",
+      "title": "Costume Reference zane-03",
+      "image": "images/zane-03.jpg",
+      "character": "Zane",
+      "episode": "",
+      "category": "zane",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "zane-04",
+      "title": "Costume Reference zane-04",
+      "image": "images/zane-04.jpg",
+      "character": "Zane",
+      "episode": "",
+      "category": "zane",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
       "id": "costume-001",
       "image": "images/costumes-1.jpg",
       "title": "Costume Reference 001",
@@ -134,17 +667,6 @@
       "notes": ""
     },
     {
-      "id": "costume-013",
-      "image": "images/costumes-13.jpg",
-      "title": "Costume Reference 013",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
       "id": "costume-014",
       "image": "images/costumes-14.jpg",
       "title": "Costume Reference 014",
@@ -167,53 +689,9 @@
       "notes": ""
     },
     {
-      "id": "costume-016",
-      "image": "images/costumes-16.jpg",
-      "title": "Costume Reference 016",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
-      "id": "costume-017",
-      "image": "images/costumes-17.jpg",
-      "title": "Costume Reference 017",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
       "id": "costume-018",
       "image": "images/costumes-18.jpg",
       "title": "Costume Reference 018",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
-      "id": "costume-019",
-      "image": "images/costumes-19.jpg",
-      "title": "Costume Reference 019",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
-      "id": "costume-020",
-      "image": "images/costumes-20.jpg",
-      "title": "Costume Reference 020",
       "character": "",
       "episode": "",
       "category": "character",
@@ -376,21 +854,10 @@
       "notes": ""
     },
     {
-      "id": "costume-035",
-      "image": "images/costumes-35.jpg",
-      "title": "Costume Reference 035",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
       "id": "costume-036",
       "image": "images/costumes-36.jpg",
       "title": "Costume Reference 036",
-      "character": "",
+      "character": "kim",
       "episode": "",
       "category": "character",
       "designer": "",
@@ -420,86 +887,9 @@
       "notes": ""
     },
     {
-      "id": "costume-2-01",
-      "image": "images/costumes_set2_1.png",
-      "title": "Costume Reference 2-01",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
-      "id": "costume-2-02",
-      "image": "images/costumes_set2_2.png",
-      "title": "Costume Reference 2-02",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
-      "id": "costume-2-03",
-      "image": "images/costumes_set2_3.png",
-      "title": "Costume Reference 2-03",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
-      "id": "costume-2-04",
-      "image": "images/costumes_set2_4.png",
-      "title": "Costume Reference 2-04",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
-      "id": "costume-2-05",
-      "image": "images/costumes_set2_5.png",
-      "title": "Costume Reference 2-05",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
-      "id": "costume-2-06",
-      "image": "images/costumes_set2_6.png",
-      "title": "Costume Reference 2-06",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-    {
-      "id": "costume-2-07",
-      "image": "images/costumes_set2_7.png",
-      "title": "Costume Reference 2-07",
-      "character": "",
-      "episode": "",
-      "category": "character",
-      "designer": "",
-      "palette": "",
-      "notes": ""
-    },
-        {
       "id": "costume-2-08",
       "image": "images/costumes_set2_8.jpg",
-      "title": "Costume Reference 2-07",
+      "title": "Costume Reference 2-08",
       "character": "",
       "episode": "",
       "category": "big",
@@ -508,34 +898,26 @@
       "notes": ""
     },
     {
-      "id": "wawwa-1",
-      "title": "We Are Who We Are — 01",
-      "image": "images/costumes_wawwa_1.jpg",
-      "category": "we-are-who-we-are"
-    },
-    {
       "id": "wawwa-2",
       "title": "We Are Who We Are — 02",
       "image": "images/costumes_wawwa_2.jpg",
-      "category": "we-are-who-we-are"
-    },
-    {
-      "id": "wawwa-3",
-      "title": "We Are Who We Are — 03",
-      "image": "images/costumes_wawwa_3.jpg",
-      "category": "we-are-who-we-are"
-    },
-    {
-      "id": "wawwa-4",
-      "title": "We Are Who We Are — 04",
-      "image": "images/costumes_wawwa_4.jpg",
-      "category": "we-are-who-we-are"
+      "character": "",
+      "episode": "",
+      "category": "we-are-who-we-are",
+      "designer": "",
+      "palette": "",
+      "notes": ""
     },
     {
       "id": "wawwa-5",
       "title": "We Are Who We Are — 05",
       "image": "images/costumes_wawwa_5.jpg",
-      "category": "we-are-who-we-are"
+      "character": "",
+      "episode": "",
+      "category": "we-are-who-we-are",
+      "designer": "",
+      "palette": "",
+      "notes": ""
     }
   ]
 }
