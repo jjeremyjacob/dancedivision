@@ -588,6 +588,24 @@
         var(--music-panel);
     }
 
+    /* VIEWERS LIKE ME */
+
+    .viewers-lyrics .lyrics-sheet {
+      background:
+        radial-gradient(ellipse at 85% 12%, rgba(255,23,68,.09), transparent 42%),
+        var(--music-panel);
+    }
+
+    .viewers-lyrics .lyrics-verse p {
+      font-size: clamp(14px, 1.15vw, 17px);
+      line-height: 1.8;
+      letter-spacing: -.02em;
+    }
+
+    .viewers-lyrics .lyrics-verse:first-of-type p {
+      font-weight: 600;
+    }
+
     /* RESPONSIVE */
 
     @media (min-width: 1000px) {
@@ -805,6 +823,10 @@
       .dance-division-lyrics .lyrics-verse p {
         font-size: 14px;
       }
+
+      .viewers-lyrics .lyrics-verse p {
+        font-size: 14px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -908,7 +930,7 @@
         <div>
           <div class="music-list-heading">
             <span>Track list</span>
-            <span>09 pieces</span>
+            <span>10 pieces</span>
           </div>
 
           <div class="music-list" aria-label="Track list">
@@ -955,9 +977,17 @@
             </button>
 
             <button class="music-track" type="button"
+              data-title="VIEWERS LIKE ME"
+              data-src="audio/viewerslikeme.mp3">
+              <span class="music-index">06</span>
+              <span class="music-track-title">VIEWERS LIKE ME</span>
+              <span class="music-track-meta">Audio</span>
+            </button>
+
+            <button class="music-track" type="button"
               data-title="THEME IN BLOW PIANO"
               data-src="audio/themeinblowpiano.mp3">
-              <span class="music-index">06</span>
+              <span class="music-index">07</span>
               <span class="music-track-title">THEME IN BLOW PIANO</span>
               <span class="music-track-meta">Audio</span>
             </button>
@@ -965,7 +995,7 @@
             <button class="music-track" type="button"
               data-title="THEME IN XYLO"
               data-src="audio/themeinxylo.mp3">
-              <span class="music-index">07</span>
+              <span class="music-index">08</span>
               <span class="music-track-title">THEME IN XYLO</span>
               <span class="music-track-meta">Audio</span>
             </button>
@@ -973,7 +1003,7 @@
             <button class="music-track" type="button"
               data-title="THEME IN HARMONICA"
               data-src="audio/themeinharmonica.mp3">
-              <span class="music-index">08</span>
+              <span class="music-index">09</span>
               <span class="music-track-title">THEME IN HARMONICA</span>
               <span class="music-track-meta">Audio</span>
             </button>
@@ -981,7 +1011,7 @@
             <button class="music-track" type="button"
               data-title="THEME IN GUITAR"
               data-src="audio/themeinguitar.mp3">
-              <span class="music-index">09</span>
+              <span class="music-index">10</span>
               <span class="music-track-title">THEME IN GUITAR</span>
               <span class="music-track-meta">Audio</span>
             </button>
@@ -1199,7 +1229,7 @@
         </figure>
       </section>
 
-      <!-- We've Got The Heat -->
+      <!-- WE'VE GOT THE HEAT -->
 
       <section class="lyrics-section hot-lyrics"
         aria-label="We've Got The Heat lyrics">
@@ -1214,23 +1244,23 @@
 
           <div class="lyrics-verse">
             <span class="lyrics-label">VERSE 1</span>
-            <p> Spinning round and round we go<b>[G]</b></p>
-            <p>Turned up so high we're about to blow<b>[G]</b> </p>
-            <p>Up on your screen<b>[G]</b> </p>
-            <p>Getting seen and turning green<b>[G]</b> </p>
-            <p> Man overboard<b>[EM]</b></p>
+            <p>Spinning round and round we go<b>[G]</b></p>
+            <p>Turned up so high we're about to blow<b>[G]</b></p>
+            <p>Up on your screen<b>[G]</b></p>
+            <p>Getting seen and turning green<b>[G]</b></p>
+            <p>Man overboard<b>[EM]</b></p>
             <p>Things are turning up ob<b>[D]</b>scene</p>
-            <p>'Cause we've got the heat<b>[G]</b> </p>
-            <p>We've got the heat<b>[G]</b> </p>
+            <p>'Cause we've got the heat<b>[G]</b></p>
+            <p>We've got the heat<b>[G]</b></p>
           </div>
 
           <div class="lyrics-verse">
             <span class="lyrics-label">CHORUS</span>
-            <p> HOT! HOT! HOT!<b>[C]</b></p>
+            <p>HOT! HOT! HOT!<b>[C]</b></p>
             <p>Isn't it sweet? <b>[G]</b></p>
             <p>Cooking with high heat</p>
             <p>Swept off of our <b>[D]</b> feet</p>
-            <p>'Cause we've got the heat<b>[G]</b> </p>
+            <p>'Cause we've got the heat<b>[G]</b></p>
             <p>We've got the heat<b>[G]</b></p>
           </div>
 
@@ -1241,10 +1271,10 @@
             <p>Look at, look at me<b>[G]</b></p>
             <p>Looking looking at you<b>[G]</b></p>
             <p>Tell me what we're supposed to <b>[EM]</b> do</p>
-            <p>Running round &amp; round we go<b>[G]</b> </p>
-            <p>We're floating around<b>[G]</b> </p>
+            <p>Running round &amp; round we go<b>[G]</b></p>
+            <p>We're floating around<b>[G]</b></p>
             <p>No one's touching the ground<b>[D]</b></p>
-            <p> 'Cause we've got the heat<b>[G]</b></p>
+            <p>'Cause we've got the heat<b>[G]</b></p>
             <p>We've got the heat<b>[G]</b></p>
             <p>You know we've got the heat<b>[G]</b></p>
           </div>
@@ -1252,13 +1282,81 @@
           <div class="lyrics-verse">
             <span class="lyrics-label">CHORUS</span>
             <p>HOT! HOT! HOT!<b>[C]</b></p>
-            <p> Isn't it sweet?<b>[G]</b></p>
-            <p> Cooking with high heat<b>[G]</b></p>
-            <p> Swept off of our <b>[D]</b> feet</p>
-            <p> We've got the heat<b>[G]</b></p>
-            <p> Yeah, we've got the heat<b>[G]</b></p>
-            <p> You know we've got the heat<b>[G]</b></p>
-            <p> HOT! HOT! HOT! <b>[G]</b></p>
+            <p>Isn't it sweet?<b>[G]</b></p>
+            <p>Cooking with high heat<b>[G]</b></p>
+            <p>Swept off of our <b>[D]</b> feet</p>
+            <p>We've got the heat<b>[G]</b></p>
+            <p>Yeah, we've got the heat<b>[G]</b></p>
+            <p>You know we've got the heat<b>[G]</b></p>
+            <p>HOT! HOT! HOT! <b>[G]</b></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEWERS LIKE ME -->
+
+      <section class="lyrics-section viewers-lyrics"
+        aria-label="Viewers Like Me lyrics">
+
+        <div class="lyrics-header">
+          <span class="music-kicker">06 / Lyrics</span>
+          <h2>VIEWERS <em>LIKE ME</em></h2>
+        </div>
+
+        <div class="lyrics-sheet">
+          <h3>VIEWERS LIKE ME</h3>
+
+          <div class="lyrics-verse">
+            <span class="lyrics-label">CHORUS</span>
+            <p>Viewers like me</p>
+            <p>Viewers like me</p>
+            <p>Born to run free</p>
+            <p>Viewers like me</p>
+            <br>
+            <p>We will never really see</p>
+            <p>Viewers like me</p>
+            <p>Viewers like me</p>
+            <p>We will never really see</p>
+          </div>
+
+          <div class="lyrics-verse">
+            <span class="lyrics-label">VERSE</span>
+            <p>And I know, I know / There's a camera in the sky</p>
+            <p>And I smile, I smile / Like I'm never gonna die</p>
+            <br>
+            <p>And I know, I know / There's a camera in the sky</p>
+            <p>And I smile, I smile / Like I'm never gonna die</p>
+          </div>
+
+          <div class="lyrics-verse">
+            <span class="lyrics-label">CHORUS</span>
+            <p>Viewers like me</p>
+            <p>Viewers like me</p>
+            <p>Born to run free</p>
+            <p>Viewers like me</p>
+            <br>
+            <p>We will never really see</p>
+            <p>Viewers like me</p>
+            <p>We're running free</p>
+            <p>Forever in a dream</p>
+          </div>
+
+          <div class="lyrics-verse">
+            <span class="lyrics-label">OUTRO</span>
+            <p>Can't cross the road</p>
+            <p>Can't let it go</p>
+            <p>Can't find what we're looking for</p>
+            <p>Over, The Rainbow</p>
+            <br>
+            <p>Viewers like me</p>
+            <p>Viewers like me</p>
+            <p>Born to run free</p>
+            <p>Viewers like me</p>
+            <br>
+            <p>Viewers like me</p>
+            <p>Viewers like me</p>
+            <p>We will never really see</p>
+            <p>Viewers like me</p>
           </div>
         </div>
       </section>
@@ -1383,7 +1481,9 @@
       </section>
 
       <!-- CLOSING IMAGE -->
-<br>
+
+      <br>
+
       <figure class="music-photo music-closing-photo">
         <img
           src="images/dancedivisionsocial_h3.jpg"
