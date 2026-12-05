@@ -24,7 +24,6 @@ body {
     font-family: "Manrope", sans-serif;
     font-size: 16px;
     overflow-x: hidden;
-    
 }
 
 button,
@@ -53,13 +52,13 @@ img {
 
 :root {
 
-    --paper: #f4f3ee;
-    --ink: #151515;
-    --muted: #77766f;
-    --line: rgba(21, 21, 21, 0.18);
-    --line-strong: rgba(21, 21, 21, 0.42);
-    --accent: #ff8fac;
---accent-soft: #f9a7bc;
+    --paper: #f0eadc;
+    --ink: #171513;
+    --muted: #777067;
+    --line: rgba(23, 21, 19, 0.2);
+    --line-strong: rgba(23, 21, 19, 0.48);
+    --accent: #ff1744;
+    --accent-soft: #ff526e;
 
     --mono:
         "DM Mono",
@@ -74,7 +73,6 @@ img {
         serif;
 
 }
-
 .loader {
     position: fixed;
     inset: 0;
@@ -2222,171 +2220,6 @@ img {
         }
 }
 
-.design-grid {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-}
-
-.design-grid1 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-}
-
-.design-image {
-    display: block;
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: none;
-    cursor: zoom-in;
-    overflow: hidden;
-    text-align: left;
-}
-
-.design-image img {
-display: block;
-width: 100%;
-height: auto;
-aspect-ratio: 9 / 16;
-object-fit: cover;
-}
-
-.design-image:hover img {
-    transform: scale(1.02);
-}
-
-.design-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
-    background: rgba(0, 0, 0, 0.92);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 200ms ease, visibility 200ms ease;
-}
-
-.design-lightbox.is-open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.design-lightbox img {
-    display: block;
-    max-width: 92vw;
-    max-height: 92vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-}
-
-.design-lightbox-close {
-    position: absolute;
-    top: 18px;
-    right: 24px;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: #f4f3ee;
-    font-family: Arial, sans-serif;
-    font-size: 34px;
-    font-weight: 300;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.design-lightbox-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 64px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #f4f3ee;
-    font-family: Arial, sans-serif;
-    font-size: 34px;
-    font-weight: 300;
-    cursor: pointer;
-    opacity: 0.8;
-    transition: opacity 160ms ease;
-}
-
-.design-lightbox-nav:hover {
-    opacity: 1;
-}
-
-.design-lightbox-prev {
-    left: 18px;
-}
-
-.design-lightbox-next {
-    right: 18px;
-}
-
-.design-lightbox-counter {
-    position: absolute;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #f4f3ee;
-    font-family: "DM Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-}
-
-@media (max-width: 800px) {
-    .design-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-    .design-image img {
-            aspect-ratio: 9 / 16;
-        }
-    .design-lightbox {
-            padding: 16px;
-        }
-    .design-lightbox img {
-            max-width: 96vw;
-            max-height: 90vh;
-        }
-    .design-lightbox-close {
-            top: 10px;
-            right: 14px;
-        }
-    .design-lightbox-nav {
-            width: 36px;
-            height: 52px;
-            font-size: 28px;
-            background: rgba(0, 0, 0, 0.22);
-        }
-    .design-lightbox-prev {
-            left: 2px;
-        }
-    .design-lightbox-next {
-            right: 2px;
-        }
-    .design-lightbox-counter {
-            bottom: 12px;
-        }
-}
-
 .nav-dropdown-toggle {
     display: none;
     align-items: center;
@@ -2547,11 +2380,11 @@ object-fit: cover;
 }
 
 .design-image img {
-display: block;
-width: 100%;
-height: auto;
-aspect-ratio: 9 / 16;
-object-fit: cover;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
 }
 
 .design-image:hover img {
@@ -3419,15 +3252,6 @@ header.site-header > .page-nav-toggle {
    DANCE DIVISION / ARTBOARD-LED VISUAL SYSTEM
    ============================================================ */
 
-:root {
-    --paper: #f0eadc;
-    --ink: #171513;
-    --muted: #777067;
-    --line: rgba(23, 21, 19, 0.2);
-    --line-strong: rgba(23, 21, 19, 0.48);
-    --accent: #ff1744;
-    --accent-soft: #ff526e;
-}
 
 body {
     --paper: #f0eadc;

@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f4f3ee">
+<meta name="theme-color" content="#171513">
 <meta name="description" content="DANCE DIVISION — Costume and wardrobe reference archive.">
 
 <title>DANCE DIVISION — Costumes</title>
@@ -20,125 +20,179 @@
 
 <style>
 :root {
-    --paper: #f4f3ee;
-    --ink: #171714;
-    --muted: #77766f;
-    --line: #d8d7d0;
-    --accent: #b84c35;
+    --paper: #f0eadc;
+    --ink: #171513;
+    --muted: #777067;
+    --line: rgba(23, 21, 19, .2);
+    --accent: #ff1744;
 }
 
 * {
     box-sizing: border-box;
 }
 
-body {
+body.costumes-page {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
 }
 
-main {
+body.costumes-page main {
     width: 100%;
     padding: 0 4.2vw 80px;
 }
 
-.eyebrow,
-.micro,
-.meta,
-.footer,
-.count,
-.section-label,
-.character-number {
+body.costumes-page main .eyebrow,
+body.costumes-page main .micro,
+body.costumes-page main .meta,
+body.costumes-page main .footer,
+body.costumes-page main .count,
+body.costumes-page main .section-label,
+body.costumes-page main .character-number {
     font: 10px/1.6 'DM Mono', monospace;
     letter-spacing: .08em;
     text-transform: uppercase;
 }
 
-.hero {
+body.costumes-page main .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 330px);
+    grid-template-columns: minmax(0, 1fr) minmax(390px, .95fr);
     gap: 40px;
     align-items: end;
-    padding: 56px 0 38px;
-    border-bottom: 1px solid var(--ink);
+    position: relative;
+    margin: 0 -4.2vw;
+    padding-right: 4.2vw;
+    padding-left: 4.2vw;
+    min-height: min(590px, calc(100vh - 64px));
+    padding-top: clamp(72px, 10vw, 140px);
+    padding-bottom: clamp(48px, 7vw, 90px);
+    border-bottom: 1px solid rgba(240, 234, 220, .22);
+    color: #f0eadc;
+    background:
+        radial-gradient(ellipse at 76% 43%, rgba(111, 33, 38, .32), transparent 48%),
+        #171513;
 }
 
-.eyebrow {
+body.costumes-page main .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--accent);
+}
+
+body.costumes-page main .eyebrow {
     margin-bottom: 16px;
-    color: var(--muted);
+    color: var(--accent);
 }
 
-.hero h1 {
+body.costumes-page main .hero h1 {
     margin: 0;
     font: 400 clamp(58px, 10vw, 140px)/.82 'Playfair Display', Georgia, serif;
     letter-spacing: -.075em;
 }
 
-.copy {
-    max-width: 440px;
-    font: 12px/1.9 'Manrope', sans-serif;
-    color: #4e4d47;
+body.costumes-page main .hero h1 em {
+    color: var(--accent);
+    font-style: normal;
 }
 
-.copy p {
-    margin: 0 0 12px;
+body.costumes-page main .copy {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 22px;
+    max-width: 680px;
+    width: 100%;
+    padding-left: 18px;
+    border-left: 1px solid var(--accent);
+    font: 14px/1.8 'Manrope', sans-serif;
+    color: rgba(240, 234, 220, .82);
+}
+
+body.costumes-page main .copy h3 {
+    grid-column: 1 / -1;
+    margin: 0 0 14px;
+    color: #f0eadc;
+    font: 500 clamp(17px, 1.7vw, 22px)/1.45 'Manrope', sans-serif;
+}
+
+body.costumes-page main .costume-notes {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 22px;
+}
+
+body.costumes-page main .copy p {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(240, 234, 220, .22);
+    color: rgba(240, 234, 220, .84);
+    font: 13px/1.7 'Manrope', sans-serif;
 }
 
 /* CHARACTER BREAKDOWN */
 
-.character-section {
-    padding-top: 52px;
+body.costumes-page main .character-section {
+    margin: 0 calc(-4.2vw);
+    padding: clamp(46px, 7vw, 88px) 4.2vw;
+    background: #ded5c7;
 }
 
-.section-heading {
+body.costumes-page main .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: end;
     gap: 20px;
     padding-bottom: 16px;
-    border-bottom: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line-strong, rgba(23, 21, 19, .48));
 }
 
-.section-heading h2 {
+body.costumes-page main .section-heading h2 {
     margin: 8px 0 0;
     font: 400 clamp(38px, 6vw, 76px)/.95 'Playfair Display', Georgia, serif;
     letter-spacing: -.055em;
 }
 
-.section-label {
+body.costumes-page main .section-heading h2,
+body.costumes-page main .character-info h3 {
+    color: var(--ink);
+}
+
+body.costumes-page main .section-label {
     color: var(--muted);
 }
 
-.character-block {
+body.costumes-page main .character-block {
     display: grid;
     grid-template-columns: minmax(200px, .75fr) minmax(0, 2fr);
-    gap: 40px;
-    padding: 32px 0 38px;
+    gap: clamp(24px, 4vw, 58px);
+    padding: 34px 0 42px;
     border-bottom: 1px solid var(--line);
 }
 
-.character-info {
+body.costumes-page main .character-info {
     min-width: 0;
 }
 
-.character-number {
+body.costumes-page main .character-number {
     color: var(--muted);
 }
 
-.character-info h3 {
+body.costumes-page main .character-info h3 {
     margin: 9px 0 15px;
     font: 400 clamp(32px, 4vw, 48px)/1 'Playfair Display', Georgia, serif;
     letter-spacing: -.04em;
 }
 
-.character-description {
+body.costumes-page main .character-description {
     max-width: 380px;
     color: #4e4d47;
     font: 12px/1.9 'Manrope', sans-serif;
     white-space: pre-line;
 }
 
-.character-image-count {
+body.costumes-page main .character-image-count {
     margin-top: 20px;
     color: var(--muted);
     font: 9px/1.6 'DM Mono', monospace;
@@ -146,65 +200,69 @@ main {
     text-transform: uppercase;
 }
 
-.character-grid {
+body.costumes-page main .character-grid {
     display: flex;
-    flex-wrap: nowrap;
     align-items: flex-start;
-    gap: 10px;
+    gap: 14px;
     width: 100%;
-    height: 360px;
-    max-height: 360px;
+    height: auto;
+    max-height: none;
     min-width: 0;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px 4px 14px;
+    scrollbar-color: rgba(23, 21, 19, .34) transparent;
 }
 
-.character-card {
+body.costumes-page main .character-card {
     display: flex;
-    flex: 1 1 0;
+    flex: 0 0 clamp(132px, 14vw, 190px);
     flex-direction: column;
     min-width: 0;
-    height: 360px;
-    max-width: none;
+    height: auto;
+    max-width: 190px;
     cursor: pointer;
     outline-offset: 4px;
 }
 
-.character-card .image-wrap {
+body.costumes-page main .character-card .image-wrap {
     position: relative;
-    flex: 0 0 315px;
+    flex: 0 0 auto;
     width: 100%;
-    height: 315px;
+    height: auto;
     min-height: 0;
-    aspect-ratio: auto;
+    aspect-ratio: 9 / 16;
     overflow: hidden;
-    background: transparent;
+    background: #c9c1b5;
+    border: 6px solid #e9e1d3;
+    box-shadow: 0 10px 26px rgba(43, 31, 19, .12);
 }
 
-.character-card img {
+body.costumes-page main .character-card img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: top center;
-    transition: transform 250ms;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 350ms cubic-bezier(.2,.7,.2,1);
 }
 
-.character-card h4 {
+body.costumes-page main .character-card h4 {
     flex: 0 0 auto;
     margin: 8px 0 3px;
-    font: 500 10px/1.4 'Manrope', sans-serif;
+    font: 600 12px/1.4 'Manrope', sans-serif;
     overflow-wrap: anywhere;
 }
 
-.character-card .meta {
+body.costumes-page main .character-card .meta {
     display: block;
     flex: 0 0 auto;
     font-size: 8px;
-    color: var(--muted);
+    color: #71685f;
     overflow-wrap: anywhere;
 }
 
-.character-empty {
+body.costumes-page main .character-empty {
     width: 100%;
     padding: 22px;
     border: 1px dashed var(--line);
@@ -213,32 +271,34 @@ main {
     text-transform: uppercase;
 }
 
-.character-card:hover img {
+body.costumes-page main .character-card:hover img {
     transform: scale(1.015);
 }
 
 /* TOOLBAR */
 
-.toolbar {
+body.costumes-page main .toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
     padding: 22px 0 20px;
+    margin-top: clamp(46px, 7vw, 88px);
     border-bottom: 1px solid var(--line);
 }
 
-.filters,
-.right {
+body.costumes-page main .filters,
+body.costumes-page main .right {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
 }
 
-.filter {
+body.costumes-page main .filter {
     padding: 10px 13px;
-    border: 1px solid var(--ink);
+    border: 1px solid var(--line-strong, rgba(23, 21, 19, .48));
+    border-radius: 0;
     background: transparent;
     color: var(--ink);
     font: 10px 'DM Mono', monospace;
@@ -246,13 +306,14 @@ main {
     cursor: pointer;
 }
 
-.filter:hover,
-.filter.active {
+body.costumes-page main .filter:hover,
+body.costumes-page main .filter.active {
+    border-color: var(--ink);
     background: var(--ink);
     color: var(--paper);
 }
 
-.search {
+body.costumes-page main .search {
     width: min(230px, 55vw);
     padding: 10px 0;
     border: 0;
@@ -262,14 +323,14 @@ main {
     font: 11px 'DM Mono', monospace;
 }
 
-.count {
+body.costumes-page main .count {
     color: var(--muted);
     white-space: nowrap;
 }
 
 /* DISPLAY CONTROLS */
 
-.display-controls {
+body.costumes-page main .display-controls {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -278,14 +339,14 @@ main {
     border-bottom: 1px solid var(--line);
 }
 
-.display-label {
+body.costumes-page main .display-label {
     margin-right: 9px;
     color: var(--muted);
     font: 9px 'DM Mono', monospace;
     letter-spacing: .07em;
 }
 
-.density-button {
+body.costumes-page main .density-button {
     padding: 7px 9px;
     border: 1px solid transparent;
     background: transparent;
@@ -295,12 +356,12 @@ main {
     cursor: pointer;
 }
 
-.density-button:hover {
+body.costumes-page main .density-button:hover {
     color: var(--ink);
     border-color: var(--line);
 }
 
-.density-button.active {
+body.costumes-page main .density-button.active {
     border-color: var(--ink);
     background: var(--ink);
     color: var(--paper);
@@ -308,37 +369,39 @@ main {
 
 /* COSTUME GRID */
 
-.grid {
+body.costumes-page main .grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 30px 12px;
-    padding-top: 20px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 34px 18px;
+    padding-top: 28px;
 }
 
-.grid.is-compact {
+body.costumes-page main .grid.is-compact {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 24px 10px;
 }
 
-.grid.is-sheet10 {
+body.costumes-page main .grid.is-sheet10 {
     grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: 18px 8px;
 }
 
-.card {
+body.costumes-page main .card {
     min-width: 0;
     cursor: pointer;
     outline-offset: 4px;
 }
 
-.image-wrap {
+body.costumes-page main .image-wrap {
     position: relative;
     overflow: hidden;
-    background: #e6e4dc;
+    background: #c9c1b5;
     aspect-ratio: 9 / 16;
+    border: 6px solid #e9e1d3;
+    box-shadow: 0 10px 26px rgba(43, 31, 19, .12);
 }
 
-.image-wrap img {
+body.costumes-page main .image-wrap img {
     display: block;
     width: 100%;
     height: 100%;
@@ -346,7 +409,7 @@ main {
     transition: transform 250ms;
 }
 
-.image-wrap.image-missing::after {
+body.costumes-page main .image-wrap.image-missing::after {
     content: 'IMAGE NOT FOUND';
     position: absolute;
     left: 8px;
@@ -361,11 +424,11 @@ main {
     overflow-wrap: anywhere;
 }
 
-.card:hover img {
+body.costumes-page main .card:hover img {
     transform: scale(1.025);
 }
 
-.index {
+body.costumes-page main .index {
     position: absolute;
     top: 10px;
     left: 10px;
@@ -374,7 +437,7 @@ main {
     font: 9px 'DM Mono', monospace;
 }
 
-.open {
+body.costumes-page main .open {
     position: absolute;
     right: 10px;
     bottom: 10px;
@@ -387,61 +450,61 @@ main {
     opacity: 0;
 }
 
-.card:hover .open,
-.card:focus-visible .open,
-.character-card:hover .open,
-.character-card:focus-visible .open {
+body.costumes-page main .card:hover .open,
+body.costumes-page main .card:focus-visible .open,
+body.costumes-page main .character-card:hover .open,
+body.costumes-page main .character-card:focus-visible .open {
     opacity: 1;
 }
 
-.card h3 {
+body.costumes-page main .card h3 {
     margin: 11px 0 4px;
-    font: 500 13px/1.35 'Manrope', sans-serif;
+    font: 600 14px/1.35 'Manrope', sans-serif;
     overflow-wrap: anywhere;
 }
 
-.meta {
+body.costumes-page main .meta {
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    color: var(--muted);
+    color: #71685f;
     font-size: 9px;
 }
 
-.note {
+body.costumes-page main .note {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     margin-top: 7px;
-    color: #5b5a54;
+    color: #514b45;
     font: 11px/1.65 'Manrope', sans-serif;
 }
 
-.grid.is-compact .card h3 {
+body.costumes-page main .grid.is-compact .card h3 {
     font-size: 11px;
     line-height: 1.3;
 }
 
-.grid.is-compact .meta {
+body.costumes-page main .grid.is-compact .meta {
     flex-direction: column;
     gap: 2px;
     font-size: 8px;
 }
 
-.grid.is-compact .note {
+body.costumes-page main .grid.is-compact .note {
     font-size: 10px;
     line-height: 1.5;
 }
 
-.grid.is-compact .index {
+body.costumes-page main .grid.is-compact .index {
     top: 6px;
     left: 6px;
     padding: 4px 5px;
     font-size: 8px;
 }
 
-.grid.is-compact .open {
+body.costumes-page main .grid.is-compact .open {
     right: 6px;
     bottom: 6px;
     width: 24px;
@@ -449,13 +512,13 @@ main {
     font-size: 14px;
 }
 
-.grid.is-sheet10 .card h3 {
+body.costumes-page main .grid.is-sheet10 .card h3 {
     margin: 7px 0 3px;
     font-size: 9px;
     line-height: 1.3;
 }
 
-.grid.is-sheet10 .meta {
+body.costumes-page main .grid.is-sheet10 .meta {
     flex-direction: column;
     gap: 1px;
     font-size: 7px;
@@ -463,21 +526,21 @@ main {
     letter-spacing: .045em;
 }
 
-.grid.is-sheet10 .note {
+body.costumes-page main .grid.is-sheet10 .note {
     margin-top: 4px;
     font-size: 8px;
     line-height: 1.45;
     -webkit-line-clamp: 2;
 }
 
-.grid.is-sheet10 .index {
+body.costumes-page main .grid.is-sheet10 .index {
     top: 5px;
     left: 5px;
     padding: 3px 4px;
     font-size: 7px;
 }
 
-.grid.is-sheet10 .open {
+body.costumes-page main .grid.is-sheet10 .open {
     right: 5px;
     bottom: 5px;
     width: 20px;
@@ -485,7 +548,7 @@ main {
     font-size: 12px;
 }
 
-.empty {
+body.costumes-page main .empty {
     padding: 70px 0;
     color: var(--muted);
     font: 11px/1.8 'DM Mono', monospace;
@@ -493,19 +556,24 @@ main {
 
 /* FOOTER */
 
-.footer {
+body.costumes-page main .footer {
     display: flex;
     justify-content: space-between;
     gap: 20px;
-    margin-top: 60px;
-    padding-top: 14px;
-    border-top: 1px solid var(--ink);
-    color: var(--muted);
+    margin: 64px calc(-4.2vw) 0;
+    padding: 22px 4.2vw;
+    border-top: 1px solid rgba(240, 234, 220, .18);
+    background: #171513;
+    color: rgba(240, 234, 220, .66);
 }
+
+body.costumes-page main .footer span:first-child { color: #f0eadc; }
+
+body.costumes-page main .footer a { color: inherit; text-decoration: none; }
 
 /* LIGHTBOX */
 
-.overlay {
+body.costumes-page .overlay {
     position: fixed;
     inset: 0;
     z-index: 20000;
@@ -513,33 +581,36 @@ main {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(23, 23, 20, .78);
+    background: rgba(23, 21, 19, .88);
+    backdrop-filter: blur(8px);
 }
 
-.overlay.is-open {
+body.costumes-page .overlay.is-open {
     display: flex;
 }
 
-.dialog {
+body.costumes-page .dialog {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
     width: min(1080px, 100%);
     max-height: 92vh;
     overflow: auto;
+    border: 8px solid #e9e1d3;
     background: var(--paper);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .32);
 }
 
-.dialog-image {
+body.costumes-page .dialog-image {
     position: relative;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 420px;
-    background: #e6e4dc;
+    background: #c9c1b5;
 }
 
-.dialog-image img {
+body.costumes-page .dialog-image img {
     display: block;
     width: 100%;
     height: 100%;
@@ -547,7 +618,7 @@ main {
     object-fit: contain;
 }
 
-.nav-lightbox {
+body.costumes-page .nav-lightbox {
     position: absolute;
     top: 50%;
     z-index: 2;
@@ -560,59 +631,67 @@ main {
     transform: translateY(-50%);
 }
 
-.nav-lightbox:disabled {
+body.costumes-page .nav-lightbox:disabled {
     opacity: .3;
 }
 
-.prev {
+body.costumes-page .prev {
     left: 14px;
 }
 
-.next {
+body.costumes-page .next {
     right: 14px;
 }
 
-.dialog-content {
-    min-width: 0;
-    padding: 34px 32px;
+body.costumes-page .dialog .micro {
+    color: var(--muted);
+    font: 10px/1.6 'DM Mono', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
 
-.dialog-top {
+body.costumes-page .dialog-content {
+    min-width: 0;
+    padding: clamp(24px, 4vw, 48px);
+    background: #f0eadc;
+}
+
+body.costumes-page .dialog-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 24px;
 }
 
-.micro {
+body.costumes-page main .micro {
     color: var(--muted);
 }
 
-.close {
+body.costumes-page .close {
     border: 0;
     background: none;
     font: 30px Arial;
     cursor: pointer;
 }
 
-.dialog-title {
+body.costumes-page .dialog-title {
     margin: 0 0 26px;
     font: 400 clamp(32px, 4vw, 50px)/.98 'Playfair Display', Georgia, serif;
     letter-spacing: -.045em;
     overflow-wrap: anywhere;
 }
 
-.details {
+body.costumes-page .details {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 18px 16px;
 }
 
-.detail.full {
+body.costumes-page .detail.full {
     grid-column: 1 / -1;
 }
 
-.detail-label {
+body.costumes-page .detail-label {
     display: block;
     margin-bottom: 5px;
     color: var(--muted);
@@ -620,7 +699,7 @@ main {
     letter-spacing: .08em;
 }
 
-.detail-value {
+body.costumes-page .detail-value {
     font: 12px/1.7 'Manrope', sans-serif;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -629,147 +708,163 @@ main {
 /* RESPONSIVE */
 
 @media (max-width: 1250px) {
-    .grid {
+    body.costumes-page main .grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .grid.is-compact {
+    body.costumes-page main .grid.is-compact {
         grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    .grid.is-sheet10 {
+    body.costumes-page main .grid.is-sheet10 {
         grid-template-columns: repeat(8, minmax(0, 1fr));
     }
 
-    .dialog {
+    body.costumes-page .dialog {
         grid-template-columns: 1fr 1fr;
     }
 
-    .dialog-content {
+    body.costumes-page .dialog-content {
         padding: 26px 22px;
     }
 }
 
 @media (max-width: 700px) {
-    main {
-        padding: 0 16px 48px;
+    body.costumes-page main {
+        padding: 0 18px 48px;
     }
 
-    .hero {
+    body.costumes-page main .hero {
         grid-template-columns: 1fr;
         gap: 24px;
-        padding: 38px 0 26px;
+        margin: 0 -18px;
+        padding: 38px 18px 26px;
+        min-height: 0;
     }
 
-    .hero h1 {
+    body.costumes-page main .copy {
+        grid-template-columns: 1fr 1fr;
+        max-width: none;
+        margin-top: 8px;
+    }
+
+    body.costumes-page main .hero h1 {
         font-size: clamp(64px, 18vw, 100px);
     }
 
-    .character-section {
-        padding-top: 38px;
+    body.costumes-page main .copy {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-left: 14px;
     }
 
-    .character-block {
+    body.costumes-page main .costume-notes {
+        grid-template-columns: 1fr;
+    }
+
+    body.costumes-page main .character-section {
+        margin: 0 -18px;
+        padding: 42px 18px;
+    }
+
+    body.costumes-page main .character-block {
         grid-template-columns: 1fr;
         gap: 20px;
         padding: 26px 0 30px;
     }
 
-    .character-info h3 {
+    body.costumes-page main .character-info h3 {
         font-size: 38px;
     }
 
-    .character-grid {
-        gap: 6px;
-        height: 360px;
-        max-height: 360px;
+    body.costumes-page main .character-grid {
+        gap: 10px;
     }
 
-    .character-card {
-        height: 360px;
+    body.costumes-page main .character-card {
+        flex-basis: min(42vw, 170px);
     }
 
-    .character-card .image-wrap {
-        flex-basis: 315px;
-        height: 315px;
+    body.costumes-page main .character-card .image-wrap {
+        flex-basis: auto;
     }
 
-    .character-card h4 {
+    body.costumes-page main .character-card h4 {
         font-size: 8px;
     }
 
-    .character-card .meta {
+    body.costumes-page main .character-card .meta {
         font-size: 7px;
     }
 
-    .toolbar {
+    body.costumes-page main .toolbar {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .filters,
-    .right {
+    body.costumes-page main .filters,
+    body.costumes-page main .right {
         width: 100%;
     }
 
-    .right {
+    body.costumes-page main .right {
         justify-content: space-between;
     }
 
-    .search {
+    body.costumes-page main .search {
         flex: 1;
         width: auto;
     }
 
-    .display-controls {
+    body.costumes-page main .display-controls {
         gap: 3px;
     }
 
-    .display-label {
+    body.costumes-page main .display-label {
         width: 100%;
         margin-bottom: 3px;
     }
 
-    .density-button {
+    body.costumes-page main .density-button {
         padding: 7px 8px;
         font-size: 8px;
     }
 
-    .grid,
-    .grid.is-compact,
-    .grid.is-sheet10 {
+    body.costumes-page main .grid,
+    body.costumes-page main .grid.is-compact,
+    body.costumes-page main .grid.is-sheet10 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px 9px;
+        gap: 26px 12px;
     }
 
-    .grid.is-compact .card h3 {
+    body.costumes-page main .grid.is-compact .card h3 {
         font-size: 12px;
     }
 
-    .grid.is-compact .meta,
-    .grid.is-sheet10 .meta {
+    body.costumes-page main .grid.is-compact .meta,
+    body.costumes-page main .grid.is-sheet10 .meta {
         flex-direction: row;
         gap: 8px;
         font-size: 8px;
     }
 
-    .grid.is-sheet10 .card h3 {
+    body.costumes-page main .grid.is-sheet10 .card h3 {
         font-size: 12px;
         margin: 11px 0 4px;
     }
 
-    .grid.is-sheet10 .note {
+    body.costumes-page main .grid.is-sheet10 .note {
         font-size: 10px;
     }
 
-    .grid.is-sheet10 .index {
+    body.costumes-page main .grid.is-sheet10 .index {
         top: 10px;
         left: 10px;
         padding: 5px 7px;
         font-size: 9px;
     }
 
-    .grid.is-sheet10 .open {
+    body.costumes-page main .grid.is-sheet10 .open {
         right: 10px;
         bottom: 10px;
         width: 30px;
@@ -777,60 +872,55 @@ main {
         font-size: 18px;
     }
 
-    .card h3 {
+    body.costumes-page main .card h3 {
         font-size: 12px;
     }
 
-    .open {
+    body.costumes-page main .open {
         opacity: 1;
     }
 
-    .footer {
+    body.costumes-page main .footer {
+        margin-right: -18px;
+        margin-left: -18px;
+        padding: 20px 18px;
         flex-direction: column;
         gap: 5px;
     }
 
-    .dialog {
+    body.costumes-page .dialog {
         display: block;
         max-height: 94vh;
+        border-width: 5px;
     }
 
-    .dialog-image {
+    body.costumes-page .dialog-image {
         height: 36vh;
         min-height: 180px;
     }
 
-    .dialog-image img {
+    body.costumes-page .dialog-image img {
         max-height: 36vh;
     }
 
-    .dialog-content {
+    body.costumes-page .dialog-content {
         padding: 22px 18px;
     }
 
-    .dialog-title {
+    body.costumes-page .dialog-title {
         font-size: 38px;
     }
 
-    .details {
+    body.costumes-page .details {
         grid-template-columns: 1fr 1fr;
     }
 }
 
-/* REMOVE IMAGE SHADOWS AND DROP-SHADOWS */
-
-img,
-.image-wrap,
-.image-wrap img,
-.character-card,
-.character-card img,
-.card,
-.card img,
-.dialog-image,
-.dialog-image img {
-    box-shadow: none !important;
-    filter: none !important;
-    -webkit-filter: none !important;
+@media (hover: hover) {
+    body.costumes-page main .card:hover .image-wrap,
+    body.costumes-page main .character-card:hover .image-wrap {
+        box-shadow: 0 18px 38px rgba(43, 31, 19, .2);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -844,7 +934,7 @@ img,
 </style>
 </head>
 
-<body>
+<body class="costumes-page">
 
 <main>
 
@@ -866,15 +956,12 @@ img,
         <div class="copy">
             <h3>Costume notes for character wardrobes, silhouettes, textures, and transformations.</h3>
 
-            <p>
-                Costumes should feel worn in, used, and thrifted.
-
-                Interior clothing should feel light, neutral, and close to the body. Rehearsal clothes and layered essentials should suggest physicality and intimacy. Dance numbers can heighten the styling of these same clothes.
-
-                Exterior clothing should be big, bulky, oversized, and textured, with controlled color and dramatic silhouettes. Clothing should suggest warmth and contrast against brown landscapes and snow.
-
-                Production and camera crew wear mainly black to distinguish them from the cast and remain visually unobtrusive. Blue denim, dark shirts, layers, turtlenecks, and stripes provide variation.
-            </p>
+            <div class="costume-notes">
+                <p>Costumes should feel worn in, used, and thrifted.</p>
+                <p>Interior clothing should feel light and close to the body or layered. Rehearsal clothes and layered essentials should suggest physicality and intimacy. Dance numbers can heighten the styling of these same clothes.</p>
+                <p>Exterior clothing should be big, bulky, oversized, and textured, with color and dramatic silhouettes. Clothing should suggest warmth and contrast against brown landscapes and snow.</p>
+                <p>Production and camera crew wear mainly black to distinguish them from the cast and remain visually unobtrusive. Blue denim, dark shirts, layers, turtlenecks, and stripes provide variation.</p>
+            </div>
         </div>
 
     </section>
