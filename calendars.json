@@ -1,3 +1,4 @@
+
 {
   "plot": [
     {
@@ -426,23 +427,8 @@
     },
     {
       "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
-      "date": "2027-01-12",
+      "date": "2027-01-13",
       "title": "CHOREOGRAPHY & CAMERA REHEARSAL",
-      "time": "TBD",
-      "location": "",
-      "description": ""
-    },{
-      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
-      "date": "2027-01-12",
-      "title": "ART DIRECTION / SET DRESSING",
-      "time": "TBD",
-      "location": "",
-      "description": ""
-    },
-        {
-      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
-      "date": "2027-01-12",
-      "title": "COSTUMING",
       "time": "TBD",
       "location": "",
       "description": ""
@@ -450,19 +436,12 @@
     {
       "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
       "date": "2027-01-13",
-      "title": "CHOREOGRAPHY & CAMERA REHEARSAL",
-      "time": "TBD",
-      "location": "",
-      "description": ""
-    },{
-      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
-      "date": "2027-01-13",
       "title": "ART DIRECTION / SET DRESSING",
       "time": "TBD",
       "location": "",
       "description": ""
     },
-        {
+    {
       "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
       "date": "2027-01-13",
       "title": "COSTUMING",
@@ -486,9 +465,33 @@
       "location": "",
       "description": ""
     },
-        {
+    {
       "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
       "date": "2027-01-14",
+      "title": "COSTUMING",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },
+    {
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-15",
+      "title": "CHOREOGRAPHY & CAMERA REHEARSAL",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },
+    {
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-15",
+      "title": "ART DIRECTION / SET DRESSING",
+      "time": "TBD",
+      "location": "",
+      "description": ""
+    },
+    {
+      "id": "32d9ae07-f0e9-4961-b66f-f0c47f178180",
+      "date": "2027-01-15",
       "title": "COSTUMING",
       "time": "TBD",
       "location": "",
@@ -504,169 +507,151 @@
     },
     {
       "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
-      "date": "2027-01-15",
+      "date": "2027-01-16",
       "title": "FIRST SHOOTING DAY / LUCY'S HOUSE AUDITIONS",
       "time": "MORNING",
       "location": "",
-                  "episodes": "4,5,7,9,10,12,5,8,11",
+      "episodes": "4,5,7,9,10,12,5,8,11",
       "description": " Lucy's House"
     },
-     {
+    {
       "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
-      "date": "2027-01-15",
+      "date": "2027-01-16",
       "title": "FIRST SHOOTING DAY / BODHI",
       "time": "MIDDAY",
       "location": "OUTSIDE / HALLWAY",
-                  "episodes": "18,20,21",
-
+      "episodes": "18,20,21",
       "description": "Outside Bodhi Arrives"
     },
-     {
+    {
       "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
-      "date": "2027-01-15",
+      "date": "2027-01-16",
       "title": "FIRST SHOOTING DAY / BODHI & FRANKIE SUSPIRIA",
       "time": "EVENING",
       "location": "BODHI'S HOUSE",
-                  "episodes": "34,36,40",
-
+      "episodes": "34,36,40",
       "description": "Bodhi and Frankie Sandwich"
     },
-        {
+    {
       "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
-      "date": "2027-01-16",
+      "date": "2027-01-17",
       "title": "DAY TWO / GROUP PERFORMANCES 1",
       "time": "",
       "location": "",
-                  "episodes": "1,13,14,15,46,47",
+      "episodes": "1,13,14,15,46,47",
       "description": "LARGE GROUP DANCES "
     },
-
-            {
+    {
       "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
-      "date": "2027-01-16",
+      "date": "2027-01-17",
       "title": "ROOM CLEANING",
       "time": "",
       "location": "",
-                  "episodes": "",
+      "episodes": "",
       "description": "MID RESIDENCY CLEANING"
     },
-
-                {
+    {
       "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
-      "date": "2027-01-17",
+      "date": "2027-01-18",
       "title": "DAY THREE / GROUP PERFORMANCES / THEATER LIGHTING",
       "time": "MORNING & MIDDAY",
       "location": "",
-            "episodes": "1,13,14,15,46,47",
-
+      "episodes": "1,13,14,15,46,47",
       "description": "LARGE GROUP DANCES1"
     },
-       {
+    {
       "id": "c0c3dfe1-5710-45c7-b7fe-deab1861efdd",
-      "date": "2027-01-17",
+      "date": "2027-01-18",
       "title": "DAY THREE / THE MALL PT 1",
       "time": "EVENING",
       "location": "",
-            "episodes": "23",
-
+      "episodes": "23",
       "description": "KINGSTON / DANCING 23"
     },
-
- 
     {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
-      "date": "2027-01-18",
+      "date": "2027-01-19",
       "title": "DAY FOUR / STUDIO & HALLWAY",
       "time": "MORNING",
       "location": "",
-            "episodes": "24,26,27,27,5,2,16,18,22,32",
-      "description": " CORE GROUP DANCES" 
+      "episodes": "24,26,27,27,5,2,16,18,22,32",
+      "description": " CORE GROUP DANCES"
     },
     {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
-      "date": "2027-01-18",
-       "title": "DAY FOUR / LIBRARY",
+      "date": "2027-01-19",
+      "title": "DAY FOUR / LIBRARY",
       "time": "MIDDAY",
       "location": "",
-            "episodes": "25",
-      "description": "FRANKIE & BODHI in LIBRARY" 
+      "episodes": "25",
+      "description": "FRANKIE & BODHI in LIBRARY"
     },
-        {
-      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
-      "date": "2027-01-18",
-       "title": "DAY FOUR / LUCY'S ROOM AT NIGHT",
-      "time": "EVENING",
-      "location": "",
-            "episodes": "3,43,44,45",
-      "description": "LUCY'S ROOM AT NIGHT" 
-    },
-
-
-
-
-          {
+    {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
       "date": "2027-01-19",
+      "title": "DAY FOUR / LUCY'S ROOM AT NIGHT",
+      "time": "EVENING",
+      "location": "",
+      "episodes": "3,43,44,45",
+      "description": "LUCY'S ROOM AT NIGHT"
+    },
+    {
+      "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
+      "date": "2027-01-20",
       "title": "DAY FIVE / CORE GROUP DANCES",
       "time": "MORNING",
       "location": "",
-            "episodes": "17,28,29,30",
-
-      "description": " CORE GROUP DANCES" 
+      "episodes": "17,28,29,30",
+      "description": " CORE GROUP DANCES"
     },
-              {
+    {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
-      "date": "2027-01-19",
+      "date": "2027-01-20",
       "title": "DAY FIVE / CORE GROUP DANCES",
       "time": "MIDDAY",
       "location": "",
-            "episodes": "17,28,29,30",
-
-      "description": " CORE GROUP DANCES" 
+      "episodes": "17,28,29,30",
+      "description": " CORE GROUP DANCES"
     },
-              {
+    {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
-      "date": "2027-01-19",
+      "date": "2027-01-20",
       "title": "DAY FIVE / LUCY & JONAH",
       "time": "EVENING",
       "location": "",
-            "episodes": "31,35,37,39,41,42",
-      "description": "LUCY & JONAH 31,35,37,39,41,42" 
+      "episodes": "31,35,37,39,41,42",
+      "description": "LUCY & JONAH 31,35,37,39,41,42"
     },
-
-
     {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
-      "date": "2027-01-20",
+      "date": "2027-01-21",
       "title": "DAY SIX / CORE GROUP DANCES",
       "time": "MORNING",
       "location": "",
-            "episodes": "17,28,29,30",
-
-      "description": " CORE GROUP DANCES" 
+      "episodes": "17,28,29,30",
+      "description": " CORE GROUP DANCES"
     },
     {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
-      "date": "2027-01-20",
+      "date": "2027-01-21",
       "title": "DAY SIX / CORE GROUP DANCES",
       "time": "MIDDAY",
       "location": "",
-            "episodes": "17,28,29,30",
-
-      "description": "CORE GROUP DANCES" 
+      "episodes": "17,28,29,30",
+      "description": "CORE GROUP DANCES"
     },
-      {
+    {
       "id": "02109fc6-2a37-4ace-9f7a-1aefc0a25e2f",
-      "date": "2027-01-20",
+      "date": "2027-01-21",
       "title": "DAY SIX / MALL RATS",
       "time": "EVENING",
       "location": "KINGSTON / GAS STATION",
-            "episodes": "23",
-      "description": "MALL RATS 23" 
+      "episodes": "23",
+      "description": "MALL RATS 23"
     },
     {
       "id": "118d7960-8272-4eaa-a380-372c48ccf127",
-      "date": "2027-01-21",
+      "date": "2027-01-22",
       "title": "ADDITIONAL SHOOTING & STILLS for MARKETING",
       "time": "",
       "location": "",
@@ -674,7 +659,7 @@
     },
     {
       "id": "e5f2bf77-1f45-4972-8e79-a9a246d193b0",
-      "date": "2027-01-22",
+      "date": "2027-01-23",
       "title": "ADDITIONAL SHOOTING & STILLS for MARKETING",
       "time": "",
       "location": "",
@@ -687,6 +672,64 @@
       "time": "",
       "location": "",
       "description": ""
+    }
+  ],
+  "facilityConflicts": [
+    {
+      "id": "fc-2027-01-12",
+      "date": "2027-01-12",
+      "title": "Private Dance Lesson",
+      "time": "11:30 AM–1:30 PM",
+      "location": "Studio 3",
+      "description": "FACILITY CONFLICT"
+    },
+    {
+      "id": "fc-2027-01-13",
+      "date": "2027-01-13",
+      "title": "Dance Class",
+      "time": "10:00 AM–11:30 AM",
+      "location": "Studio 3",
+      "description": "FACILITY CONFLICT"
+    },
+    {
+      "id": "fc-2027-01-14",
+      "date": "2027-01-14",
+      "title": "Dance Class",
+      "time": "6:30 PM–8:00 PM",
+      "location": "Studio 3",
+      "description": "FACILITY CONFLICT"
+    },
+    {
+      "id": "fc-2027-01-16",
+      "date": "2027-01-16",
+      "title": "Summer Intensive Auditions",
+      "time": "11:00 AM–2:00 PM",
+      "location": "Studio 2 / Horses, Lobby, Bathrooms",
+      "description": "Auditions for the summer intensive. Facility use includes Studio 2/Horses, the lobby, and bathrooms."
+    },
+    {
+      "id": "fc-2027-01-19",
+      "date": "2027-01-19",
+      "title": "Private Dance Lesson",
+      "time": "11:30 AM–1:30 PM",
+      "location": "Studio 3",
+      "description": "FACILITY CONFLICT"
+    },
+    {
+      "id": "fc-2027-01-20",
+      "date": "2027-01-20",
+      "title": "Dance Class",
+      "time": "10:00 AM–11:30 AM",
+      "location": "Studio 3",
+      "description": "FACILITY CONFLICT"
+    },
+    {
+      "id": "fc-2027-01-21",
+      "date": "2027-01-21",
+      "title": "Dance Class",
+      "time": "6:30 PM–8:00 PM",
+      "location": "Studio 3",
+      "description": "FACILITY CONFLICT"
     }
   ]
 }

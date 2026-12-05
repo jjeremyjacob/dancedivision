@@ -103,6 +103,9 @@
     const episodes = formatEpisodes(item.episodes);
 
     document.getElementById("calendarDetailTime").textContent = [
+      item.eventType === "facility-conflict"
+        ? "FACILITY CONFLICT"
+        : "",
       item.time,
       episodes ? `EPISODES / ${episodes}` : ""
     ].filter(Boolean).join("\n");
@@ -223,12 +226,29 @@
     }
   }
 
-  function renderJanuary(items) {
+  function renderJanuary(items, facilityConflicts = []) {
     januaryGrid.replaceChildren();
+
+    // Keep production items and facility conflicts as distinct categories.
+    const productionItems = items.map(item => ({
+      ...item,
+      eventType: "production"
+    }));
+
+    const conflictItems = facilityConflicts.map(item => ({
+      ...item,
+      eventType: "facility-conflict"
+    }));
+
+    // Both categories appear in the same calendar and agenda.
+    const allJanuaryItems = [
+      ...productionItems,
+      ...conflictItems
+    ];
 
     if (prodHeroCount) {
       prodHeroCount.textContent =
-        `${String(items.length).padStart(2, "0")} SCHEDULE ITEMS`;
+        `${String(allJanuaryItems.length).padStart(2, "0")} SCHEDULE ITEMS`;
     }
 
     const offset = new Date(2027, 0, 1).getDay();
@@ -242,7 +262,10 @@
 
     for (let day = 1; day <= 31; day++) {
       const date = `2027-01-${pad(day)}`;
-      const dayItems = items.filter(item => item.date === date);
+
+      const dayItems = allJanuaryItems.filter(
+        item => item.date === date
+      );
 
       const cell = document.createElement("div");
       cell.className =
@@ -262,9 +285,21 @@
       list.className = "calendar-events";
 
       dayItems.forEach(item => {
+        const isConflict =
+          item.eventType === "facility-conflict";
+
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "calendar-event";
+        button.className = isConflict
+          ? "calendar-event calendar-event-facility-conflict"
+          : "calendar-event";
+
+        if (isConflict) {
+          const category = document.createElement("span");
+          category.className = "calendar-event-category";
+          category.textContent = "FACILITY CONFLICT";
+          button.appendChild(category);
+        }
 
         const title = document.createElement("span");
         title.className = "calendar-event-title";
@@ -302,7 +337,7 @@
     if (januaryList) {
       januaryList.replaceChildren();
 
-      const sorted = [...items].sort((a, b) =>
+      const sorted = [...allJanuaryItems].sort((a, b) =>
         (a.date || "").localeCompare(b.date || "")
       );
 
@@ -315,9 +350,14 @@
       }
 
       sorted.forEach((item, idx) => {
+        const isConflict =
+          item.eventType === "facility-conflict";
+
         const row = document.createElement("button");
         row.type = "button";
-        row.className = "agenda-row agenda-row-prod";
+        row.className = isConflict
+          ? "agenda-row agenda-row-prod agenda-row-facility-conflict"
+          : "agenda-row agenda-row-prod";
 
         const episodes = formatEpisodes(item.episodes);
 
@@ -327,11 +367,15 @@
           episodes ? `EPISODES / ${episodes}` : ""
         ].filter(Boolean).join(" · ");
 
+        const categoryLabel = isConflict
+          ? '<span class="agenda-category">FACILITY CONFLICT</span> · '
+          : "";
+
         row.innerHTML = `
           <span class="agenda-date">${escapeHTML(formatShortDate(item.date).toUpperCase())}</span>
           <span class="agenda-main">
             <strong>${escapeHTML(item.title || "Untitled item")}</strong>
-            <small>${escapeHTML(secondaryInfo || "PRODUCTION")}</small>
+            <small>${categoryLabel}${escapeHTML(secondaryInfo || "PRODUCTION")}</small>
           </span>
           <span class="agenda-index">${String(idx + 1).padStart(2, "0")} ↗</span>
         `;
@@ -386,19 +430,23 @@
         );
       }
 
+      const facilityConflicts = Array.isArray(data.facilityConflicts)
+        ? data.facilityConflicts
+        : [];
+
       renderPlot(data.plot);
-      renderJanuary(data.january);
+      renderJanuary(data.january, facilityConflicts);
 
       if (status) {
         status.textContent =
-          "TWO TIMELINES LOADED FROM CALENDARS.JSON · READ-ONLY";
+          "TWO TIMELINES + FACILITY CONFLICTS LOADED FROM CALENDARS.JSON · READ-ONLY";
       }
     })
     .catch(error => {
       console.error("Could not load calendars.json", error);
 
       renderPlot([]);
-      renderJanuary([]);
+      renderJanuary([], []);
 
       if (status) {
         status.textContent =
