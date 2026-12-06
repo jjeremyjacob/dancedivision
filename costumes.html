@@ -1301,92 +1301,44 @@ body.costumes-page .detail-value {
 
     /* CHARACTER BREAKDOWN RENDERING */
 
-    function renderCharacters() {
+   function renderCharacters() {
 
-        $('characterSections').innerHTML = characters.map((character, index) => {
+    $('characterSections').innerHTML = characters.map((character, index) => {
 
-            const assigned = costumes.filter(costume =>
-                belongsToCharacter(costume, character.id)
-            );
+        const assigned = costumes.filter(costume =>
+            belongsToCharacter(costume, character.id)
+        );
 
-            /*
-             * Display no more than five images in the character row.
-             * The lightbox still receives the complete assigned collection.
-             */
+        const images = assigned.map(costume => {
 
-            const visibleImages = assigned.slice(0, MAX_CHARACTER_IMAGES);
-
-            const images = visibleImages.map(costume => {
-
-                const costumeIndex = costumes.indexOf(costume);
-                const title = imageTitle(costume);
-
-                return `
-                    <article
-                        class="character-card"
-                        tabindex="0"
-                        role="button"
-                        data-costume-index="${costumeIndex}"
-                        aria-label="View ${esc(title)}"
-                    >
-
-                        <div class="image-wrap">
-
-                            <img
-                                src="${esc(costume.image)}"
-                                alt="${esc(title)}"
-                                loading="lazy"
-                            >
-
-                            <span class="open">↗</span>
-
-                        </div>
-
-                        <h4>${esc(title)}</h4>
-
-                        <div class="meta">
-                            ${esc(cat(costume.category))}
-                        </div>
-
-                    </article>
-                `;
-
-            }).join('');
-
-
-            const countLabel = assigned.length > MAX_CHARACTER_IMAGES
-                ? `SHOWING ${MAX_CHARACTER_IMAGES} OF ${assigned.length} ASSIGNED IMAGES`
-                : `${assigned.length} ASSIGNED COSTUME ${assigned.length === 1 ? 'IMAGE' : 'IMAGES'}`;
-
+            const costumeIndex = costumes.indexOf(costume);
+            const title = imageTitle(costume);
 
             return `
-                <article class="character-block" id="character-${esc(character.id)}">
+                <article
+                    class="character-card"
+                    tabindex="0"
+                    role="button"
+                    data-costume-index="${costumeIndex}"
+                    aria-label="View ${esc(title)}"
+                >
 
-                    <div class="character-info">
+                    <div class="image-wrap">
 
-                        <div class="character-number">
-                            CHARACTER ${String(index + 1).padStart(2, '0')}
-                        </div>
+                        <img
+                            src="${esc(costume.image)}"
+                            alt="${esc(title)}"
+                            loading="lazy"
+                        >
 
-                        <h3>${esc(character.name)}</h3>
-
-                        <div class="character-description">
-                            ${esc(character.description)}
-                        </div>
-
-                        <div class="character-image-count">
-                            ${countLabel}
-                        </div>
+                        <span class="open">↗</span>
 
                     </div>
 
-                    <div class="character-grid">
+                    <h4>${esc(title)}</h4>
 
-                        ${
-                            images ||
-                            `<div class="character-empty">NO COSTUME IMAGES ASSIGNED TO ${esc(character.name.toUpperCase())} YET.</div>`
-                        }
-
+                    <div class="meta">
+                        ${esc(cat(costume.category))}
                     </div>
 
                 </article>
@@ -1395,41 +1347,80 @@ body.costumes-page .detail-value {
         }).join('');
 
 
-        $('characterSections').querySelectorAll('.character-card').forEach(card => {
+        const countLabel =
+            `${assigned.length} ASSIGNED COSTUME ${assigned.length === 1 ? 'IMAGE' : 'IMAGES'}`;
 
-            const open = () => {
 
-                const index = Number(card.dataset.costumeIndex);
-                const costume = costumes[index];
+        return `
+            <article class="character-block" id="character-${esc(character.id)}">
 
-                const characterId = card.closest('.character-block')
-                    .id.replace('character-', '');
+                <div class="character-info">
 
-                const group = costumes.filter(item =>
-                    belongsToCharacter(item, characterId)
-                );
+                    <div class="character-number">
+                        CHARACTER ${String(index + 1).padStart(2, '0')}
+                    </div>
 
-                show(costume, group);
+                    <h3>${esc(character.name)}</h3>
 
-            };
+                    <div class="character-description">
+                        ${esc(character.description)}
+                    </div>
 
-            card.addEventListener('click', open);
+                    <div class="character-image-count">
+                        ${countLabel}
+                    </div>
 
-            card.addEventListener('keydown', e => {
+                </div>
 
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    open();
-                }
+                <div class="character-grid">
 
-            });
+                    ${
+                        images ||
+                        `<div class="character-empty">NO COSTUME IMAGES ASSIGNED TO ${esc(character.name.toUpperCase())} YET.</div>`
+                    }
+
+                </div>
+
+            </article>
+        `;
+
+    }).join('');
+
+
+    $('characterSections').querySelectorAll('.character-card').forEach(card => {
+
+        const open = () => {
+
+            const index = Number(card.dataset.costumeIndex);
+            const costume = costumes[index];
+
+            const characterId = card.closest('.character-block')
+                .id.replace('character-', '');
+
+            const group = costumes.filter(item =>
+                belongsToCharacter(item, characterId)
+            );
+
+            show(costume, group);
+
+        };
+
+        card.addEventListener('click', open);
+
+        card.addEventListener('keydown', e => {
+
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open();
+            }
 
         });
 
-        attachImageErrors($('characterSections'));
+    });
 
-    }
+    attachImageErrors($('characterSections'));
 
+}
 
     /* COSTUME ARCHIVE GRID */
 
