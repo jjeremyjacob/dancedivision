@@ -918,6 +918,63 @@
       "designer": "",
       "palette": "",
       "notes": ""
+    },
+
+    {
+      "id": "costumes-thin-2",
+      "title": "Costumes — Thin 02",
+      "image": "images/costumes_thin2.jpg",
+      "character": "",
+      "episode": "",
+      "category": "",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costumes-thin-3",
+      "title": "Costumes — Thin 03",
+      "image": "images/costumes_thin3.jpg",
+      "character": "",
+      "episode": "",
+      "category": "",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costumes-thin-4",
+      "title": "Costumes — Thin 04",
+      "image": "images/costumes_thin4.jpg",
+      "character": "",
+      "episode": "",
+      "category": "",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costumes-thin-5",
+      "title": "Costumes — Thin 05",
+      "image": "images/costumes_thin5.jpg",
+      "character": "",
+      "episode": "",
+      "category": "",
+      "designer": "",
+      "palette": "",
+      "notes": ""
+    },
+    {
+      "id": "costumes-thin-6",
+      "title": "Costumes — Thin 06",
+      "image": "images/costumes_thin6.jpg",
+      "character": "",
+      "episode": "",
+      "category": "",
+      "designer": "",
+      "palette": "",
+      "notes": ""
     }
+
   ]
 }
