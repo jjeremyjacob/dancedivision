@@ -110,26 +110,6 @@ const characters = [
     },
 
 
-    {
-        name:
-            "BODHI D'ANGELO",
-
-        role:
-            "COMPUTER SCIENCE DIVISION STUDENT - FRESHMAN / LUCY'S BROTHER",
-
-        image:
-            "images/character-06-headshot.jpg",
-
-        bio:
-            "Bodhi is the spiritually enlightenend character who doesn't know everything. Bodhi is Lucy's younger brother and an easygoing, curious, warm presence. They have an analogue soul—someone who is grounded, observant, and genuinely interested in the world around them. Bodhi has a relaxed quality that contrasts with Lucy's intensity. They are loyal and emotionally open without being naive, and their growing connection with Frankie becomes an important part of the story. Bodhi isn't a player; they approach relationships with genuine curiosity and affection.",
-
-        casting:
-            "Peter Smith",
-
-        actorBio:
-            "Actor and singer whose work includes theater, film, television, and original music."
-    },
-
 
     {
         name:
@@ -149,6 +129,26 @@ const characters = [
 
         actorBio:
             "Brooklyn-based actor, comedian, writer, and voiceover artist, with improv and sketch comedy experience."
+    },
+
+    {
+        name:
+            "BODHI D'ANGELO",
+
+        role:
+            "COMPUTER SCIENCE DIVISION STUDENT - FRESHMAN / LUCY'S BROTHER",
+
+        image:
+            "images/character-06-headshot.jpg",
+
+        bio:
+            "Bodhi is the spiritually enlightenend character who doesn't know everything. Bodhi is Lucy's younger brother and an easygoing, curious, warm presence. They have an analogue soul—someone who is grounded, observant, and genuinely interested in the world around them. Bodhi has a relaxed quality that contrasts with Lucy's intensity. They are loyal and emotionally open without being naive, and their growing connection with Frankie becomes an important part of the story. Bodhi isn't a player; they approach relationships with genuine curiosity and affection.",
+
+        casting:
+            "Peter Smith",
+
+        actorBio:
+            "Actor and singer whose work includes theater, film, television, and original music."
     },
 
 /*
