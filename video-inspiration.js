@@ -1,5 +1,6 @@
 (() => {
     const references = [
+       ["YOUTUBE", '"THE BREAKFAST CLUB / DANCE REFERENCE."', "https://youtu.be/VG78fq6KAPA?t=93"],
         ["VERTICAL SERIES", "ALEXIS BITTAR NARRATIVE SERIES (FASHION).", "https://www.instagram.com/reel/DcG3as-OCQw/?igsh=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="],
         ["INSTAGRAM REEL", "EMILY DEFOREST SUNGLASSES.", "https://www.instagram.com/p/DaWM3k8HdkH/?igsh=MzRlODBiNWFlZA=="],
         ["INSTAGRAM REEL", "ISAAC POWELL CRUISING.", "https://www.instagram.com/reel/Dap7SnjxNoi/?igsh=MzRlODBiNWFlZA=="],
