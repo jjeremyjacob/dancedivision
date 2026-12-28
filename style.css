@@ -3959,3 +3959,100 @@ body .motion-caption { display: none !important; }
 .header-title:hover {
     color: var(--accent);
 }
+
+
+/* ============================================================
+   SYNOPSIS
+============================================================ */
+
+.synopsis-section {
+    background: #110d0e;
+    color: #f0eadc;
+    padding: clamp(80px, 12vw, 170px) 5vw;
+}
+
+.synopsis-inner {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.synopsis-label,
+.synopsis-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.synopsis-label {
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(240, 234, 220, 0.25);
+}
+
+.synopsis-content {
+    max-width: 1050px;
+    margin: clamp(55px, 8vw, 110px) auto;
+}
+
+.synopsis-lead {
+    max-width: 950px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(32px, 5.2vw, 68px);
+    line-height: 1.16;
+    letter-spacing: -0.035em;
+    margin: 0 0 55px;
+}
+
+.synopsis-body {
+    max-width: 760px;
+    margin-left: auto;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(14px, 1.15vw, 17px);
+    line-height: 1.9;
+    font-weight: 400;
+}
+
+.synopsis-body p {
+    margin: 0 0 25px;
+}
+
+.synopsis-body em {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+}
+
+.synopsis-footer {
+    padding-top: 22px;
+    border-top: 1px solid rgba(240, 234, 220, 0.25);
+}
+
+@media (max-width: 700px) {
+    .synopsis-section {
+        padding: 75px 6vw;
+    }
+
+    .synopsis-label,
+    .synopsis-footer {
+        font-size: 9px;
+    }
+
+    .synopsis-content {
+        margin: 55px 0;
+    }
+
+    .synopsis-lead {
+        margin-bottom: 35px;
+    }
+
+    .synopsis-body {
+        margin-left: 0;
+    }
+
+    .synopsis-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
