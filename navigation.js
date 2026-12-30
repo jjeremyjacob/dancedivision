@@ -56,21 +56,45 @@
             transform: translateY(0);
             transition: transform 220ms ease;
             will-change: transform;
+
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
         }
 
-        body.headers-hidden header.site-header {
-            transform: translateY(-105%);
+        header.site-header > .header-title {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            position: relative;
+            z-index: 2;
         }
 
         header.site-header > .header-status {
             display: flex;
             align-items: center;
             white-space: nowrap;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        header.site-header > .page-nav-toggle {
+            flex: 0 0 auto;
+            margin-left: auto;
+        }
+
+        header.site-header > .page-nav-links {
+            flex-basis: 100%;
+            width: 100%;
+        }
+
+        body.headers-hidden header.site-header {
+            transform: translateY(-105%);
         }
 
         @media (max-width: 700px) {
 
             header.site-header {
+                display: grid;
                 grid-template-columns: minmax(0, 1fr) auto;
                 grid-template-rows: auto auto;
                 column-gap: 12px;
@@ -98,6 +122,11 @@
                 line-height: 1.4;
             }
 
+            header.site-header > .page-nav-links {
+                grid-column: 1 / -1;
+                grid-row: 3;
+            }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -109,6 +138,7 @@
         }
 
     `;
+
 
     /* ========================================================
        04 — SHARED PAGE HEADER
