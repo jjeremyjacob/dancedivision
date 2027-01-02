@@ -2,7 +2,7 @@
 /* ============================================================
    DANCE DIVISION
    SHARED NAVIGATION SYSTEM
-   HTML + CSS + JSON CONFIGURATION
+   EDITORIAL NAVIGATION — 2027
 ============================================================ */
 
 (() => {
@@ -13,7 +13,6 @@
     ======================================================== */
 
     const navigationConfig = {
-
         title: "DANCE DIVISION",
         status: "STATUS: PRE-PRODUCTION",
 
@@ -32,8 +31,8 @@
             { number: "12", label: "SCRIPT", href: "script.html" },
             { number: "13", label: "SHOT BOOK", href: "shotbook.html" }
         ]
-
     };
+
 
     /* ========================================================
        02 — CURRENT PAGE
@@ -42,97 +41,452 @@
     const currentPage =
         window.location.pathname.split("/").pop() || "index.html";
 
+
     /* ========================================================
        03 — STYLES
     ======================================================== */
 
     const styles = `
 
+        /* ----------------------------------------------------
+           HEADER
+        ---------------------------------------------------- */
+
         header.site-header {
             position: sticky !important;
             top: 0;
             z-index: 1100;
-            flex-shrink: 0;
-            transform: translateY(0);
-            transition: transform 220ms ease;
-            will-change: transform;
 
-            display: flex;
-            flex-wrap: wrap;
+            width: 100%;
+            box-sizing: border-box;
+
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            grid-template-rows: auto auto;
             align-items: center;
+
+            column-gap: clamp(24px, 4vw, 64px);
+            row-gap: 0;
+
+            padding: 19px clamp(22px, 4vw, 64px) 19px;
+
+            background: #110d0e;
+            color: #f0eadc;
+
+            border-bottom: 1px solid rgba(240, 234, 220, 0.16);
+
+            transition:
+                transform 300ms cubic-bezier(.2,.7,.2,1),
+                background 300ms ease;
+
+            will-change: transform;
         }
+
+
+        /* ----------------------------------------------------
+           TITLE
+        ---------------------------------------------------- */
 
         header.site-header > .header-title {
-            flex: 0 0 auto;
-            white-space: nowrap;
+            grid-column: 1;
+            grid-row: 1;
+
+            display: inline-block;
             position: relative;
             z-index: 2;
+
+            width: fit-content;
+
+            color: #f0eadc;
+            text-decoration: none;
+
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(15px, 1.35vw, 20px);
+            font-weight: 800;
+
+            letter-spacing: -0.065em;
+            line-height: 1;
+
+            white-space: nowrap;
+
+            transition: color 200ms ease;
         }
+
+        header.site-header > .header-title:hover {
+            color: #ff1744;
+        }
+
+
+        /* ----------------------------------------------------
+           STATUS
+        ---------------------------------------------------- */
 
         header.site-header > .header-status {
+            grid-column: 2;
+            grid-row: 1;
+
             display: flex;
             align-items: center;
-            white-space: nowrap;
-            flex: 1 1 auto;
+            gap: 10px;
+
             min-width: 0;
+
+            color: rgba(240, 234, 220, 0.62);
+
+            font-family: "DM Mono", monospace;
+            font-size: 9px;
+            font-weight: 400;
+
+            letter-spacing: 0.075em;
+            line-height: 1;
+
+            white-space: nowrap;
         }
+
+        .header-status .status-dot {
+            display: block;
+
+            width: 7px;
+            height: 7px;
+
+            flex: 0 0 7px;
+
+            border-radius: 50%;
+            background: #ff1744;
+
+            box-shadow: 0 0 9px rgba(255, 23, 68, 0.35);
+        }
+
+
+        /* ----------------------------------------------------
+           MENU BUTTON
+        ---------------------------------------------------- */
 
         header.site-header > .page-nav-toggle {
-            flex: 0 0 auto;
-            margin-left: auto;
+            grid-column: 3;
+            grid-row: 1;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 17px;
+
+            min-height: 38px;
+            padding: 0;
+
+            border: 0;
+            background: transparent;
+
+            color: #f0eadc;
+
+            font-family: "DM Mono", monospace;
+            font-size: 10px;
+            font-weight: 400;
+
+            letter-spacing: 0.12em;
+
+            cursor: pointer;
+
+            transition: color 200ms ease;
         }
+
+        .page-nav-toggle:hover {
+            color: #ff1744;
+        }
+
+
+        /* ----------------------------------------------------
+           PLUS INDICATOR
+        ---------------------------------------------------- */
+
+        .nav-dropdown-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 25px;
+            height: 25px;
+            flex: 0 0 25px;
+
+            border: none;
+            background: transparent;
+
+            color: #ff1744;
+
+            font-family: Arial, sans-serif;
+            font-size: 23px;
+            font-weight: 300;
+            line-height: 1;
+
+            transition:
+                transform 350ms ease,
+                color 250ms ease;
+        }
+
+        .page-nav-toggle:hover .nav-dropdown-indicator {
+            color: #f0eadc;
+        }
+
+        .page-nav-toggle[aria-expanded="true"]
+        .nav-dropdown-indicator {
+            transform: rotate(45deg);
+            color: #ff1744;
+        }
+
+
+        /* ----------------------------------------------------
+           NAVIGATION PANEL
+        ---------------------------------------------------- */
 
         header.site-header > .page-nav-links {
-            flex-basis: 100%;
+            grid-column: 1 / -1;
+            grid-row: 2;
+
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: 0 clamp(20px, 4vw, 65px);
+
             width: 100%;
+            max-height: 0;
+
+            overflow: hidden;
+            visibility: hidden;
+
+            opacity: 0;
+
+            padding: 0;
+
+            border-top: 1px solid transparent;
+
+            transition:
+                max-height 450ms cubic-bezier(.2,.7,.2,1),
+                opacity 250ms ease,
+                visibility 250ms ease,
+                padding 450ms cubic-bezier(.2,.7,.2,1),
+                border-color 250ms ease;
         }
+
+        header.site-header > .page-nav-links.is-dropdown-open {
+            max-height: 620px;
+
+            visibility: visible;
+            opacity: 1;
+
+            padding: 27px 0 35px;
+
+            border-top-color: rgba(240, 234, 220, 0.14);
+        }
+
+
+        /* ----------------------------------------------------
+           NAVIGATION LINKS
+        ---------------------------------------------------- */
+
+        .page-nav-links a {
+            position: relative;
+
+            display: flex;
+            align-items: baseline;
+
+            gap: 15px;
+
+            min-width: 0;
+            padding: 10px 0;
+
+            color: rgba(240, 234, 220, 0.7);
+
+            text-decoration: none;
+
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(12px, 1.05vw, 15px);
+            font-weight: 600;
+
+            letter-spacing: -0.035em;
+
+            transition:
+                color 200ms ease,
+                padding-left 250ms ease;
+        }
+
+        .page-nav-links a span {
+            flex: 0 0 19px;
+
+            color: rgba(255, 23, 68, 0.75);
+
+            font-family: "DM Mono", monospace;
+            font-size: 9px;
+            font-weight: 400;
+
+            letter-spacing: 0;
+        }
+
+        .page-nav-links a:hover {
+            color: #f0eadc;
+            padding-left: 5px;
+        }
+
+        .page-nav-links a.active {
+            color: #ff1744;
+        }
+
+        .page-nav-links a.active span {
+            color: #ff1744;
+        }
+
+        .page-nav-links a.active::after {
+            content: "";
+
+            position: absolute;
+            left: 34px;
+            bottom: 3px;
+
+            width: 18px;
+            height: 1px;
+
+            background: #ff1744;
+        }
+
+
+        /* ----------------------------------------------------
+           SCROLL BEHAVIOR
+        ---------------------------------------------------- */
 
         body.headers-hidden header.site-header {
-            transform: translateY(-105%);
+            transform: translateY(-110%);
         }
 
-        @media (max-width: 700px) {
+        body.headers-hidden header.site-header:focus-within {
+            transform: translateY(0);
+        }
+
+
+        /* ----------------------------------------------------
+           TABLET
+        ---------------------------------------------------- */
+
+        @media (max-width: 950px) {
+
+            header.site-header {
+                column-gap: 22px;
+            }
+
+            header.site-header > .page-nav-links {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 30px;
+            }
+
+        }
+
+
+        /* ----------------------------------------------------
+           MOBILE
+        ---------------------------------------------------- */
+
+        @media (max-width: 600px) {
 
             header.site-header {
                 display: grid;
+
                 grid-template-columns: minmax(0, 1fr) auto;
                 grid-template-rows: auto auto;
+
                 column-gap: 12px;
-                row-gap: 5px;
-                min-height: 64px;
-                padding: 10px 16px 8px;
+                row-gap: 0;
+
+                padding: 16px 18px 16px;
             }
 
             header.site-header > .header-title {
                 grid-column: 1;
                 grid-row: 1;
+
+                font-size: 17px;
             }
 
             header.site-header > .page-nav-toggle {
                 grid-column: 2;
                 grid-row: 1;
-                justify-self: end;
+
+                gap: 10px;
+
+                font-size: 9px;
+            }
+
+            .nav-dropdown-indicator {
+                width: 25px;
+                height: 25px;
+                flex: 0 0 25px;
+
+                font-family: Arial, sans-serif;
+                font-size: 23px;
+                font-weight: 300;
             }
 
             header.site-header > .header-status {
-                display: flex;
                 grid-column: 1 / -1;
                 grid-row: 2;
+
+                padding: 13px 0 15px;
+
                 font-size: 8px;
-                line-height: 1.4;
+                letter-spacing: 0.07em;
             }
 
             header.site-header > .page-nav-links {
                 grid-column: 1 / -1;
                 grid-row: 3;
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+
+                max-height: 0;
+            }
+
+            header.site-header > .page-nav-links.is-dropdown-open {
+                max-height: 75vh;
+
+                overflow-y: auto;
+
+                padding: 15px 0 25px;
+            }
+
+            .page-nav-links a {
+                padding: 13px 0;
+
+                font-size: 15px;
+            }
+
+            .page-nav-links a span {
+                font-size: 9px;
+            }
+
+            .page-nav-links a.active::after {
+                bottom: 5px;
             }
 
         }
 
+
+        /* ----------------------------------------------------
+           ACCESSIBILITY
+        ---------------------------------------------------- */
+
+        .page-nav-toggle:focus-visible,
+        .page-nav-links a:focus-visible,
+        .header-title:focus-visible {
+            outline: 1px solid #ff1744;
+            outline-offset: 5px;
+        }
+
         @media (prefers-reduced-motion: reduce) {
 
-            header.site-header {
-                transition: none;
+            header.site-header,
+            header.site-header *,
+            .page-nav-links,
+            .nav-dropdown-indicator {
+                transition: none !important;
             }
 
         }
@@ -149,12 +503,12 @@
 
     header.innerHTML = `
 
-<a class="header-title" href="index.html">
-    ${navigationConfig.title}
-</a>
+        <a class="header-title" href="index.html">
+            ${navigationConfig.title}
+        </a>
 
         <div class="header-status">
-            <span class="status-dot"></span>
+            <span class="status-dot" aria-hidden="true"></span>
             ${navigationConfig.status}
         </div>
 
@@ -165,14 +519,19 @@
             aria-expanded="false"
             aria-controls="pageNavigation"
         >
-            <span>PAGES</span>
-            <span class="nav-dropdown-indicator" aria-hidden="true">+</span>
+            <span>MENU</span>
+
+            <span
+                class="nav-dropdown-indicator"
+                aria-hidden="true"
+            >+</span>
         </button>
 
         <nav
             class="nav-links page-nav-links"
             id="pageNavigation"
             aria-label="Project pages"
+            inert
         >
 
             ${navigationConfig.pages.map(page => `
@@ -190,117 +549,116 @@
 
     `;
 
+
     /* ========================================================
-       06 — INSERT NAVIGATION
+       05 — INSERT NAVIGATION
     ======================================================== */
 
     const main = document.querySelector("main");
 
     if (main) {
-
         document.body.insertBefore(header, main);
-
+    } else {
+        document.body.prepend(header);
     }
 
+
     /* ========================================================
-       07 — INJECT CSS
+       06 — INJECT CSS
     ======================================================== */
 
     const styleElement = document.createElement("style");
+
     styleElement.id = "dance-division-navigation-styles";
     styleElement.textContent = styles;
+
     document.head.appendChild(styleElement);
 
+
     /* ========================================================
-       08 — DROPDOWN FUNCTIONALITY
+       07 — DROPDOWN FUNCTIONALITY
     ======================================================== */
 
-    function setupDropdown(toggleId, navId, boundarySelector) {
+    const toggle = document.getElementById("pageDropdownToggle");
+    const nav = document.getElementById("pageNavigation");
 
-        const toggle = document.getElementById(toggleId);
-        const nav = document.getElementById(navId);
-        const boundary = document.querySelector(boundarySelector);
-
-        if (!toggle || !nav || !boundary) return;
+    if (toggle && nav) {
 
         const closeMenu = () => {
+
             toggle.setAttribute("aria-expanded", "false");
+
             nav.classList.remove("is-dropdown-open");
+            nav.inert = true;
+
         };
 
         const openMenu = () => {
-            toggle.setAttribute("aria-expanded", "true");
-            nav.classList.add("is-dropdown-open");
-        };
 
-        const hoverDropdownQuery = window.matchMedia(
-            "(hover: hover) and (max-width: 1250px)"
-        );
+            toggle.setAttribute("aria-expanded", "true");
+
+            nav.classList.add("is-dropdown-open");
+            nav.inert = false;
+
+        };
 
         toggle.addEventListener("click", () => {
 
-            const alreadyOpen =
+            const isOpen =
                 toggle.getAttribute("aria-expanded") === "true";
 
-            if (hoverDropdownQuery.matches && alreadyOpen) return;
-
-            const open =
-                !alreadyOpen;
-
-            toggle.setAttribute("aria-expanded", String(open));
-            nav.classList.toggle("is-dropdown-open", open);
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
 
         });
 
-        toggle.addEventListener("mouseenter", () => {
-            if (hoverDropdownQuery.matches) openMenu();
-        });
 
-        nav.addEventListener("mouseenter", () => {
-            if (hoverDropdownQuery.matches) openMenu();
-        });
-
-        boundary.addEventListener("mouseleave", () => {
-            if (hoverDropdownQuery.matches) closeMenu();
-        });
+        /* Close after choosing a page */
 
         nav.querySelectorAll("a").forEach(link => {
+
             link.addEventListener("click", closeMenu);
+
         });
+
+
+        /* Close when clicking outside */
 
         document.addEventListener("click", event => {
-            if (!boundary.contains(event.target)) closeMenu();
+
+            if (!header.contains(event.target)) {
+                closeMenu();
+            }
+
         });
+
+
+        /* Keyboard support */
 
         document.addEventListener("keydown", event => {
+
             if (event.key === "Escape") {
-                closeMenu();
-                toggle.focus();
+
+                const isOpen =
+                    toggle.getAttribute("aria-expanded") === "true";
+
+                if (isOpen) {
+                    closeMenu();
+                    toggle.focus();
+                }
+
             }
+
         });
-
-        const desktopQuery = window.matchMedia("(min-width: 1251px)");
-
-        const resetForViewport = () => {
-            if (desktopQuery.matches) closeMenu();
-        };
-
-        if (desktopQuery.addEventListener) {
-            desktopQuery.addEventListener("change", resetForViewport);
-        } else {
-            desktopQuery.addListener(resetForViewport);
-        }
 
     }
 
-    setupDropdown(
-        "pageDropdownToggle",
-        "pageNavigation",
-        ".site-header"
-    );
 
     /* ========================================================
-       10 — SCROLL HIDE / REVEAL
+       08 — SCROLL HIDE / REVEAL
     ======================================================== */
 
     let previousY = window.scrollY || 0;
@@ -320,7 +678,8 @@
         const currentY = Math.max(0, window.scrollY || 0);
         const delta = currentY - previousY;
 
-        const menuOpen = !!document.querySelector(".is-dropdown-open");
+        const menuOpen =
+            toggle?.getAttribute("aria-expanded") === "true";
 
         if (currentY < 80 || menuOpen) {
 
@@ -344,11 +703,19 @@
     window.addEventListener("scroll", () => {
 
         if (!scheduled) {
+
             scheduled = true;
+
             window.requestAnimationFrame(updateScroll);
+
         }
 
     }, { passive: true });
+
+
+    /* ========================================================
+       09 — RESIZE
+    ======================================================== */
 
     window.addEventListener("resize", measure, { passive: true });
     window.addEventListener("load", measure, { once: true });
